@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1035">
+<title>YumeClicker — Clique, débloque, deviens légendaire</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#150b2e;--bg2:#1b1035;--card:#241547;--card2:#2d1b57;--txt:#f4efff;--mut:#b9a8e8;--acc:#8b5cf6;--acc2:#22d3ee;--gold:#fbbf24;--pink:#f472b6;--ok:#34d399;--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#3b1d7a 0%,var(--bg) 60%);color:var(--txt);min-height:100dvh;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%,#c4b5fd 50%,transparent 51%),radial-gradient(2px 2px at 88% 44%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 64%,#67e8f9 50%,transparent 51%),radial-gradient(2px 2px at 58% 82%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 88%,#f9a8d4 50%,transparent 51%)}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(21,11,46,.82);padding:12px 16px 8px;text-align:center}
+h1{margin:0;font-size:1.45rem;letter-spacing:.3px}h1 .y{background:linear-gradient(90deg,var(--acc2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:.82rem;margin-top:2px}
+.score{font-size:2.1rem;font-weight:800;line-height:1.1;margin-top:8px}
+.score small{font-size:.95rem;color:var(--gold)}
+.rate{color:var(--mut);font-size:.88rem}
+.lvlbar{max-width:520px;margin:10px auto 2px;background:#120826;border:1px solid #3b256e;border-radius:999px;height:14px;overflow:hidden;position:relative}
+.lvlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px;transition:width .35s}
+.lvltxt{font-size:.78rem;color:var(--mut);margin-top:4px}
+main{max-width:980px;margin:0 auto;padding:8px 14px 110px;position:relative;z-index:1}
+.orbwrap{display:flex;flex-direction:column;align-items:center;padding:18px 0 6px}
+.orb{width:min(62vw,260px);aspect-ratio:1;border-radius:50%;border:none;cursor:pointer;position:relative;color:#fff;font-size:5.2rem;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#c4b5fd 0%,#8b5cf6 38%,#5b21b6 72%,#3b1478 100%);box-shadow:0 0 0 10px rgba(139,92,246,.18),0 18px 50px rgba(91,33,182,.65),inset 0 -18px 34px rgba(0,0,0,.35);transition:transform .07s;animation:pulse 2.6s ease-in-out infinite;user-select:none;touch-action:manipulation}
+.orb:active{transform:scale(.93)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 10px rgba(139,92,246,.18),0 18px 50px rgba(91,33,182,.65),inset 0 -18px 34px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 20px rgba(139,92,246,.08),0 18px 64px rgba(139,92,246,.8),inset 0 -18px 34px rgba(0,0,0,.35)}}
+.orb small{position:absolute;bottom:16%;font-size:.8rem;font-weight:700;color:#e9e2ff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.float{position:fixed;z-index:9;font-weight:800;color:var(--gold);pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+@keyframes up{to{transform:translateY(-90px) scale(1.15);opacity:0}}
+.tabs{display:flex;gap:8px;justify-content:center;margin:16px 0 12px;flex-wrap:wrap}
+.tab{border:1px solid #3b256e;background:var(--card);color:var(--txt);padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.92rem}
+.tab.on{background:linear-gradient(90deg,var(--acc),#6d28d9);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #3b256e;border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;min-width:0}
+.card.locked{opacity:.55;filter:saturate(.4)}
+.ava{flex:0 0 62px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),var(--g,#444);box-shadow:inset 0 -10px 18px rgba(0,0,0,.3)}
+.info{flex:1;min-width:0}
+.name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--mut);font-size:.8rem;line-height:1.35}
+.rar{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;display:inline-block;margin-bottom:3px}
+.r-commun{background:#334155;color:#cbd5e1}.r-rare{background:#0e4a5f;color:#67e8f9}.r-epique{background:#4c1d95;color:#c4b5fd}.r-legendaire{background:#713f12;color:#fcd34d}.r-mythique{background:#831843;color:#f9a8d4}
+.buy{flex:0 0 auto;border:none;border-radius:14px;padding:10px 12px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#fff;font-size:.85rem;min-width:86px}
+.buy:disabled{background:#2a1b4d;color:#8b7bb8;cursor:not-allowed}
+.buy:active:not(:disabled){transform:scale(.96)}
+.count{font-size:1.3rem;font-weight:800;color:var(--acc2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid #3b256e;border-radius:var(--r);padding:16px;text-align:center}
+.stat b{display:block;font-size:1.35rem;margin-bottom:2px}.stat span{color:var(--mut);font-size:.82rem}
+.danger{margin-top:18px;text-align:center}
+.danger button{background:none;border:1px solid #7f1d3a;color:#fda4af;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#2d1b57;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:16px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:10;max-width:92vw;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(21,11,46,.92);backdrop-filter:blur(10px);border-top:1px solid #3b256e;display:flex;justify-content:center;gap:6px;padding:10px calc(10px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:170px;border:none;background:none;color:var(--mut);font-weight:700;font-size:.85rem;padding:8px 4px;border-radius:14px;cursor:pointer}
+nav button.on{background:var(--card2);color:var(--txt)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.score{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header>
+  <h1>✨ <span class="y">YumeClicker</span></h1>
+  <div class="sub">Clique, débloque tes héros anime, deviens légendaire</div>
+  <div class="score"><span id="pts">0</span> <small>✦ éclats</small></div>
+  <div class="rate" id="rate">par clic : 1 · par seconde : 0</div>
+  <div class="lvlbar"><i id="lvlfill"></i></div>
+  <div class="lvltxt" id="lvltxt">Niveau 1</div>
+</header>
+<main>
+  <section id="view-jeu">
+    <div class="orbwrap">
+      <button class="orb" id="orb" aria-label="Cliquer pour gagner des éclats">🌙<small>CLIQUE !</small></button>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="heros">🦸 Héros</button>
+      <button class="tab" data-tab="bonus">⚡ Améliorations</button>
+    </div>
+    <div class="grid" id="list"></div>
+  </section>
+  <section id="view-stats" hidden>
+    <h2 style="text-align:center">📊 Tes stats</h2>
+    <div class="stats" id="stats"></div>
+    <div class="danger"><button id="reset">🗑️ Réinitialiser la partie</button></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<nav>
+  <button class="on" data-view="jeu">🎮 Jeu</button>
+  <button data-view="stats">📊 Stats</button>
+</nav>
+<script>
+"use strict";
+const HEROES=[
+ {id:"gabimaru",name:"Gabimaru",emoji:"🥷",g:"#065f46",rar:"commun",cost:15,prod:1,desc:"Le ninja qui ne meurt jamais"},
+ {id:"tanjiro",name:"Tanjiro",emoji:"🌊",g:"#155e75",rar:"commun",cost:100,prod:6,desc:"Respiration de l'eau, forme du clic"},
+ {id:"luffy",name:"Luffy",emoji:"👒",g:"#991b1b",rar:"rare",cost:600,prod:28,desc:"Le futur roi des pirates clique pour toi"},
+ {id:"naruto",name:"Naruto",emoji:"🍥",g:"#c2410c",rar:"rare",cost:3000,prod:130,desc:"Multi-clonage : mille clics à la fois"},
+ {id:"zoro",name:"Zoro",emoji:"⚔️",g:"#166534",rar:"epique",cost:15000,prod:620,desc:"Trois sabres, trois fois plus d'éclats"},
+ {id:"ichigo",name:"Ichigo",emoji:"🗡️",g:"#1f2937",rar:"epique",cost:80000,prod:3200,desc:"Bankai ! La production explose"},
+ {id:"gojo",name:"Gojo",emoji:"🕶️",g:"#1e3a8a",rar:"legendaire",cost:450000,prod:17000,desc:"L'infini entre tes mains"},
+ {id:"frieren",name:"Frieren",emoji:"🧝‍♀️",g:"#365314",rar:"legendaire",cost:2500000,prod:95000,desc:"Mille ans de magie accumulée"},
+ {id:"saitama",name:"Saitama",emoji:"👊",g:"#a16207",rar:"mythique",cost:15000000,prod:560000,desc:"Un seul clic suffit. Enfin presque."},
+ {id:"kaoruko",name:"Kaoruko Ange",emoji:"👼",g:"#9d174d",rar:"mythique",cost:90000000,prod:3400000,desc:"La gardienne légendaire de YumeClicker"},
+];
+const UPGRADES=[
+ {id:"clic1",name:"Doigt entraîné",emoji:"☝️",cost:200,desc:"Clic ×2",apply:s=>s.clickMult*=2},
+ {id:"auto1",name:"Équipe soudée",emoji:"🤝",cost:2500,desc:"Production des héros +50 %",apply:s=>s.prodMult*=1.5},
+ {id:"clic2",name:"Clic de foudre",emoji:"⚡",cost:20000,desc:"Clic ×2",apply:s=>s.clickMult*=2},
+ {id:"auto2",name:"Aura de héros",emoji:"🔥",cost:200000,desc:"Production des héros ×2",apply:s=>s.prodMult*=2},
+ {id:"clic3",name:"Clic divin",emoji:"🌟",cost:1500000,desc:"Clic ×3",apply:s=>s.clickMult*=3},
+ {id:"auto3",name:"Légende vivante",emoji:"👑",cost:12000000,desc:"Production des héros ×2",apply:s=>s.prodMult*=2},
+];
+const RAR={commun:"Commun",rare:"Rare",epique:"Épique",legendaire:"Légendaire",mythique:"Mythique"};
+let S;
+try{S=JSON.parse(localStorage.getItem("yumeclicker-v1"))||null}catch(e){S=null}
+if(!S||typeof S.pts!=="number")S={pts:0,total:0,clicks:0,heroes:{},upgrades:{},clickMult:1,prodMult:1,last:Date.now()};
+let tab="heros";
+const $=id=>document.getElementById(id);
+const fmt=n=>{n=Math.floor(n);if(n<1000)return""+n;const u=["k","M","Md","T","Qa","Qi"];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2).replace(".",",")+" "+u[i]};
+const heroCost=h=>Math.ceil(h.cost*Math.pow(1.15,S.heroes[h.id]||0));
+const perSec=()=>HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0)*h.prod,0)*S.prodMult;
+const perClick=()=>S.clickMult;
+const level=()=>Math.floor(Math.sqrt(S.total/500))+1;
+const lvlNeed=l=>500*Math.pow(l,2);
+function save(){S.last=Date.now();try{localStorage.setItem("yumeclicker-v1",JSON.stringify(S))}catch(e){}}
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
+// Gains hors ligne (plafonnés à 8 h, à 50 %)
+(function(){const away=(Date.now()-(S.last||Date.now()))/1000;const gain=perSec()*Math.min(away,8*3600)*0.5;if(gain>=10){S.pts+=gain;S.total+=gain;setTimeout(()=>toast("🌙 Pendant ton absence, tes héros ont récolté "+fmt(gain)+" éclats !"),600)}})();
+function render(){
+ $("pts").textContent=fmt(S.pts);
+ $("rate").textContent="par clic : "+fmt(perClick())+" · par seconde : "+fmt(perSec());
+ const l=level(),cur=lvlNeed(l-1),next=lvlNeed(l);
+ $("lvlfill").style.width=Math.min(100,Math.max(0,(S.total-cur)/(next-cur)*100))+"%";
+ $("lvltxt").textContent="Niveau "+l+" · encore "+fmt(Math.max(0,next-S.total))+" éclats pour le niveau "+(l+1);
+ const list=$("list");list.innerHTML="";
+ if(tab==="heros"){
+  HEROES.forEach(h=>{
+   const n=S.heroes[h.id]||0,c=heroCost(h),unlocked=n>0||S.total>=h.cost*0.5;
+   const d=document.createElement("div");d.className="card"+(unlocked?"":" locked");
+   d.innerHTML=`<div class="ava" style="--g:${h.g}">${unlocked?h.emoji:"❓"}</div>
+    <div class="info"><span class="rar r-${h.rar}">${RAR[h.rar]}</span>
+    <div class="name">${unlocked?h.name:"Héros mystère"}</div>
+    <div class="meta">${unlocked?h.desc+"<br>+"+fmt(h.prod*S.prodMult)+" éclats/s chacun":"Atteins "+fmt(h.cost*0.5)+" éclats au total pour le révéler"}</div></div>
+    ${n?`<div class="count">×${n}</div>`:""}
+    <button class="buy" ${S.pts<c?"disabled":""}>${n?"Améliorer":"Débloquer"}<br>✦ ${fmt(c)}</button>`;
+   d.querySelector(".buy").onclick=()=>{if(S.pts<c)return;S.pts-=c;S.heroes[h.id]=n+1;if(!n)toast("🎉 "+h.name+" rejoint ton équipe !");save();render()};
+   list.appendChild(d);
+  });
+ }else{
+  UPGRADES.forEach(u=>{
+   const owned=!!S.upgrades[u.id];
+   const d=document.createElement("div");d.className="card"+(owned?" locked":"");
+   d.innerHTML=`<div class="ava" style="--g:#4c1d95">${u.emoji}</div>
+    <div class="info"><div class="name">${u.name}</div><div class="meta">${u.desc}</div></div>
+    <button class="buy" ${owned||S.pts<u.cost?"disabled":""}>${owned?"✅ Obtenu":"✦ "+fmt(u.cost)}</button>`;
+   if(!owned)d.querySelector(".buy").onclick=()=>{if(S.pts<u.cost)return;S.pts-=u.cost;S.upgrades[u.id]=1;u.apply(S);toast("⚡ "+u.name+" activé : "+u.desc);save();render()};
+   list.appendChild(d);
+  });
+ }
+ const owned=HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0),0);
+ const unlocked=HEROES.filter(h=>(S.heroes[h.id]||0)>0).length;
+ $("stats").innerHTML=[
+  [fmt(S.total),"éclats récoltés au total"],[fmt(S.clicks),"clics"],[level(),"niveau"],
+  [unlocked+" / "+HEROES.length,"héros débloqués"],[owned,"héros dans ton équipe"],
+  [fmt(perSec()),"éclats par seconde"],[fmt(perClick()),"éclats par clic"],
+  [Object.keys(S.upgrades).length+" / "+UPGRADES.length,"améliorations"],
+ ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+let lastLvl=level();
+$("orb").addEventListener("pointerdown",e=>{
+ const g=perClick();S.pts+=g;S.total+=g;S.clicks++;
+ const f=document.createElement("div");f.className="float";f.textContent="+"+fmt(g);
+ f.style.left=(e.clientX-14+Math.random()*28-14)+"px";f.style.top=(e.clientY-30)+"px";
+ f.style.fontSize=(1.05+Math.random()*0.5)+"rem";document.body.appendChild(f);
+ setTimeout(()=>f.remove(),1000);
+ if(level()>lastLvl){lastLvl=level();toast("⭐ Niveau "+lastLvl+" atteint !")}
+ render();
+});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ $("view-jeu").hidden=b.dataset.view!=="jeu";$("view-stats").hidden=b.dataset.view!=="stats";render();
+});
+$("reset").onclick=()=>{if(confirm("Réinitialiser toute ta partie YumeClicker ?")){localStorage.removeItem("yumeclicker-v1");location.reload()}};
+setInterval(()=>{const g=perSec()/10;if(g>0){S.pts+=g;S.total+=g;if(level()>lastLvl){lastLvl=level();toast("⭐ Niveau "+lastLvl+" atteint !")}render()}},100);
+setInterval(save,5000);addEventListener("beforeunload",save);
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
