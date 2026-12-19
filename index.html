@@ -8,17 +8,21 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:dark;--bg:#150b2e;--bg2:#1b1035;--card:#241547;--card2:#2d1b57;--txt:#f4efff;--mut:#b9a8e8;--acc:#8b5cf6;--acc2:#22d3ee;--gold:#fbbf24;--pink:#f472b6;--ok:#34d399;--r:20px}
+:root{color-scheme:dark;--bg:#150b2e;--card:#241547;--card2:#2d1b57;--txt:#f4efff;--mut:#b9a8e8;--acc:#8b5cf6;--acc2:#22d3ee;--gold:#fbbf24;--pink:#f472b6;--ok:#34d399;--r:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#3b1d7a 0%,var(--bg) 60%);color:var(--txt);min-height:100dvh;overflow-x:hidden}
 .stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%,#c4b5fd 50%,transparent 51%),radial-gradient(2px 2px at 88% 44%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 64%,#67e8f9 50%,transparent 51%),radial-gradient(2px 2px at 58% 82%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 88%,#f9a8d4 50%,transparent 51%)}
-header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(21,11,46,.82);padding:12px 16px 8px;text-align:center}
-h1{margin:0;font-size:1.45rem;letter-spacing:.3px}h1 .y{background:linear-gradient(90deg,var(--acc2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(21,11,46,.85);padding:12px 16px 8px;text-align:center}
+h1{margin:0;font-size:1.45rem}h1 .y{background:linear-gradient(90deg,var(--acc2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);font-size:.82rem;margin-top:2px}
+.authbar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.authbar .who{color:var(--mut);font-size:.82rem;font-weight:600;max-width:70vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pillbtn{border:1px solid #3b256e;background:var(--card);color:var(--txt);padding:7px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.85rem}
 .score{font-size:2.1rem;font-weight:800;line-height:1.1;margin-top:8px}
 .score small{font-size:.95rem;color:var(--gold)}
 .rate{color:var(--mut);font-size:.88rem}
-.lvlbar{max-width:520px;margin:10px auto 2px;background:#120826;border:1px solid #3b256e;border-radius:999px;height:14px;overflow:hidden;position:relative}
+.boost{color:var(--gold);font-weight:800;font-size:.9rem;min-height:1.1em}
+.lvlbar{max-width:520px;margin:8px auto 2px;background:#120826;border:1px solid #3b256e;border-radius:999px;height:14px;overflow:hidden}
 .lvlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px;transition:width .35s}
 .lvltxt{font-size:.78rem;color:var(--mut);margin-top:4px}
 main{max-width:980px;margin:0 auto;padding:8px 14px 110px;position:relative;z-index:1}
@@ -29,16 +33,27 @@ main{max-width:980px;margin:0 auto;padding:8px 14px 110px;position:relative;z-in
 .orb small{position:absolute;bottom:16%;font-size:.8rem;font-weight:700;color:#e9e2ff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .float{position:fixed;z-index:9;font-weight:800;color:var(--gold);pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 @keyframes up{to{transform:translateY(-90px) scale(1.15);opacity:0}}
-.tabs{display:flex;gap:8px;justify-content:center;margin:16px 0 12px;flex-wrap:wrap}
-.tab{border:1px solid #3b256e;background:var(--card);color:var(--txt);padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.92rem}
+.golden{position:fixed;z-index:11;width:74px;height:74px;border-radius:50%;border:3px solid #fde68a;cursor:pointer;font-size:2.1rem;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fef3c7,#f59e0b 55%,#b45309);box-shadow:0 0 34px rgba(251,191,36,.9);animation:goldpop .35s ease-out;touch-action:manipulation}
+@keyframes goldpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.boss{max-width:640px;margin:14px auto 4px;background:linear-gradient(160deg,#3b1030,#241547);border:1px solid #7f1d3a;border-radius:var(--r);padding:14px;text-align:center}
+.boss h3{margin:0 0 4px;font-size:1.05rem}
+.boss .bmeta{color:var(--mut);font-size:.84rem}
+.bossface{font-size:3rem;line-height:1.15;cursor:pointer;user-select:none;touch-action:manipulation;background:none;border:none;color:inherit;padding:2px 10px}
+.bossface:active{transform:scale(.92)}
+.hpbar{background:#120826;border:1px solid #7f1d3a;border-radius:999px;height:16px;overflow:hidden;margin:8px 0 4px}
+.hpbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#f472b6);transition:width .15s}
+.tabs{display:flex;gap:8px;justify-content:flex-start;margin:16px 0 12px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid #3b256e;background:var(--card);color:var(--txt);padding:9px 15px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.9rem}
 .tab.on{background:linear-gradient(90deg,var(--acc),#6d28d9);border-color:transparent}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #3b256e;border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;min-width:0}
 .card.locked{opacity:.55;filter:saturate(.4)}
-.ava{flex:0 0 62px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),var(--g,#444);box-shadow:inset 0 -10px 18px rgba(0,0,0,.3)}
+.ava{flex:0 0 62px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),var(--g,#444);box-shadow:inset 0 -10px 18px rgba(0,0,0,.3);overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:contain;display:block}
 .info{flex:1;min-width:0}
 .name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{color:var(--mut);font-size:.8rem;line-height:1.35}
+.meta{color:var(--mut);font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
 .rar{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;display:inline-block;margin-bottom:3px}
 .r-commun{background:#334155;color:#cbd5e1}.r-rare{background:#0e4a5f;color:#67e8f9}.r-epique{background:#4c1d95;color:#c4b5fd}.r-legendaire{background:#713f12;color:#fcd34d}.r-mythique{background:#831843;color:#f9a8d4}
 .buy{flex:0 0 auto;border:none;border-radius:14px;padding:10px 12px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#fff;font-size:.85rem;min-width:86px}
@@ -48,14 +63,32 @@ main{max-width:980px;margin:0 auto;padding:8px 14px 110px;position:relative;z-in
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .stat{background:var(--card);border:1px solid #3b256e;border-radius:var(--r);padding:16px;text-align:center}
 .stat b{display:block;font-size:1.35rem;margin-bottom:2px}.stat span{color:var(--mut);font-size:.82rem}
+.panel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #3b256e;border-radius:var(--r);padding:16px;margin:14px 0;text-align:center}
+.panel p{color:var(--mut);font-size:.9rem;line-height:1.45}
+.bigbtn{border:none;border-radius:14px;padding:12px 20px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#2a1503;font-size:.95rem}
+.bigbtn:disabled{background:#2a1b4d;color:#8b7bb8;cursor:not-allowed}
 .danger{margin-top:18px;text-align:center}
 .danger button{background:none;border:1px solid #7f1d3a;color:#fda4af;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#2d1b57;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:16px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:10;max-width:92vw;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#2d1b57;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:16px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:12;max-width:92vw;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(21,11,46,.92);backdrop-filter:blur(10px);border-top:1px solid #3b256e;display:flex;justify-content:center;gap:6px;padding:10px calc(10px + env(safe-area-inset-bottom))}
 nav button{flex:1;max-width:170px;border:none;background:none;color:var(--mut);font-weight:700;font-size:.85rem;padding:8px 4px;border-radius:14px;cursor:pointer}
 nav button.on{background:var(--card2);color:var(--txt)}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.score{font-size:1.8rem}}
+dialog{background:var(--card2);color:var(--txt);border:1px solid #3b256e;border-radius:22px;padding:22px;width:min(92vw,380px)}
+dialog::backdrop{background:rgba(5,2,16,.7)}
+dialog label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
+dialog input,.pseudo input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid #3b256e;background:#170b33;color:var(--txt);font-size:1rem}
+dialog .row{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+dialog .row button{border:none;border-radius:13px;padding:12px;font-weight:800;cursor:pointer;background:var(--card);color:var(--txt)}
+dialog .row button.primary{background:linear-gradient(90deg,var(--acc),#6d28d9);color:#fff}
+.rankrow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid #3b256e;border-radius:16px;padding:11px 14px;margin-bottom:8px;min-width:0}
+.rankrow .pos{font-weight:900;color:var(--gold);flex:0 0 38px}
+.rankrow .who2{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rankrow.me{border-color:var(--gold)}
+.pseudo{display:flex;gap:8px;max-width:480px;margin:12px auto;flex-wrap:wrap}
+.pseudo input{flex:1;min-width:160px}
+pre.rules{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#120826;border-radius:14px;padding:12px;font-size:.74rem;color:var(--mut)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.score{font-size:1.8rem}.buy{min-width:78px}}
 </style>
 </head>
 <body>
@@ -63,21 +96,33 @@ nav button.on{background:var(--card2);color:var(--txt)}
 <header>
   <h1>✨ <span class="y">YumeClicker</span></h1>
   <div class="sub">Clique, débloque tes héros anime, deviens légendaire</div>
+  <div class="authbar">
+    <button class="pillbtn" id="authbtn">🔐 Se connecter</button>
+    <span class="who" id="authstate">Mode local</span>
+  </div>
   <div class="score"><span id="pts">0</span> <small>✦ éclats</small></div>
   <div class="rate" id="rate">par clic : 1 · par seconde : 0</div>
+  <div class="boost" id="boost"></div>
   <div class="lvlbar"><i id="lvlfill"></i></div>
   <div class="lvltxt" id="lvltxt">Niveau 1</div>
 </header>
 <main>
   <section id="view-jeu">
     <div class="orbwrap">
-      <button class="orb" id="orb" aria-label="Cliquer pour gagner des éclats">🌙<small>CLIQUE !</small></button>
+      <button class="orb" id="orb" aria-label="Cliquer pour gagner des éclats"><span id="orbemoji">🌙</span><small>CLIQUE !</small></button>
     </div>
-    <div class="tabs">
+    <div class="boss" id="bossbox"></div>
+    <div class="tabs" id="tabs">
       <button class="tab on" data-tab="heros">🦸 Héros</button>
       <button class="tab" data-tab="bonus">⚡ Améliorations</button>
+      <button class="tab" data-tab="quetes">🎯 Quêtes</button>
+      <button class="tab" data-tab="succes">🏆 Succès</button>
+      <button class="tab" data-tab="skins">🎨 Skins</button>
+      <button class="tab" data-tab="prestige">🌟 Prestige</button>
+      <button class="tab" data-tab="classement">👑 Classement</button>
     </div>
-    <div class="grid" id="list"></div>
+    <div id="listwrap"><div class="grid" id="list"></div></div>
+    <div id="panelwrap"></div>
   </section>
   <section id="view-stats" hidden>
     <h2 style="text-align:center">📊 Tes stats</h2>
@@ -90,19 +135,46 @@ nav button.on{background:var(--card2);color:var(--txt)}
   <button class="on" data-view="jeu">🎮 Jeu</button>
   <button data-view="stats">📊 Stats</button>
 </nav>
+
+<dialog id="auth">
+  <h2 style="margin-top:0">Connexion</h2>
+  <p style="color:var(--mut);font-size:14px">Même compte que YumeCal et YumeFig. Ta partie se synchronise entre téléphone et PC. Sans compte, le jeu reste en local sur cet appareil.</p>
+  <label for="aemail">E-mail</label><input id="aemail" type="email" autocomplete="email">
+  <label for="apass">Mot de passe</label><input id="apass" type="password" autocomplete="current-password">
+  <div class="row">
+    <button id="alogin" class="primary">Se connecter</button>
+    <button id="agoogle">Continuer avec Google</button>
+    <button id="aclose">Fermer</button>
+  </div>
+</dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
+const K="https://media.kitsu.app/characters/images/";
 const HEROES=[
- {id:"gabimaru",name:"Gabimaru",emoji:"🥷",g:"#065f46",rar:"commun",cost:15,prod:1,desc:"Le ninja qui ne meurt jamais"},
- {id:"tanjiro",name:"Tanjiro",emoji:"🌊",g:"#155e75",rar:"commun",cost:100,prod:6,desc:"Respiration de l'eau, forme du clic"},
- {id:"luffy",name:"Luffy",emoji:"👒",g:"#991b1b",rar:"rare",cost:600,prod:28,desc:"Le futur roi des pirates clique pour toi"},
- {id:"naruto",name:"Naruto",emoji:"🍥",g:"#c2410c",rar:"rare",cost:3000,prod:130,desc:"Multi-clonage : mille clics à la fois"},
- {id:"zoro",name:"Zoro",emoji:"⚔️",g:"#166534",rar:"epique",cost:15000,prod:620,desc:"Trois sabres, trois fois plus d'éclats"},
- {id:"ichigo",name:"Ichigo",emoji:"🗡️",g:"#1f2937",rar:"epique",cost:80000,prod:3200,desc:"Bankai ! La production explose"},
- {id:"gojo",name:"Gojo",emoji:"🕶️",g:"#1e3a8a",rar:"legendaire",cost:450000,prod:17000,desc:"L'infini entre tes mains"},
- {id:"frieren",name:"Frieren",emoji:"🧝‍♀️",g:"#365314",rar:"legendaire",cost:2500000,prod:95000,desc:"Mille ans de magie accumulée"},
- {id:"saitama",name:"Saitama",emoji:"👊",g:"#a16207",rar:"mythique",cost:15000000,prod:560000,desc:"Un seul clic suffit. Enfin presque."},
- {id:"kaoruko",name:"Kaoruko Ange",emoji:"👼",g:"#9d174d",rar:"mythique",cost:90000000,prod:3400000,desc:"La gardienne légendaire de YumeClicker"},
+ {id:"gabimaru",name:"Gabimaru",emoji:"🥷",img:"https://media.kitsu.app/anime/44012/poster_image/c19765297169fa7385f47cd54fbab767.jpg",g:"#065f46",rar:"commun",cost:15,prod:1,desc:"Le ninja qui ne meurt jamais"},
+ {id:"tanjiro",name:"Tanjiro",emoji:"🌊",img:K+"75716/original.jpg",g:"#155e75",rar:"commun",cost:100,prod:6,desc:"Respiration de l'eau, forme du clic"},
+ {id:"nezuko",name:"Nezuko",emoji:"🎋",img:K+"74558/original.jpg",g:"#9d174d",rar:"commun",cost:300,prod:15,desc:"Petite sœur, grande récolte"},
+ {id:"luffy",name:"Luffy",emoji:"👒",img:K+"411/original.jpg",g:"#991b1b",rar:"rare",cost:600,prod:28,desc:"Le futur roi des pirates clique pour toi"},
+ {id:"naruto",name:"Naruto",emoji:"🍥",img:K+"221/original.jpg",g:"#c2410c",rar:"rare",cost:3000,prod:130,desc:"Multi-clonage : mille clics à la fois"},
+ {id:"sasuke",name:"Sasuke",emoji:"🌑",img:K+"220/original.jpg",g:"#312e81",rar:"rare",cost:7000,prod:300,desc:"Le Sharingan voit chaque éclat"},
+ {id:"zoro",name:"Zoro",emoji:"⚔️",img:K+"413/original.jpg",g:"#166534",rar:"epique",cost:15000,prod:620,desc:"Trois sabres, trois fois plus d'éclats"},
+ {id:"levi",name:"Levi",emoji:"🧹",img:K+"39556/original.jpg",g:"#334155",rar:"epique",cost:35000,prod:1400,desc:"Le soldat le plus fort de l'humanité"},
+ {id:"ichigo",name:"Ichigo",emoji:"🗡️",img:K+"5451/original.jpg",g:"#1f2937",rar:"epique",cost:80000,prod:3200,desc:"Bankai ! La production explose"},
+ {id:"edward",name:"Edward Elric",emoji:"⚗️",img:K+"2536/original.jpg",g:"#92400e",rar:"epique",cost:180000,prod:7000,desc:"L'échange équivalent, en éclats"},
+ {id:"gojo",name:"Gojo",emoji:"🕶️",img:"https://media.kitsu.app/character/105898/image/8a8a441392fe5191c2449460e7338ce6.jpg",g:"#1e3a8a",rar:"legendaire",cost:450000,prod:17000,desc:"L'infini entre tes mains"},
+ {id:"yuji",name:"Yuji Itadori",emoji:"👊",img:"https://media.kitsu.app/character/105902/image/7fddba940feccb98fbc613fce4fe2a8e.jpg",g:"#7f1d1d",rar:"legendaire",cost:1000000,prod:38000,desc:"Il avale les malédictions et les éclats"},
+ {id:"frieren",name:"Frieren",emoji:"🧝‍♀️",img:"https://media.kitsu.app/anime/46474/poster_image/99d7df09d8cb9360b1e02825372ce612.jpg",g:"#365314",rar:"legendaire",cost:2500000,prod:95000,desc:"Mille ans de magie accumulée"},
+ {id:"asuna",name:"Asuna",emoji:"🤺",img:K+"35731/original.jpg",g:"#9a3412",rar:"legendaire",cost:5000000,prod:190000,desc:"L'éclair d'Aincrad récolte à toute vitesse"},
+ {id:"saitama",name:"Saitama",emoji:"💥",img:K+"57048/original.jpg",g:"#a16207",rar:"mythique",cost:15000000,prod:560000,desc:"Un seul clic suffit. Enfin presque."},
+ {id:"killua",name:"Killua",emoji:"⚡",img:K+"2818/original.jpg",g:"#155e75",rar:"mythique",cost:30000000,prod:1100000,desc:"Dieu de la foudre, récolte électrique"},
+ {id:"mikasa",name:"Mikasa",emoji:"🧣",img:K+"38505/original.jpg",g:"#713f12",rar:"mythique",cost:45000000,prod:1700000,desc:"Elle protège ta récolte coûte que coûte"},
+ {id:"gon",name:"Gon",emoji:"🎣",img:K+"2816/original.jpg",g:"#166534",rar:"mythique",cost:60000000,prod:2300000,desc:"Un Nen immense, des éclats immenses"},
+ {id:"goku",name:"Goku",emoji:"🐉",img:K+"4119/original.jpg",g:"#c2410c",rar:"mythique",cost:75000000,prod:2900000,desc:"Ultra Instinct de la récolte"},
+ {id:"kaoruko",name:"Kaoruko Ange",emoji:"👼",img:"https://media.kitsu.app/anime/49205/poster_image/2f9c5da04cea44def6cf75be21e894c2.jpg",g:"#9d174d",rar:"mythique",cost:90000000,prod:3400000,desc:"La gardienne légendaire de YumeClicker"},
 ];
 const UPGRADES=[
  {id:"clic1",name:"Doigt entraîné",emoji:"☝️",cost:200,desc:"Clic ×2",apply:s=>s.clickMult*=2},
@@ -112,81 +184,464 @@ const UPGRADES=[
  {id:"clic3",name:"Clic divin",emoji:"🌟",cost:1500000,desc:"Clic ×3",apply:s=>s.clickMult*=3},
  {id:"auto3",name:"Légende vivante",emoji:"👑",cost:12000000,desc:"Production des héros ×2",apply:s=>s.prodMult*=2},
 ];
+const SKINS=[
+ {id:"lune",name:"Lune violette",emoji:"🌙",cost:0,desc:"Le skin d'origine",bg:"radial-gradient(circle at 32% 28%,#c4b5fd 0%,#8b5cf6 38%,#5b21b6 72%,#3b1478 100%)"},
+ {id:"sakura",name:"Sakura rose",emoji:"🌸",cost:50000,desc:"Pétales et douceur",bg:"radial-gradient(circle at 32% 28%,#fbcfe8 0%,#f472b6 42%,#be185d 75%,#831843 100%)"},
+ {id:"soleil",name:"Soleil doré",emoji:"☀️",cost:500000,desc:"Il brille comme tes éclats",bg:"radial-gradient(circle at 32% 28%,#fef3c7 0%,#fbbf24 42%,#d97706 75%,#92400e 100%)"},
+ {id:"galaxie",name:"Galaxie",emoji:"🌌",cost:5000000,desc:"Un univers dans ta main",bg:"radial-gradient(circle at 32% 28%,#67e8f9 0%,#2563eb 40%,#4c1d95 75%,#120826 100%)"},
+ {id:"feu",name:"Feu de héros",emoji:"🔥",cost:25000000,desc:"Pour les cliqueurs enragés",bg:"radial-gradient(circle at 32% 28%,#fde68a 0%,#f97316 42%,#dc2626 75%,#7f1d1d 100%)"},
+ {id:"ange",name:"Ange légendaire",emoji:"👼",cost:0,prestige:1,desc:"Débloqué après ton premier prestige",bg:"radial-gradient(circle at 32% 28%,#ffffff 0%,#fbcfe8 42%,#c4b5fd 75%,#7c3aed 100%)"},
+];
+const BOSSES=[
+ {name:"Sukuna",emoji:"👹"},{name:"Kaido",emoji:"🐲"},{name:"Madara",emoji:"🌕"},
+ {name:"Muzan",emoji:"🎩"},{name:"Aizen",emoji:"🦋"},{name:"Frieza",emoji:"👽"},
+ {name:"Meruem",emoji:"🐜"},{name:"All For One",emoji:"🎭"},
+];
 const RAR={commun:"Commun",rare:"Rare",epique:"Épique",legendaire:"Légendaire",mythique:"Mythique"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>{n=Math.floor(n);if(n<1000)return""+n;const u=["k","M","Md","T","Qa","Qi"];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2).replace(".",",")+" "+u[i]};
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+function freshState(){return{pts:0,total:0,lifetime:0,clicks:0,heroes:{},upgrades:{},clickMult:1,prodMult:1,
+ prestige:0,prestiges:0,achievements:{},skins:{lune:1},skin:"lune",pseudo:"Yaoro",
+ bossLevel:1,bossKills:0,goldenCaught:0,quests:null,daily:null,last:Date.now(),updatedAt:0};}
 let S;
 try{S=JSON.parse(localStorage.getItem("yumeclicker-v1"))||null}catch(e){S=null}
-if(!S||typeof S.pts!=="number")S={pts:0,total:0,clicks:0,heroes:{},upgrades:{},clickMult:1,prodMult:1,last:Date.now()};
-let tab="heros";
-const $=id=>document.getElementById(id);
-const fmt=n=>{n=Math.floor(n);if(n<1000)return""+n;const u=["k","M","Md","T","Qa","Qi"];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2).replace(".",",")+" "+u[i]};
+if(!S||typeof S.pts!=="number")S=freshState();
+S=Object.assign(freshState(),S);
+if(!S.lifetime)S.lifetime=S.total||0;
+if(!S.pseudo)S.pseudo="Yaoro";
+let tab="heros",boss=null,goldenUntil=0,lastLvl=1;
+const prestigeMult=()=>1+S.prestige*0.10;
+const goldenMult=()=>Date.now()<goldenUntil?3:1;
 const heroCost=h=>Math.ceil(h.cost*Math.pow(1.15,S.heroes[h.id]||0));
-const perSec=()=>HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0)*h.prod,0)*S.prodMult;
-const perClick=()=>S.clickMult;
+const perSecBase=()=>HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0)*h.prod,0)*S.prodMult*prestigeMult();
+const perSec=()=>perSecBase()*goldenMult();
+const perClick=()=>S.clickMult*prestigeMult()*goldenMult();
 const level=()=>Math.floor(Math.sqrt(S.total/500))+1;
 const lvlNeed=l=>500*Math.pow(l,2);
-function save(){S.last=Date.now();try{localStorage.setItem("yumeclicker-v1",JSON.stringify(S))}catch(e){}}
-let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
+const teamCount=()=>HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0),0);
+const unlockedCount=()=>HEROES.filter(h=>(S.heroes[h.id]||0)>0).length;
+
+function ensureDaily(){
+ const t=todayStr();
+ if(!S.daily||S.daily.date!==t)S.daily={date:t,clicks:0,earned:0,buys:0,boss:0};
+ if(!S.quests||S.quests.date!==t){
+  const seed=[...t].reduce((a,c)=>a+c.charCodeAt(0),0);
+  const earnTarget=Math.max(5000,Math.round((S.lifetime*0.02+perSecBase()*300)/100)*100);
+  const pool=[
+   {id:"q-clicks",type:"clicks",label:"Cliquer "+(150+seed%4*50)+" fois",target:150+seed%4*50,reward:Math.max(1000,earnTarget*0.2)},
+   {id:"q-earn",type:"earned",label:"Récolter "+fmt(earnTarget)+" éclats aujourd'hui",target:earnTarget,reward:earnTarget*0.25},
+   {id:"q-buys",type:"buys",label:"Acheter "+(5+seed%3*5)+" héros ou améliorations",target:5+seed%3*5,reward:Math.max(1500,earnTarget*0.3)},
+   {id:"q-boss",type:"boss",label:"Vaincre "+(1+seed%3)+" boss",target:1+seed%3,reward:Math.max(2500,earnTarget*0.4)},
+  ];
+  const list=[pool[seed%4],pool[(seed+1)%4],pool[(seed+2)%4]].map(q=>({...q,reward:Math.round(q.reward),claimed:0}));
+  S.quests={date:t,list};
+ }
+}
+function gain(n,countQuest=true){
+ if(!(n>0))return;
+ S.pts+=n;S.total+=n;S.lifetime+=n;
+ ensureDaily();if(countQuest)S.daily.earned+=n;
+}
+function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.pseudo,S.quests&&S.quests.list.map(q=>q.claimed)]);}
+let lastSig=null,startupSig=null;
+function save(){
+ S.last=Date.now();
+ const sig=stateSig();
+ if(lastSig===null)lastSig=sig;
+ else if(sig!==lastSig){S.updatedAt=Date.now();lastSig=sig;}
+ try{localStorage.setItem("yumeclicker-v1",JSON.stringify(S))}catch(e){}
+ syncUp();
+}
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3400)}
+
 // Gains hors ligne (plafonnés à 8 h, à 50 %)
-(function(){const away=(Date.now()-(S.last||Date.now()))/1000;const gain=perSec()*Math.min(away,8*3600)*0.5;if(gain>=10){S.pts+=gain;S.total+=gain;setTimeout(()=>toast("🌙 Pendant ton absence, tes héros ont récolté "+fmt(gain)+" éclats !"),600)}})();
-function render(){
+let offlineDoneFor=0;
+function applyOffline(){
+ if(offlineDoneFor===S.last)return;offlineDoneFor=S.last;
+ const away=(Date.now()-(S.last||Date.now()))/1000;
+ const g=perSecBase()*Math.min(Math.max(away,0),8*3600)*0.5;
+ if(g>=10){gain(g);setTimeout(()=>toast("🌙 Pendant ton absence, tes héros ont récolté "+fmt(g)+" éclats !"),600)}
+}
+
+// --- Succès ---------------------------------------------------------------
+const ACHIEVEMENTS=[
+ {id:"a-click1",emoji:"☝️",name:"Premier clic",desc:"Cliquer 1 fois",reward:50,test:()=>S.clicks>=1},
+ {id:"a-click1k",emoji:"🖱️",name:"Doigt en feu",desc:"Cliquer 1 000 fois",reward:5000,test:()=>S.clicks>=1000},
+ {id:"a-click10k",emoji:"🌋",name:"Doigt légendaire",desc:"Cliquer 10 000 fois",reward:100000,test:()=>S.clicks>=10000},
+ {id:"a-total10k",emoji:"✦",name:"Première récolte",desc:"Récolter 10 k éclats au total",reward:1000,test:()=>S.lifetime>=10000},
+ {id:"a-total1m",emoji:"💎",name:"Millionnaire d'éclats",desc:"Récolter 1 M d'éclats au total",reward:50000,test:()=>S.lifetime>=1e6},
+ {id:"a-total100m",emoji:"👑",name:"Empereur des éclats",desc:"Récolter 100 M d'éclats au total",reward:5000000,test:()=>S.lifetime>=1e8},
+ {id:"a-heroes5",emoji:"🦸",name:"Petite équipe",desc:"Débloquer 5 héros différents",reward:5000,test:()=>unlockedCount()>=5},
+ {id:"a-heroes10",emoji:"⚔️",name:"Grande équipe",desc:"Débloquer 10 héros différents",reward:100000,test:()=>unlockedCount()>=10},
+ {id:"a-heroes20",emoji:"🌌",name:"Collection complète",desc:"Débloquer les 20 héros",reward:10000000,test:()=>unlockedCount()>=20},
+ {id:"a-team50",emoji:"🏰",name:"Armée de héros",desc:"Avoir 50 héros dans ton équipe",reward:50000,test:()=>teamCount()>=50},
+ {id:"a-boss1",emoji:"👹",name:"Chasseur de boss",desc:"Vaincre ton premier boss",reward:5000,test:()=>S.bossKills>=1},
+ {id:"a-boss10",emoji:"🐲",name:"Terreur des boss",desc:"Vaincre 10 boss",reward:250000,test:()=>S.bossKills>=10},
+ {id:"a-golden5",emoji:"🌟",name:"Attrape-étoiles",desc:"Attraper 5 orbes dorés",reward:50000,test:()=>S.goldenCaught>=5},
+ {id:"a-lvl10",emoji:"⭐",name:"Niveau 10",desc:"Atteindre le niveau 10",reward:10000,test:()=>level()>=10},
+ {id:"a-lvl25",emoji:"🌠",name:"Niveau 25",desc:"Atteindre le niveau 25",reward:1000000,test:()=>level()>=25},
+ {id:"a-prestige",emoji:"♾️",name:"Renaissance",desc:"Faire ton premier prestige",reward:100000,test:()=>S.prestiges>=1},
+];
+function checkAchievements(){
+ let changed=false;
+ ACHIEVEMENTS.forEach(a=>{
+  if(!S.achievements[a.id]&&a.test()){
+   S.achievements[a.id]=Date.now();gain(a.reward,false);changed=true;
+   toast("🏆 Succès débloqué : "+a.name+" (+"+fmt(a.reward)+" éclats)");
+  }
+ });
+ if(changed)save();
+}
+
+// --- Boss -----------------------------------------------------------------
+function bossDef(){const b=BOSSES[(S.bossLevel-1)%BOSSES.length];
+ const hp=Math.round(200*Math.pow(1.65,S.bossLevel-1)+perSecBase()*20);
+ return{name:b.name,emoji:b.emoji,hpMax:hp,loot:Math.round(hp*0.6+perSecBase()*30+500)};}
+function renderBoss(){
+ const box=$("bossbox"),d=bossDef();
+ if(!boss){
+  box.innerHTML=`<h3>👹 Boss niveau ${S.bossLevel} : ${d.name}</h3>
+   <div class="bmeta">${fmt(d.hpMax)} PV · loot estimé ✦ ${fmt(d.loot)} · 30 secondes pour le vaincre en cliquant dessus</div>
+   <div style="margin-top:10px"><button class="bigbtn" id="bossstart">⚔️ Affronter ${d.name}</button></div>`;
+  $("bossstart").onclick=()=>{boss={...d,hp:d.hpMax,ends:Date.now()+30000};renderBoss();};
+  return;
+ }
+ const left=Math.max(0,Math.ceil((boss.ends-Date.now())/1000));
+ box.innerHTML=`<h3>${boss.emoji} ${boss.name} — niveau ${S.bossLevel}</h3>
+  <button class="bossface" id="bossface" aria-label="Frapper le boss">${boss.emoji}</button>
+  <div class="hpbar"><i style="width:${Math.max(0,boss.hp/boss.hpMax*100)}%"></i></div>
+  <div class="bmeta">${fmt(Math.max(0,boss.hp))} / ${fmt(boss.hpMax)} PV · ⏱️ ${left} s · loot ✦ ${fmt(boss.loot)}</div>`;
+ $("bossface").addEventListener("pointerdown",e=>{
+  if(!boss)return;
+  const dmg=perClick()+perSecBase()*0.05;
+  boss.hp-=dmg;S.clicks++;ensureDaily();S.daily.clicks++;
+  floatText(e,"-"+fmt(dmg),"#fda4af");
+  if(boss.hp<=0){
+   const loot=boss.loot;boss=null;S.bossKills++;S.bossLevel++;ensureDaily();S.daily.boss++;
+   gain(loot);toast("🎉 Boss vaincu ! Loot : +"+fmt(loot)+" éclats");
+   checkAchievements();save();
+  }
+  renderBoss();renderHead();
+ });
+}
+
+// --- Orbe doré ------------------------------------------------------------
+function scheduleGolden(){
+ setTimeout(()=>{
+  if(!document.hidden){
+   const g=document.createElement("button");g.className="golden";g.textContent="⭐";
+   g.setAttribute("aria-label","Orbe doré : bonus temporaire");
+   g.style.left=(8+Math.random()*72)+"vw";g.style.top=(18+Math.random()*55)+"vh";
+   document.body.appendChild(g);
+   const kill=setTimeout(()=>g.remove(),12000);
+   g.onclick=()=>{
+    clearTimeout(kill);g.remove();S.goldenCaught++;
+    goldenUntil=Date.now()+30000;
+    toast("🌟 Orbe doré ! Production et clics ×3 pendant 30 secondes");
+    checkAchievements();save();renderHead();
+   };
+  }
+  scheduleGolden();
+ },45000+Math.random()*75000);
+}
+
+// --- Rendu ----------------------------------------------------------------
+function floatText(e,txt,color){
+ const f=document.createElement("div");f.className="float";f.textContent=txt;
+ if(color)f.style.color=color;
+ f.style.left=(e.clientX-14+Math.random()*28-14)+"px";f.style.top=(e.clientY-30)+"px";
+ f.style.fontSize=(1.05+Math.random()*0.5)+"rem";document.body.appendChild(f);
+ setTimeout(()=>f.remove(),1000);
+}
+function applySkin(){
+ const sk=SKINS.find(s=>s.id===S.skin)||SKINS[0];
+ $("orb").style.background=sk.bg;$("orbemoji").textContent=sk.emoji;
+}
+function renderHead(){
  $("pts").textContent=fmt(S.pts);
- $("rate").textContent="par clic : "+fmt(perClick())+" · par seconde : "+fmt(perSec());
+ $("rate").textContent="par clic : "+fmt(perClick())+" · par seconde : "+fmt(perSec())+(S.prestige?" · prestige +"+(S.prestige*10)+" %":"");
+ $("boost").textContent=Date.now()<goldenUntil?"🌟 BONUS DORÉ ×3 — encore "+Math.ceil((goldenUntil-Date.now())/1000)+" s":"";
  const l=level(),cur=lvlNeed(l-1),next=lvlNeed(l);
  $("lvlfill").style.width=Math.min(100,Math.max(0,(S.total-cur)/(next-cur)*100))+"%";
  $("lvltxt").textContent="Niveau "+l+" · encore "+fmt(Math.max(0,next-S.total))+" éclats pour le niveau "+(l+1);
- const list=$("list");list.innerHTML="";
+}
+function cardHTML(avaInner,g,rar,name,meta,count,btnLabel,btnDisabled){
+ return `<div class="ava" style="--g:${g}">${avaInner}</div>
+  <div class="info">${rar?`<span class="rar r-${rar}">${RAR[rar]}</span>`:""}
+  <div class="name">${name}</div><div class="meta">${meta}</div></div>
+  ${count?`<div class="count">${count}</div>`:""}
+  <button class="buy" ${btnDisabled?"disabled":""}>${btnLabel}</button>`;
+}
+function render(){
+ ensureDaily();renderHead();applySkin();
+ const list=$("list"),panel=$("panelwrap");
+ list.innerHTML="";panel.innerHTML="";
+ list.parentElement.hidden=!(tab==="heros"||tab==="bonus"||tab==="succes"||tab==="skins");
  if(tab==="heros"){
   HEROES.forEach(h=>{
    const n=S.heroes[h.id]||0,c=heroCost(h),unlocked=n>0||S.total>=h.cost*0.5;
    const d=document.createElement("div");d.className="card"+(unlocked?"":" locked");
-   d.innerHTML=`<div class="ava" style="--g:${h.g}">${unlocked?h.emoji:"❓"}</div>
-    <div class="info"><span class="rar r-${h.rar}">${RAR[h.rar]}</span>
-    <div class="name">${unlocked?h.name:"Héros mystère"}</div>
-    <div class="meta">${unlocked?h.desc+"<br>+"+fmt(h.prod*S.prodMult)+" éclats/s chacun":"Atteins "+fmt(h.cost*0.5)+" éclats au total pour le révéler"}</div></div>
-    ${n?`<div class="count">×${n}</div>`:""}
-    <button class="buy" ${S.pts<c?"disabled":""}>${n?"Améliorer":"Débloquer"}<br>✦ ${fmt(c)}</button>`;
-   d.querySelector(".buy").onclick=()=>{if(S.pts<c)return;S.pts-=c;S.heroes[h.id]=n+1;if(!n)toast("🎉 "+h.name+" rejoint ton équipe !");save();render()};
+   const ava=unlocked?`<img src="${h.img}" alt="${esc(h.name)}" loading="lazy" onerror="this.outerHTML='${h.emoji}'">`:"❓";
+   d.innerHTML=cardHTML(ava,h.g,h.rar,unlocked?esc(h.name):"Héros mystère",
+    unlocked?esc(h.desc)+"<br>+"+fmt(h.prod*S.prodMult*prestigeMult())+" éclats/s chacun":"Atteins "+fmt(h.cost*0.5)+" éclats au total pour le révéler",
+    n?"×"+n:"",(n?"Améliorer":"Débloquer")+"<br>✦ "+fmt(c),S.pts<c);
+   d.querySelector(".buy").onclick=()=>{if(S.pts<c)return;S.pts-=c;S.heroes[h.id]=n+1;ensureDaily();S.daily.buys++;
+    if(!n)toast("🎉 "+h.name+" rejoint ton équipe !");checkAchievements();save();render();renderBoss();};
    list.appendChild(d);
   });
- }else{
+ }else if(tab==="bonus"){
   UPGRADES.forEach(u=>{
    const owned=!!S.upgrades[u.id];
    const d=document.createElement("div");d.className="card"+(owned?" locked":"");
-   d.innerHTML=`<div class="ava" style="--g:#4c1d95">${u.emoji}</div>
-    <div class="info"><div class="name">${u.name}</div><div class="meta">${u.desc}</div></div>
-    <button class="buy" ${owned||S.pts<u.cost?"disabled":""}>${owned?"✅ Obtenu":"✦ "+fmt(u.cost)}</button>`;
-   if(!owned)d.querySelector(".buy").onclick=()=>{if(S.pts<u.cost)return;S.pts-=u.cost;S.upgrades[u.id]=1;u.apply(S);toast("⚡ "+u.name+" activé : "+u.desc);save();render()};
+   d.innerHTML=cardHTML(u.emoji,"#4c1d95",null,esc(u.name),esc(u.desc),"",owned?"✅ Obtenu":"✦ "+fmt(u.cost),owned||S.pts<u.cost);
+   if(!owned)d.querySelector(".buy").onclick=()=>{if(S.pts<u.cost)return;S.pts-=u.cost;S.upgrades[u.id]=1;u.apply(S);
+    ensureDaily();S.daily.buys++;toast("⚡ "+u.name+" activé : "+u.desc);save();render();};
    list.appendChild(d);
   });
+ }else if(tab==="succes"){
+  ACHIEVEMENTS.forEach(a=>{
+   const got=!!S.achievements[a.id];
+   const d=document.createElement("div");d.className="card"+(got?"":" locked");
+   d.innerHTML=cardHTML(a.emoji,got?"#713f12":"#334155",null,esc(a.name),esc(a.desc)+"<br>Récompense : ✦ "+fmt(a.reward),"",got?"🏆 Obtenu":"🔒",true);
+   list.appendChild(d);
+  });
+ }else if(tab==="skins"){
+  SKINS.forEach(sk=>{
+   const owned=!!S.skins[sk.id],active=S.skin===sk.id;
+   const canPrestige=sk.prestige&&S.prestiges>=sk.prestige;
+   const d=document.createElement("div");d.className="card"+(owned?"":" locked");
+   const label=active?"✅ Équipé":owned?"Équiper":sk.prestige?(canPrestige?"Débloquer":"🔒 Prestige requis"):"✦ "+fmt(sk.cost);
+   d.innerHTML=cardHTML(sk.emoji,"#4c1d95",null,esc(sk.name),esc(sk.desc),"",label,active||(!owned&&(sk.prestige?!canPrestige:S.pts<sk.cost)));
+   d.querySelector(".buy").onclick=()=>{
+    if(active)return;
+    if(!owned){
+     if(sk.prestige){if(!canPrestige)return;}
+     else{if(S.pts<sk.cost)return;S.pts-=sk.cost;}
+     S.skins[sk.id]=1;toast("🎨 Skin débloqué : "+sk.name);
+    }
+    S.skin=sk.id;save();render();
+   };
+   list.appendChild(d);
+  });
+ }else if(tab==="quetes"){
+  const rows=S.quests.list.map(q=>{
+   const prog=Math.min(S.daily[q.type]||0,q.target),done=prog>=q.target;
+   return `<div class="rankrow"><div class="who2">🎯 ${esc(q.label)}<br><span style="color:var(--mut);font-size:.82rem">${fmt(prog)} / ${fmt(q.target)} · récompense ✦ ${fmt(q.reward)}</span></div>
+    <button class="buy" data-q="${q.id}" ${!done||q.claimed?"disabled":""}>${q.claimed?"✅ Réclamée":done?"Réclamer":"En cours"}</button></div>`;
+  }).join("");
+  panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🎯 Quêtes du jour</h3>
+   <p>Elles changent chaque jour à minuit. Termine-les et réclame tes éclats bonus.</p>${rows}</div>`;
+  panel.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+   const q=S.quests.list.find(x=>x.id===b.dataset.q);
+   if(!q||q.claimed||(S.daily[q.type]||0)<q.target)return;
+   q.claimed=1;gain(q.reward,false);toast("🎯 Quête terminée : +"+fmt(q.reward)+" éclats");save();render();
+  });
+ }else if(tab==="prestige"){
+  const gainP=Math.floor(Math.sqrt(S.total/1e6));
+  panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🌟 Prestige</h3>
+   <p>Repars à zéro (éclats, héros et améliorations de cette partie) en échange de <b>points de prestige</b> permanents : chaque point donne <b>+10 %</b> de production et de clics, pour toujours.<br>
+   Tu gardes tes succès, tes skins, tes quêtes et ton niveau de boss.</p>
+   <p>Points de prestige actuels : <b>${S.prestige}</b> (+${S.prestige*10} %) · prestiges effectués : ${S.prestiges}<br>
+   En prestigiant maintenant, tu gagnerais <b>${gainP} point(s)</b>${gainP?"":" — il faut au moins 1 M d'éclats récoltés dans cette partie pour gagner 1 point"}.</p>
+   <button class="bigbtn" id="doprestige" ${gainP<1?"disabled":""}>🌟 Prestigier (+${gainP} point${gainP>1?"s":""})</button></div>`;
+  const btn=$("doprestige");
+  if(btn)btn.onclick=()=>{
+   if(gainP<1||!confirm("Prestigier ? Tu repars à zéro avec +"+gainP+" point(s) de prestige permanent(s)."))return;
+   const keep={lifetime:S.lifetime,clicks:S.clicks,prestige:S.prestige+gainP,prestiges:S.prestiges+1,
+    achievements:S.achievements,skins:S.skins,skin:S.skin,pseudo:S.pseudo,bossLevel:S.bossLevel,
+    bossKills:S.bossKills,goldenCaught:S.goldenCaught,quests:S.quests,daily:S.daily};
+   S=Object.assign(freshState(),keep);boss=null;goldenUntil=0;lastLvl=1;
+   toast("🌟 Prestige effectué ! Bonus permanent : +"+(S.prestige*10)+" %");
+   checkAchievements();save();render();renderBoss();
+  };
+ }else if(tab==="classement"){
+  panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">👑 Classement des joueurs</h3>
+   <p>Production totale de tous les temps, entre joueurs connectés. ${fbUser?"Tu y participes avec ton pseudo ci-dessous.":"Connecte-toi avec ton compte pour y apparaître et voir les autres joueurs."}</p>
+   <div class="pseudo"><input id="pseudo" maxlength="24" value="${esc(S.pseudo)}" aria-label="Ton pseudo dans le classement">
+   <button class="pillbtn" id="savepseudo">💾 Pseudo</button>
+   <button class="pillbtn" id="refreshlb">🔄 Actualiser</button></div>
+   <div id="lbrows"><p>Chargement…</p></div></div>`;
+  $("savepseudo").onclick=()=>{
+   const v=$("pseudo").value.trim().slice(0,24);
+   S.pseudo=v||"Yaoro";save();writeLeaderboard(true);toast("Pseudo du classement : "+S.pseudo);render();
+  };
+  $("refreshlb").onclick=()=>loadLeaderboard();
+  loadLeaderboard();
  }
- const owned=HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0),0);
- const unlocked=HEROES.filter(h=>(S.heroes[h.id]||0)>0).length;
+ const owned=teamCount(),unlocked=unlockedCount();
  $("stats").innerHTML=[
-  [fmt(S.total),"éclats récoltés au total"],[fmt(S.clicks),"clics"],[level(),"niveau"],
+  [fmt(S.lifetime),"éclats récoltés au total (toutes parties)"],[fmt(S.total),"éclats cette partie"],
+  [fmt(S.clicks),"clics"],[level(),"niveau"],
   [unlocked+" / "+HEROES.length,"héros débloqués"],[owned,"héros dans ton équipe"],
   [fmt(perSec()),"éclats par seconde"],[fmt(perClick()),"éclats par clic"],
   [Object.keys(S.upgrades).length+" / "+UPGRADES.length,"améliorations"],
- ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  [Object.keys(S.achievements).length+" / "+ACHIEVEMENTS.length,"succès"],
+  [S.bossKills,"boss vaincus (niveau "+S.bossLevel+")"],
+  [S.prestige+" pt (+"+(S.prestige*10)+" %)","prestige permanent"],
+  [S.goldenCaught,"orbes dorés attrapés"],
+  [fbUser?"Connecté":"Mode local","compte et synchro"],
+ ].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 }
-let lastLvl=level();
+
+// --- Compte et synchro Firebase (même projet que YumeCal/YumeFig) ---------
+const FIREBASE_CONFIG={apiKey:"AIzaSyBvZtn4JSUIc8qrsbhh94O9BwzF--BQ6nE",
+ authDomain:"agenda-anime-edae1.firebaseapp.com",projectId:"agenda-anime-edae1",
+ storageBucket:"agenda-anime-edae1.firebasestorage.app",
+ messagingSenderId:"596936783008",appId:"1:596936783008:web:9093883dbda47332c005c5"};
+let fbAuth=null,fbDb=null,fbUser=null,syncTimer=null,lastSyncWrite=0,lastLbWrite=0;
+function setAuthUI(){
+ $("authstate").textContent=fbUser?("Connecté : "+(fbUser.email||fbUser.displayName||"compte")+" · synchro active"):"Mode local";
+ $("authbtn").textContent=fbUser?"🚪 Se déconnecter":"🔐 Se connecter";
+}
+async function syncDown(){
+ if(!fbUser||!fbDb)return;
+ try{
+  const snap=await fbDb.collection("users").doc(fbUser.uid).get();
+  const raw=snap.exists&&snap.data()&&snap.data().prefs&&snap.data().prefs.yumeclickerJson;
+  if(raw){
+   try{
+    const remote=JSON.parse(raw);
+    if(remote&&typeof remote.pts==="number"&&((remote.updatedAt||0)>(S.updatedAt||0)||(startupSig&&stateSig()===startupSig&&(remote.lifetime||0)>(S.lifetime||0)))){
+     S=Object.assign(freshState(),remote);
+     if(!S.pseudo)S.pseudo="Yaoro";
+     offlineDoneFor=0;applyOffline();lastLvl=level();
+     lastSig=stateSig();startupSig=lastSig;
+     try{localStorage.setItem("yumeclicker-v1",JSON.stringify(S))}catch(e){}
+     toast("☁️ Partie récupérée depuis ton compte");
+     render();renderBoss();
+    }
+   }catch(_){}
+  }
+  await syncUp(true);writeLeaderboard(true);
+ }catch(e){console.warn("Synchro YumeClicker:",e);}
+}
+async function syncUp(now){
+ if(!fbUser||!fbDb)return;
+ const write=async()=>{
+  lastSyncWrite=Date.now();
+  try{
+   await fbDb.collection("users").doc(fbUser.uid).set(
+    {prefs:{yumeclickerJson:JSON.stringify(S)}},{merge:true});
+  }catch(e){console.warn("Synchro YumeClicker:",e);}
+ };
+ if(now){await write();return;}
+ if(Date.now()-lastSyncWrite<15000)return;
+ lastSyncWrite=Date.now();
+ clearTimeout(syncTimer);syncTimer=setTimeout(write,1200);
+}
+async function writeLeaderboard(now){
+ if(!fbUser||!fbDb)return;
+ if(!now&&Date.now()-lastLbWrite<60000)return;
+ lastLbWrite=Date.now();
+ try{
+  await fbDb.collection("leaderboard").doc(fbUser.uid).set({
+   name:(S.pseudo||"Yaoro").slice(0,24),total:Math.floor(S.lifetime||0),
+   level:level(),updatedAt:Date.now()});
+ }catch(e){console.warn("Classement YumeClicker:",e);}
+}
+async function loadLeaderboard(){
+ const box=$("lbrows");if(!box)return;
+ if(!fbDb){box.innerHTML="<p>Classement indisponible pour le moment.</p>";return;}
+ if(!fbUser){box.innerHTML="<p>Connecte-toi pour voir le classement et y apparaître.</p>";return;}
+ try{
+  await writeLeaderboard(true);
+  const snap=await fbDb.collection("leaderboard").orderBy("total","desc").limit(20).get();
+  if(!snap.size){box.innerHTML="<p>Personne au classement pour l'instant, sois le premier !</p>";return;}
+  let i=0;
+  box.innerHTML=snap.docs.map(doc=>{
+   const d=doc.data();i++;
+   const medal=i===1?"🥇":i===2?"🥈":i===3?"🥉":i+".";
+   return `<div class="rankrow${doc.id===fbUser.uid?" me":""}"><div class="pos">${medal}</div>
+    <div class="who2">${esc(d.name||"Joueur")}${doc.id===fbUser.uid?" (toi)":""}</div>
+    <div>✦ ${fmt(d.total||0)}</div></div>`;
+  }).join("");
+ }catch(e){
+  console.warn("Classement YumeClicker:",e);
+  box.innerHTML=`<p>Le classement n'est pas encore activé côté Firebase : les règles actuelles ne laissent chaque joueur lire que son propre document. Pour l'activer, ajoute ceci dans la console Firebase, Firestore, Règles, puis publie :</p>
+   <pre class="rules">match /leaderboard/{userId} {
+  allow read: if request.auth != null;
+  allow write: if request.auth != null
+    && request.auth.uid == userId;
+}</pre>
+   <p>En attendant, ta partie se synchronise normalement avec ton compte.</p>`;
+ }
+}
+try{
+ if(window.firebase){
+  const app=firebase.apps.length?firebase.apps[0]:firebase.initializeApp(FIREBASE_CONFIG);
+  fbAuth=firebase.auth(app);fbDb=firebase.firestore(app);
+  fbAuth.onAuthStateChanged(u=>{fbUser=u;setAuthUI();if(u)syncDown();if(tab==="classement")render();});
+  fbAuth.getRedirectResult().catch(()=>{});
+ }
+}catch(e){console.warn("Firebase indisponible, mode local.",e);}
+setAuthUI();
+$("authbtn").onclick=()=>{
+ if(fbUser){syncUp(true);fbAuth.signOut();toast("Déconnecté, ta partie reste sur cet appareil");return;}
+ if(!fbAuth){alert("Connexion indisponible pour le moment, le jeu reste en mode local.");return;}
+ $("auth").showModal();
+};
+$("aclose").onclick=()=>$("auth").close();
+$("alogin").onclick=async()=>{
+ try{
+  await fbAuth.signInWithEmailAndPassword($("aemail").value.trim(),$("apass").value);
+  $("auth").close();toast("☁️ Connecté, synchro de ta partie en cours");
+ }catch(_){alert("Connexion refusée : vérifie l'e-mail et le mot de passe (même compte que YumeCal).");}
+};
+$("agoogle").onclick=async()=>{
+ const provider=new firebase.auth.GoogleAuthProvider();
+ try{await fbAuth.signInWithPopup(provider);$("auth").close();}
+ catch(_){try{await fbAuth.signInWithRedirect(provider);}catch(e){
+  alert("Connexion Google impossible ici, essaie l'e-mail et le mot de passe.");}}
+};
+
+// --- Interactions ---------------------------------------------------------
+ensureDaily();applyOffline();lastLvl=level();lastSig=stateSig();startupSig=lastSig;
 $("orb").addEventListener("pointerdown",e=>{
- const g=perClick();S.pts+=g;S.total+=g;S.clicks++;
- const f=document.createElement("div");f.className="float";f.textContent="+"+fmt(g);
- f.style.left=(e.clientX-14+Math.random()*28-14)+"px";f.style.top=(e.clientY-30)+"px";
- f.style.fontSize=(1.05+Math.random()*0.5)+"rem";document.body.appendChild(f);
- setTimeout(()=>f.remove(),1000);
+ const g=perClick();gain(g);S.clicks++;ensureDaily();S.daily.clicks++;
+ floatText(e,"+"+fmt(g));
  if(level()>lastLvl){lastLvl=level();toast("⭐ Niveau "+lastLvl+" atteint !")}
+ checkAchievements();render();
+});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+ tab=b.dataset.tab;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
  render();
 });
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
  $("view-jeu").hidden=b.dataset.view!=="jeu";$("view-stats").hidden=b.dataset.view!=="stats";render();
 });
-$("reset").onclick=()=>{if(confirm("Réinitialiser toute ta partie YumeClicker ?")){localStorage.removeItem("yumeclicker-v1");location.reload()}};
-setInterval(()=>{const g=perSec()/10;if(g>0){S.pts+=g;S.total+=g;if(level()>lastLvl){lastLvl=level();toast("⭐ Niveau "+lastLvl+" atteint !")}render()}},100);
-setInterval(save,5000);addEventListener("beforeunload",save);
-render();
+$("reset").onclick=async()=>{
+ if(!confirm("Réinitialiser toute ta partie YumeClicker, prestige et succès compris ?"))return;
+ const pseudo=S.pseudo;S=freshState();S.pseudo=pseudo||"Yaoro";S.updatedAt=Date.now();lastSig=null;startupSig=null;
+ boss=null;goldenUntil=0;lastLvl=1;save();await syncUp(true);writeLeaderboard(true);
+ toast("Partie réinitialisée");render();renderBoss();
+};
+let tickN=0;
+setInterval(()=>{
+ tickN++;
+ const g=perSec()/10;
+ if(g>0){gain(g);
+  if(level()>lastLvl){lastLvl=level();toast("⭐ Niveau "+lastLvl+" atteint !")}
+ }
+ renderHead();
+ if(tickN%10===0){
+  checkAchievements();
+  if(tab==="heros"||tab==="bonus"||tab==="quetes")render();
+  if(boss)renderBoss();
+ }
+ if(boss&&Date.now()>boss.ends){
+  toast("💨 "+boss.name+" s'est enfui… réessaie quand tu es plus fort !");
+  boss=null;save();renderBoss();
+ }
+},100);
+setInterval(()=>{save();writeLeaderboard();},5000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){save();syncUp(true);}});
+addEventListener("beforeunload",save);
+render();renderBoss();scheduleGolden();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
