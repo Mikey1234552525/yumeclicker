@@ -1,17 +1,27 @@
 # ✨ YumeClicker
 
 Jeu cliqueur anime de la famille Yume : clique sur l'orbe, récolte des éclats,
-débloque 28 héros anime en photo (Gabimaru, Luffy, Zoro, Gojo, Kaoruko Ange,
-Asta, Deku, Rengoku, Eren, Saber, Shanks, Vegeta, Sung Jinwoo…),
-améliore leur production automatique et monte de niveau.
+débloque 32 héros anime en photo (Gabimaru, Luffy, Zoro, Gojo, Kaoruko Ange,
+Asta, Deku, Rengoku, Eren, Saber, Shanks, Vegeta, Sung Jinwoo et 4 héros
+limités du week-end en rotation), améliore leur production automatique et
+monte de niveau.
 
 Fonctionnalités : compte et synchro entre appareils (même compte que YumeCal
 et YumeFig, jeu jouable sans compte en local), prestige avec bonus permanent,
 orbes dorés bonus ×3, succès/badges, quêtes du jour, skins d'orbe (dont
 skins de prestige), boss à cliquer avec loot et temps de recharge, paliers
-de prestige, en-tête qui se replie au défilement, classement entre joueurs connectés (production totale,
-pseudo Yaoro par défaut ; nécessite la règle Firestore `leaderboard` affichée
-dans l'onglet Classement si elle n'est pas encore publiée), sauvegarde locale,
-gains hors ligne, PWA installable.
+de prestige, en-tête qui se replie au défilement, classement entre joueurs
+connectés, clans Firebase avec production commune et classement de clans,
+événements week-end ×2 avec héros limité, roue de la fortune quotidienne,
+collection de cartes des héros avec bonus de collection, nuit étoilée animée
+qui évolue avec le niveau, fusions dorées de 10 copies, saisons mensuelles
+avec score, classement de saison, récompenses selon le rang et badges,
+sauvegarde locale, gains hors ligne, PWA installable.
+
+Les clans, le classement et les saisons utilisent Firestore. Si les règles
+ne sont pas encore publiées, l'application affiche le texte exact à ajouter
+dans la console Firebase (collections `leaderboard`, `seasonScores`, `clans`
+et `clanMembers`). La synchro de la partie et le jeu local fonctionnent sans
+ces règles supplémentaires.
 
 En ligne : https://mikey1234552525.github.io/yumeclicker/

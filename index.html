@@ -93,11 +93,41 @@ dialog .row button.primary{background:linear-gradient(90deg,var(--acc),#6d28d9);
 .pseudo{display:flex;gap:8px;max-width:480px;margin:12px auto;flex-wrap:wrap}
 .pseudo input{flex:1;min-width:160px}
 pre.rules{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#120826;border-radius:14px;padding:12px;font-size:.74rem;color:var(--mut)}
+#nightsky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header{position:relative;z-index:1}
+body[data-night="2"]{background:radial-gradient(900px 520px at 50% -10%,#2b1a6e 0%,#120826 62%)}
+body[data-night="3"]{background:radial-gradient(1000px 560px at 20% -10%,#312e81 0%,transparent 55%),radial-gradient(900px 520px at 85% 0%,#581c87 0%,#0d0620 62%)}
+body[data-night="4"]{background:radial-gradient(1000px 600px at 15% -10%,#155e75 0%,transparent 52%),radial-gradient(1000px 600px at 88% -5%,#831843 0%,#09051a 64%)}
+body[data-night="5"]{background:radial-gradient(1100px 650px at 10% -10%,#0e7490 0%,transparent 50%),radial-gradient(1100px 650px at 90% -5%,#a21caf 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#713f12 0%,#070313 68%)}
+.eventbanner{max-width:640px;margin:8px auto 0;padding:9px 14px;border:1px solid #b45309;border-radius:999px;background:linear-gradient(90deg,rgba(120,53,15,.75),rgba(76,29,149,.75));color:#fde68a;font-weight:800;font-size:.86rem}
+.card.goldenhero{border-color:var(--gold);box-shadow:0 0 22px rgba(251,191,36,.28)}
+.fusionbadge{color:#fde68a;font-weight:900}
+.wheelwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wheel{width:min(72vw,300px);aspect-ratio:1;border-radius:50%;border:10px solid #3b256e;position:relative;display:grid;place-items:center;font-size:2.6rem;background:conic-gradient(#7c3aed 0 60deg,#0e7490 60deg 120deg,#be185d 120deg 180deg,#b45309 180deg 240deg,#166534 240deg 300deg,#312e81 300deg 360deg);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 12px rgba(255,255,255,.08);transition:transform 3.2s cubic-bezier(.12,.8,.16,1)}
+.wheel::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#170b33;border:2px solid rgba(255,255,255,.25)}
+.wheel span{position:relative;z-index:1}
+.prizelegend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%;text-align:left}
+.prizelegend div{background:var(--card);border:1px solid #3b256e;border-radius:14px;padding:10px;color:var(--mut);font-size:.84rem}
+.cardsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.playercard{background:linear-gradient(165deg,var(--card2),var(--card));border:2px solid #3b256e;border-radius:20px;padding:12px;text-align:center;min-width:0;overflow:hidden}
+.playercard.locked{opacity:.48;filter:saturate(.35)}
+.playercard.golden{border-color:var(--gold);background:linear-gradient(165deg,#713f12,#241547 58%);box-shadow:0 0 24px rgba(251,191,36,.35)}
+.playercard img{width:100%;height:128px;object-fit:contain;display:block;border-radius:14px;background:rgba(0,0,0,.18)}
+.playercard .cardemoji{height:128px;display:grid;place-items:center;font-size:3.2rem}
+.playercard .name{margin-top:8px}
+.smallbtn{border:none;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#2a1503;margin-top:9px;width:100%}
+.smallbtn:disabled{background:#2a1b4d;color:#8b7bb8;cursor:not-allowed}
+.formgrid{display:grid;grid-template-columns:1fr 110px;gap:8px;max-width:560px;margin:12px auto}
+.formgrid input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid #3b256e;background:#170b33;color:var(--txt);font-size:1rem;min-width:0}
+.clanrow,.seasonrow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid #3b256e;border-radius:16px;padding:11px 14px;margin-bottom:8px;text-align:left;min-width:0}
+.clanrow .who2,.seasonrow .who2{flex:1;min-width:0}
+.clanrow .sub2,.seasonrow .sub2{color:var(--mut);font-size:.8rem;overflow-wrap:anywhere}
+@media(max-width:560px){.formgrid{grid-template-columns:1fr}.cardsgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.score{font-size:1.8rem}.buy{min-width:78px}}
 </style>
 </head>
 <body>
-<div class="stars"></div>
+<canvas id="nightsky" aria-hidden="true"></canvas><div class="stars"></div>
 <div class="topbar" id="topbar" aria-hidden="true"><span class="tpts"><span id="pts2">0</span> <small>✦ éclats</small></span><span class="trate" id="rate2"></span></div>
 <header>
   <h1>✨ <span class="y">YumeClicker</span></h1>
@@ -109,6 +139,7 @@ pre.rules{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background
   <div class="score"><span id="pts">0</span> <small>✦ éclats</small></div>
   <div class="rate" id="rate">par clic : 1 · par seconde : 0</div>
   <div class="boost" id="boost"></div>
+  <div class="eventbanner" id="eventbanner" hidden></div>
   <div class="lvlbar"><i id="lvlfill"></i></div>
   <div class="lvltxt" id="lvltxt">Niveau 1</div>
 </header>
@@ -122,10 +153,14 @@ pre.rules{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background
       <button class="tab on" data-tab="heros">🦸 Héros</button>
       <button class="tab" data-tab="bonus">⚡ Améliorations</button>
       <button class="tab" data-tab="quetes">🎯 Quêtes</button>
+      <button class="tab" data-tab="roue">🎡 Roue</button>
+      <button class="tab" data-tab="cartes">🃏 Cartes & fusion</button>
       <button class="tab" data-tab="succes">🏆 Succès</button>
       <button class="tab" data-tab="skins">🎨 Skins</button>
       <button class="tab" data-tab="prestige">🌟 Prestige</button>
+      <button class="tab" data-tab="clans">🛡️ Clans</button>
       <button class="tab" data-tab="classement">👑 Classement</button>
+      <button class="tab" data-tab="saison">🌌 Saison</button>
     </div>
     <div id="listwrap"><div class="grid" id="list"></div></div>
     <div id="panelwrap"></div>
@@ -190,6 +225,14 @@ const HEROES=[
  {id:"vegeta",name:"Vegeta",emoji:"👿",img:K+"4196/original.jpg",g:"#312e81",rar:"cosmique",cost:39000000000000,prod:85000000,desc:"Le prince des Saiyans ne clique pas pour rien"},
  {id:"jinwoo",name:"Sung Jinwoo",emoji:"🌑",img:"https://media.kitsu.app/anime/48671/poster_image/839ccca51b13f5ff13790f158795fbba.jpg",g:"#111827",rar:"cosmique",cost:100000000000000,prod:140000000,desc:"Arise. Ton armée d'ombres récolte"},
 ];
+const heroImg=id=>(HEROES.find(h=>h.id===id)||{}).img||"";
+const EVENT_HEROES=[
+ {id:"event-luffy",name:"Luffy Gear 5",emoji:"☀️",img:heroImg("luffy"),g:"#f8fafc",rar:"mythique",cost:5000000000,prod:1800000,desc:"Héros limité du week-end : le Dieu Soleil",event:true},
+ {id:"event-frieren",name:"Frieren d'hiver",emoji:"❄️",img:heroImg("frieren"),g:"#155e75",rar:"divin",cost:80000000000,prod:14000000,desc:"Héros limité du week-end : magie des neiges éternelles",event:true},
+ {id:"event-gojo",name:"Gojo Illimité",emoji:"♾️",img:heroImg("gojo"),g:"#1e3a8a",rar:"cosmique",cost:900000000000,prod:90000000,desc:"Héros limité du week-end : l'Infini sans limite",event:true},
+ {id:"event-kaoruko",name:"Kaoruko Céleste",emoji:"🪽",img:heroImg("kaoruko"),g:"#831843",rar:"cosmique",cost:8000000000000,prod:650000000,desc:"Héros limité du week-end : l'ange aux ailes roses",event:true},
+];
+HEROES.push(...EVENT_HEROES);
 const UPGRADES=[
  {id:"clic1",name:"Doigt entraîné",emoji:"☝️",cost:500,desc:"Clic ×2",apply:s=>s.clickMult*=2},
  {id:"auto1",name:"Équipe soudée",emoji:"🤝",cost:5000,desc:"Production des héros +50 %",apply:s=>s.prodMult*=1.5},
@@ -231,23 +274,55 @@ const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMo
 
 function freshState(){return{pts:0,total:0,lifetime:0,clicks:0,heroes:{},upgrades:{},clickMult:1,prodMult:1,
  prestige:0,prestiges:0,achievements:{},skins:{lune:1},skin:"lune",pseudo:"Yaoro",
- bossLevel:1,bossKills:0,bossReadyAt:0,goldenCaught:0,quests:null,daily:null,last:Date.now(),updatedAt:0};}
+ bossLevel:1,bossKills:0,bossReadyAt:0,goldenCaught:0,quests:null,daily:null,
+ fusions:{},cardsOwned:{},extraCards:{},wheelDate:"",wheelSpins:0,clan:null,clanBoost:0,
+ season:null,seasonPending:[],seasonBadges:{},last:Date.now(),updatedAt:0};}
 let S;
 try{S=JSON.parse(localStorage.getItem("yumeclicker-v1"))||null}catch(e){S=null}
 if(!S||typeof S.pts!=="number")S=freshState();
 S=Object.assign(freshState(),S);
 if(!S.lifetime)S.lifetime=S.total||0;
-if(!S.pseudo)S.pseudo="Yaoro";
+normalizeState();
 let tab="heros",boss=null,goldenUntil=0,lastLvl=1;
+let clanRows=null,clanMembers=[],clanError="",clanLoading=false,clanLoadedAt=0,lastClanWrite=0;
+let seasonRows=null,seasonError="",seasonLoading=false,seasonLoadedAt=0,wheelSpinning=false,wheelAngle=0;
+function normalizeState(){
+ if(!S.pseudo)S.pseudo="Yaoro";
+ ["heroes","upgrades","achievements","skins","fusions","cardsOwned","extraCards","seasonBadges"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={};});
+ if(!Array.isArray(S.seasonPending))S.seasonPending=S.seasonPending?[S.seasonPending]:[];
+ if(typeof S.clanBoost!=="number")S.clanBoost=0;
+ if(typeof S.wheelSpins!=="number")S.wheelSpins=0;
+ HEROES.forEach(h=>{if((S.heroes[h.id]||0)>0)S.cardsOwned[h.id]=1;});
+ ensureSeason();
+}
 const PRESTIGE_TIERS=[{n:1,label:"Renaissance",bonus:0},{n:3,label:"Âme éternelle",bonus:5},{n:5,label:"Légende immortelle",bonus:10},{n:10,label:"Dieu des éclats",bonus:15},{n:25,label:"Créateur Yume",bonus:25}];
 const prestigeTierBonus=()=>PRESTIGE_TIERS.filter(t=>S.prestiges>=t.n).reduce((a,t)=>a+t.bonus,0);
 const prestigeMult=()=>(1+S.prestige*0.10)*(1+prestigeTierBonus()/100);
 const prestigeGain=()=>Math.floor(Math.sqrt(S.total/5e8));
 const goldenMult=()=>Date.now()<goldenUntil?3:1;
+const isWeekend=()=>{const d=new Date().getDay();return d===0||d===6;};
+const eventMult=()=>isWeekend()?2:1;
+const activeEventHero=()=>EVENT_HEROES[Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/604800000)%EVENT_HEROES.length];
+function seasonId(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
+const seasonLabel=id=>{const[y,m]=String(id).split("-").map(Number);return new Date(y,(m||1)-1,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"});};
+function ensureSeason(){
+ const id=seasonId();
+ if(!S.season||!S.season.id){S.season={id,score:0,startedAt:Date.now()};}
+ else if(S.season.id!==id){
+  if((S.season.score||0)>0)S.seasonPending.push({...S.season});
+  S.season={id,score:0,startedAt:Date.now()};
+ }
+ if(!Array.isArray(S.seasonPending))S.seasonPending=[];
+}
+const distinctCards=()=>HEROES.filter(h=>S.cardsOwned[h.id]||(S.heroes[h.id]||0)>0).length;
+const cardMult=()=>1+Math.min(.16,distinctCards()*.005);
+const fusionLevel=h=>S.fusions[h.id]||0;
+const heroEffectiveCount=h=>{const n=S.heroes[h.id]||0,f=fusionLevel(h);return (n+f*30)*(1+f*.25);};
+const clanMult=()=>1+Math.max(0,Math.min(.25,S.clanBoost||0));
 const heroCost=h=>{const n=S.heroes[h.id]||0;return Math.ceil(h.cost*Math.pow(1.15,n)*Math.pow(1.02,Math.max(0,n-25))*Math.pow(1.04,Math.max(0,n-60)))};
-const perSecBase=()=>HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0)*h.prod,0)*S.prodMult*prestigeMult();
+const perSecBase=()=>HEROES.reduce((a,h)=>a+heroEffectiveCount(h)*h.prod,0)*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult();
 const perSec=()=>perSecBase()*goldenMult();
-const perClick=()=>S.clickMult*prestigeMult()*goldenMult();
+const perClick=()=>S.clickMult*prestigeMult()*goldenMult()*eventMult();
 const level=()=>Math.floor(Math.pow(S.total/1000,0.25))+1;
 const lvlNeed=l=>1000*Math.pow(l,4);
 const teamCount=()=>HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0),0);
@@ -271,10 +346,11 @@ function ensureDaily(){
 }
 function gain(n,countQuest=true){
  if(!(n>0))return;
+ ensureSeason();S.season.score=(S.season.score||0)+n;
  S.pts+=n;S.total+=n;S.lifetime+=n;
  ensureDaily();if(countQuest)S.daily.earned+=n;
 }
-function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.pseudo,S.quests&&S.quests.list.map(q=>q.claimed)]);}
+function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed)]);}
 let lastSig=null,startupSig=null;
 function save(){
  S.last=Date.now();
@@ -327,6 +403,11 @@ const ACHIEVEMENTS=[
  {id:"a-lvl50",emoji:"🌟",name:"Niveau 50",desc:"Atteindre le niveau 50",reward:100000000,test:()=>level()>=50},
  {id:"a-lvl100",emoji:"✨",name:"Niveau 100",desc:"Atteindre le niveau 100",reward:10000000000,test:()=>level()>=100},
  {id:"a-prestige5",emoji:"🐉",name:"Cinq renaissances",desc:"Faire 5 prestiges",reward:1000000000,test:()=>S.prestiges>=5},
+ {id:"a-wheel1",emoji:"🎡",name:"Premier tour de roue",desc:"Tourner la roue de la fortune",reward:10000,test:()=>S.wheelSpins>=1},
+ {id:"a-cards10",emoji:"🃏",name:"Collectionneur",desc:"Posséder 10 cartes de héros différentes",reward:100000,test:()=>distinctCards()>=10},
+ {id:"a-fusion1",emoji:"✨",name:"Première fusion dorée",desc:"Fusionner 10 copies d'un héros",reward:250000,test:()=>Object.values(S.fusions).some(v=>v>=1)},
+ {id:"a-clan1",emoji:"🛡️",name:"Esprit de clan",desc:"Rejoindre ou créer un clan",reward:100000,test:()=>!!S.clan},
+ {id:"a-season1m",emoji:"🌌",name:"Étoile de saison",desc:"Récolter 1 M d'éclats pendant une saison",reward:50000,test:()=>(S.season&&S.season.score>=1e6)||S.seasonPending.some(x=>x.score>=1e6)},
 ];
 function checkAchievements(){
  let changed=false;
@@ -394,6 +475,74 @@ function scheduleGolden(){
  },120000+Math.random()*180000);
 }
 
+// --- Roue de la fortune ----------------------------------------------------
+function wheelPrizes(){
+ const minute=Math.max(1000,perSecBase()*60);
+ return [
+  {icon:"✦",label:"Éclats ×5 min",type:"pts",amount:minute*5},
+  {icon:"🌟",label:"Bonus ×3 · 60 s",type:"boost"},
+  {icon:"💎",label:"Éclats ×15 min",type:"pts",amount:minute*15},
+  {icon:"🃏",label:"Carte de héros",type:"card"},
+  {icon:"👑",label:"Éclats ×30 min",type:"pts",amount:minute*30},
+  {icon:"☄️",label:"Bonus + éclats ×10 min",type:"both",amount:minute*10},
+ ];
+}
+function awardWheelPrize(prize){
+ if(prize.type==="pts"||prize.type==="both")gain(prize.amount,false);
+ if(prize.type==="boost"||prize.type==="both")goldenUntil=Math.max(goldenUntil,Date.now()+60000);
+ if(prize.type==="card"){
+  const h=HEROES[Math.floor(Math.random()*HEROES.length)];
+  S.extraCards[h.id]=(S.extraCards[h.id]||0)+1;S.cardsOwned[h.id]=1;
+  toast("🎡 Roue : carte de "+h.name+" ajoutée à ta collection !");
+ }else if(prize.type==="boost")toast("🎡 Roue : bonus ×3 pendant 60 secondes !");
+ else toast("🎡 Roue : +"+fmt(prize.amount)+" éclats !");
+ checkAchievements();save();renderHead();
+}
+function renderWheel(panel){
+ const prizes=wheelPrizes(),done=S.wheelDate===todayStr();
+ panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🎡 Roue de la fortune</h3>
+  <p>Un tour gratuit chaque jour. Les éclats gagnés suivent ta production actuelle.</p>
+  <div class="wheelwrap"><div class="wheel" id="wheel" style="transform:rotate(${wheelAngle}deg)"><span>🎡</span></div>
+  <button class="bigbtn" id="spinwheel" ${done||wheelSpinning?"disabled":""}>${wheelSpinning?"La roue tourne…":done?"✅ Tour du jour utilisé":"🎡 Tourner gratuitement"}</button>
+  <div class="prizelegend">${prizes.map(x=>`<div>${x.icon} <b>${esc(x.label)}</b>${x.amount?"<br>✦ "+fmt(x.amount):""}</div>`).join("")}</div></div></div>`;
+ const btn=$("spinwheel");
+ if(btn)btn.onclick=()=>{
+  if(wheelSpinning||S.wheelDate===todayStr())return;
+  const idx=Math.floor(Math.random()*prizes.length),prize=prizes[idx];
+  S.wheelDate=todayStr();S.wheelSpins++;wheelSpinning=true;save();
+  wheelAngle+=360*5+(360-(idx*60+30))-(wheelAngle%360);
+  const wheel=$("wheel");if(wheel)wheel.style.transform="rotate("+wheelAngle+"deg)";
+  btn.disabled=true;btn.textContent="La roue tourne…";
+  setTimeout(()=>{wheelSpinning=false;awardWheelPrize(prize);if(tab==="roue")render();},3300);
+ };
+}
+
+// --- Cartes et fusions -----------------------------------------------------
+function renderCards(panel){
+ const distinct=distinctCards(),bonus=Math.round((cardMult()-1)*1000)/10;
+ const tiles=HEROES.map(h=>{
+  const owned=!!S.cardsOwned[h.id]||(S.heroes[h.id]||0)>0;
+  const copies=S.heroes[h.id]||0,extra=S.extraCards[h.id]||0,f=fusionLevel(h);
+  const ava=owned?`<img src="${h.img}" alt="${esc(h.name)}" loading="lazy" onerror="this.outerHTML='<div class=cardemoji>${h.emoji}</div>'">`:`<div class="cardemoji">❓</div>`;
+  return `<div class="playercard${owned?"":" locked"}${f?" golden":""}">${ava}
+   <div class="name">${owned?esc(h.name):"Carte mystère"}</div>
+   <span class="rar r-${h.rar}">${RAR[h.rar]}</span>
+   <div class="meta">${owned?copies+" copie(s) dans l'équipe"+(extra?" · "+extra+" carte(s) bonus":"")+(f?"<br><span class=fusionbadge>✨ Version dorée ×"+f+"</span>":""):"Débloque ce héros ou gagne sa carte à la roue"}</div>
+   <button class="smallbtn" data-fuse="${h.id}" ${copies>=10?"":"disabled"}>${f?"✨ Fusionner encore 10 copies":"✨ Fusionner 10 copies"}</button></div>`;
+ }).join("");
+ panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🃏 Collection de cartes</h3>
+  <p><b>${distinct} / ${HEROES.length}</b> cartes différentes · bonus de collection : <b>+${String(bonus).replace(".",",")} %</b> de production.<br>
+  Fusionne <b>10 copies</b> d'un héros pour créer sa version dorée : elle vaut 30 copies et augmente encore sa production de 25 % par fusion. Les cartes restent dans ta collection après un prestige, les fusions repartent avec l'équipe.</p>
+  <div class="cardsgrid">${tiles}</div></div>`;
+ panel.querySelectorAll("[data-fuse]").forEach(b=>b.onclick=()=>{
+  const h=HEROES.find(x=>x.id===b.dataset.fuse);
+  if(!h||(S.heroes[h.id]||0)<10)return;
+  S.heroes[h.id]-=10;S.fusions[h.id]=fusionLevel(h)+1;S.cardsOwned[h.id]=1;
+  toast("✨ Fusion dorée : "+h.name+" ×"+S.fusions[h.id]+" !");
+  checkAchievements();save();render();renderBoss();
+ });
+}
+
 // --- Rendu ----------------------------------------------------------------
 function floatText(e,txt,color){
  const f=document.createElement("div");f.className="float";f.textContent=txt;
@@ -411,6 +560,11 @@ function renderHead(){
  const rateTxt="par clic : "+fmt(perClick())+" · par seconde : "+fmt(perSec())+(S.prestige?" · prestige +"+(S.prestige*10)+" %":"");
  $("rate").textContent=rateTxt;$("rate2").textContent=rateTxt;
  $("boost").textContent=Date.now()<goldenUntil?"🌟 BONUS DORÉ ×3 — encore "+Math.ceil((goldenUntil-Date.now())/1000)+" s":"";
+ const eb=$("eventbanner");
+ if(isWeekend()){eb.hidden=false;eb.textContent="🎉 Événement week-end : production et clics ×2 · Héros limité : "+activeEventHero().name;}
+ else eb.hidden=true;
+ const nightTier=level()>=75?5:level()>=50?4:level()>=30?3:level()>=15?2:level()>=5?1:0;
+ if(document.body.dataset.night!==String(nightTier)){document.body.dataset.night=nightTier;updateNightSky(nightTier);}
  const l=level(),cur=lvlNeed(l-1),next=lvlNeed(l);
  $("lvlfill").style.width=Math.min(100,Math.max(0,(S.total-cur)/(next-cur)*100))+"%";
  $("lvltxt").textContent="Niveau "+l+" · encore "+fmt(Math.max(0,next-S.total))+" éclats pour le niveau "+(l+1);
@@ -428,14 +582,15 @@ function render(){
  list.innerHTML="";panel.innerHTML="";
  list.parentElement.hidden=!(tab==="heros"||tab==="bonus"||tab==="succes"||tab==="skins");
  if(tab==="heros"){
-  HEROES.forEach(h=>{
-   const n=S.heroes[h.id]||0,c=heroCost(h),unlocked=n>0||S.total>=h.cost*0.5;
-   const d=document.createElement("div");d.className="card"+(unlocked?"":" locked");
+  HEROES.filter(h=>!h.event||(S.heroes[h.id]||0)>0||h.id===activeEventHero().id).forEach(h=>{
+   const n=S.heroes[h.id]||0,c=heroCost(h),unlocked=n>0||S.total>=h.cost*0.5,f=fusionLevel(h);
+   const eventLocked=h.event&&n===0&&!isWeekend();
+   const d=document.createElement("div");d.className="card"+(unlocked?"":" locked")+(f?" goldenhero":"");
    const ava=unlocked?`<img src="${h.img}" alt="${esc(h.name)}" loading="lazy" onerror="this.outerHTML='${h.emoji}'">`:"❓";
    d.innerHTML=cardHTML(ava,h.g,h.rar,unlocked?esc(h.name):"Héros mystère",
-    unlocked?esc(h.desc)+"<br>+"+fmt(h.prod*S.prodMult*prestigeMult())+" éclats/s chacun":"Atteins "+fmt(h.cost*0.5)+" éclats au total pour le révéler",
-    n?"×"+n:"",(n?"Améliorer":"Débloquer")+"<br>✦ "+fmt(c),S.pts<c);
-   d.querySelector(".buy").onclick=()=>{if(S.pts<c)return;S.pts-=c;S.heroes[h.id]=n+1;ensureDaily();S.daily.buys++;
+    unlocked?esc(h.desc)+(h.event?"<br>🎉 Héros limité du week-end":"")+(f?"<br><span class=fusionbadge>✨ Version dorée ×"+f+"</span>":"")+"<br>+"+fmt(h.prod*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult())+" éclats/s par copie":"Atteins "+fmt(h.cost*0.5)+" éclats au total pour le révéler",
+    n?"×"+n:"",eventLocked?"🔒 Week-end":(n?"Améliorer":"Débloquer")+"<br>✦ "+fmt(c),S.pts<c||eventLocked);
+   d.querySelector(".buy").onclick=()=>{if(S.pts<c||eventLocked)return;S.pts-=c;S.heroes[h.id]=n+1;S.cardsOwned[h.id]=1;ensureDaily();S.daily.buys++;
     if(!n)toast("🎉 "+h.name+" rejoint ton équipe !");checkAchievements();save();render();renderBoss();};
    list.appendChild(d);
   });
@@ -490,7 +645,7 @@ function render(){
   const gainP=prestigeGain();
   panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🌟 Prestige</h3>
    <p>Repars à zéro (éclats, héros et améliorations de cette partie) en échange de <b>points de prestige</b> permanents : chaque point donne <b>+10 %</b> de production et de clics, pour toujours.<br>
-   Tu gardes tes succès, tes skins, tes quêtes et ton niveau de boss.</p>
+   Tu gardes tes succès, tes skins, tes quêtes, tes cartes, ton clan, ta saison et ton niveau de boss. Les fusions dorées repartent avec l'équipe.</p>
    <p>Points de prestige actuels : <b>${S.prestige}</b> (+${S.prestige*10} %) · prestiges effectués : ${S.prestiges}<br>
    En prestigiant maintenant, tu gagnerais <b>${gainP} point(s)</b>${gainP?"":" — il faut au moins 500 M d'éclats récoltés dans cette partie pour gagner 1 point"}.</p>
    <p style="text-align:left"><b>Paliers de prestige</b> (bonus permanent cumulé : +${prestigeTierBonus()} %)<br>
@@ -501,11 +656,21 @@ function render(){
    if(gainP<1||!confirm("Prestigier ? Tu repars à zéro avec +"+gainP+" point(s) de prestige permanent(s)."))return;
    const keep={lifetime:S.lifetime,clicks:S.clicks,prestige:S.prestige+gainP,prestiges:S.prestiges+1,
     achievements:S.achievements,skins:S.skins,skin:S.skin,pseudo:S.pseudo,bossLevel:S.bossLevel,
-    bossKills:S.bossKills,bossReadyAt:S.bossReadyAt,goldenCaught:S.goldenCaught,quests:S.quests,daily:S.daily};
+    bossKills:S.bossKills,bossReadyAt:S.bossReadyAt,goldenCaught:S.goldenCaught,quests:S.quests,daily:S.daily,
+    cardsOwned:S.cardsOwned,extraCards:S.extraCards,wheelDate:S.wheelDate,wheelSpins:S.wheelSpins,
+    clan:S.clan,clanBoost:S.clanBoost,season:S.season,seasonPending:S.seasonPending,seasonBadges:S.seasonBadges};
    S=Object.assign(freshState(),keep);boss=null;goldenUntil=0;lastLvl=1;
    toast("🌟 Prestige effectué ! Bonus permanent : ×"+prestigeMult().toFixed(2).replace(".",","));
    checkAchievements();save();render();renderBoss();
   };
+ }else if(tab==="roue"){
+  renderWheel(panel);
+ }else if(tab==="cartes"){
+  renderCards(panel);
+ }else if(tab==="clans"){
+  renderClans(panel);
+ }else if(tab==="saison"){
+  renderSeason(panel);
  }else if(tab==="classement"){
   panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">👑 Classement des joueurs</h3>
    <p>Production totale de tous les temps, entre joueurs connectés. ${fbUser?"Tu y participes avec ton pseudo ci-dessous.":"Connecte-toi avec ton compte pour y apparaître et voir les autres joueurs."}</p>
@@ -531,8 +696,224 @@ function render(){
   [S.bossKills,"boss vaincus (niveau "+S.bossLevel+")"],
   [S.prestige+" pt (+"+(S.prestige*10)+" %)","prestige permanent"],
   [S.goldenCaught,"orbes dorés attrapés"],
+  [distinctCards()+" / "+HEROES.length,"cartes de héros"],
+  [Object.values(S.fusions).reduce((a,v)=>a+v,0),"fusions dorées"],
+  [S.clan?S.clan.name:"Aucun","clan"],
+  [fmt(S.season?S.season.score:0),"éclats cette saison"],
   [fbUser?"Connecté":"Mode local","compte et synchro"],
  ].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+}
+
+// --- Clans et saisons (Firebase) -------------------------------------------
+const FIRESTORE_RULES=`match /leaderboard/{userId} {
+  allow read: if request.auth != null;
+  allow write: if request.auth != null
+    && request.auth.uid == userId;
+}
+match /seasonScores/{docId} {
+  allow read: if request.auth != null;
+  allow create, update: if request.auth != null
+    && request.resource.data.uid == request.auth.uid;
+  allow delete: if request.auth != null
+    && resource.data.uid == request.auth.uid;
+}
+match /clans/{clanId} {
+  allow read: if request.auth != null;
+  allow create: if request.auth != null
+    && request.resource.data.owner == request.auth.uid;
+  allow update: if request.auth != null;
+  allow delete: if request.auth != null
+    && resource.data.owner == request.auth.uid;
+}
+match /clanMembers/{userId} {
+  allow read: if request.auth != null;
+  allow write: if request.auth != null
+    && request.auth.uid == userId;
+}`;
+const rulesHTML=msg=>`<p>${esc(msg)} Pour activer les clans, le classement et les saisons, ajoute ceci dans la console Firebase, Firestore, Règles, puis publie :</p><pre class="rules">${esc(FIRESTORE_RULES)}</pre><p>En attendant, ta partie se synchronise normalement avec ton compte et le jeu reste jouable en local.</p>`;
+const clanBoostFor=(members,total)=>Math.min(.20,Math.max(0,(members||1)-1)*.01+(total>=1e12?.05:total>=1e9?.02:0));
+const slugify=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,28);
+async function loadClans(force){
+ if(!fbDb||!fbUser||clanLoading)return;
+ if(!force&&Date.now()-clanLoadedAt<15000)return;
+ clanLoading=true;clanLoadedAt=Date.now();
+ try{
+  const snap=await fbDb.collection("clans").orderBy("total","desc").limit(20).get();
+  clanRows=snap.docs.map(d=>({id:d.id,...d.data()}));clanError="";
+  if(S.clan){
+   const ms=await fbDb.collection("clanMembers").where("clanId","==",S.clan.id).limit(100).get();
+   clanMembers=ms.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.total||0)-(a.total||0));
+   const mine=clanRows.find(c=>c.id===S.clan.id);
+   if(mine){S.clan={id:mine.id,name:mine.name,tag:mine.tag};S.clanBoost=clanBoostFor(mine.members,mine.total);}
+  }else clanMembers=[];
+ }catch(e){console.warn("Clans YumeClicker:",e);clanError="Les clans ne sont pas encore activés côté Firebase.";}
+ clanLoading=false;
+ if(tab==="clans")render();
+}
+async function writeClanContribution(now){
+ if(!fbDb||!fbUser||!S.clan)return;
+ if(!now&&Date.now()-lastClanWrite<60000)return;
+ lastClanWrite=Date.now();
+ try{
+  const clanRef=fbDb.collection("clans").doc(S.clan.id),memberRef=fbDb.collection("clanMembers").doc(fbUser.uid);
+  const clan=await fbDb.runTransaction(async tx=>{
+   const cs=await tx.get(clanRef),ms=await tx.get(memberRef);
+   if(!cs.exists)throw new Error("clan introuvable");
+   const c=cs.data(),prev=ms.exists&&ms.data().clanId===S.clan.id?(ms.data().total||0):0;
+   const delta=Math.floor(S.lifetime||0)-prev;
+   tx.update(clanRef,{total:firebase.firestore.FieldValue.increment(delta),updatedAt:Date.now()});
+   tx.set(memberRef,{clanId:S.clan.id,name:(S.pseudo||"Yaoro").slice(0,24),total:Math.floor(S.lifetime||0),perSec:Math.floor(perSecBase()),updatedAt:Date.now()});
+   return{...c,total:Math.max(0,(c.total||0)+delta)};
+  });
+  S.clan={id:S.clan.id,name:clan.name,tag:clan.tag};S.clanBoost=clanBoostFor(clan.members,clan.total);clanError="";
+ }catch(e){console.warn("Contribution clan YumeClicker:",e);clanError="La production du clan n'a pas pu être synchronisée.";}
+}
+async function createClan(name,tag){
+ name=String(name||"").trim().slice(0,24);tag=String(tag||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,5);
+ if(!fbUser||!fbDb){toast("Connecte-toi pour créer un clan");return;}
+ if(S.clan){toast("Tu es déjà dans un clan");return;}
+ if(name.length<3||tag.length<2){toast("Nom de clan : 3 lettres minimum, tag : 2 à 5 caractères");return;}
+ const id=(slugify(name)||"clan")+"-"+tag.toLowerCase()+"-"+fbUser.uid.slice(0,6);
+ try{
+  const clanRef=fbDb.collection("clans").doc(id),memberRef=fbDb.collection("clanMembers").doc(fbUser.uid);
+  await fbDb.runTransaction(async tx=>{
+   const cs=await tx.get(clanRef),ms=await tx.get(memberRef);
+   if(cs.exists)throw new Error("Ce nom de clan est déjà pris");
+   if(ms.exists)throw new Error("Tu es déjà membre d'un clan");
+   tx.set(clanRef,{name,tag,owner:fbUser.uid,members:1,total:Math.floor(S.lifetime||0),createdAt:Date.now(),updatedAt:Date.now()});
+   tx.set(memberRef,{clanId:id,name:(S.pseudo||"Yaoro").slice(0,24),total:Math.floor(S.lifetime||0),perSec:Math.floor(perSecBase()),updatedAt:Date.now()});
+  });
+  S.clan={id,name,tag};S.clanBoost=clanBoostFor(1,S.lifetime);clanError="";
+  toast("🛡️ Clan créé : ["+tag+"] "+name);checkAchievements();save();await loadClans(true);render();
+ }catch(e){console.warn("Création clan:",e);clanError=e.message&&/déjà|membre/.test(e.message)?e.message:"Création du clan impossible pour le moment.";render();}
+}
+async function joinClan(id){
+ if(!fbUser||!fbDb||S.clan)return;
+ try{
+  const clanRef=fbDb.collection("clans").doc(id),memberRef=fbDb.collection("clanMembers").doc(fbUser.uid);
+  const clan=await fbDb.runTransaction(async tx=>{
+   const cs=await tx.get(clanRef),ms=await tx.get(memberRef);
+   if(!cs.exists)throw new Error("Clan introuvable");
+   if(ms.exists)throw new Error("Tu es déjà membre d'un clan");
+   tx.update(clanRef,{members:firebase.firestore.FieldValue.increment(1),total:firebase.firestore.FieldValue.increment(Math.floor(S.lifetime||0)),updatedAt:Date.now()});
+   tx.set(memberRef,{clanId:id,name:(S.pseudo||"Yaoro").slice(0,24),total:Math.floor(S.lifetime||0),perSec:Math.floor(perSecBase()),updatedAt:Date.now()});
+   const c=cs.data();return{...c,members:(c.members||0)+1,total:(c.total||0)+Math.floor(S.lifetime||0)};
+  });
+  S.clan={id,name:clan.name,tag:clan.tag};S.clanBoost=clanBoostFor(clan.members,clan.total);clanError="";
+  toast("🛡️ Tu as rejoint ["+clan.tag+"] "+clan.name);checkAchievements();save();await loadClans(true);render();
+ }catch(e){console.warn("Rejoindre clan:",e);clanError=e.message&&/déjà|introuvable/.test(e.message)?e.message:"Impossible de rejoindre ce clan pour le moment.";render();}
+}
+async function leaveClan(){
+ if(!fbUser||!fbDb||!S.clan)return;
+ if(!confirm("Quitter ton clan ? Tu perdras son bonus de production commune."))return;
+ const id=S.clan.id;
+ try{
+  const clanRef=fbDb.collection("clans").doc(id),memberRef=fbDb.collection("clanMembers").doc(fbUser.uid);
+  await fbDb.runTransaction(async tx=>{
+   const cs=await tx.get(clanRef),ms=await tx.get(memberRef);
+   if(cs.exists)tx.update(clanRef,{members:firebase.firestore.FieldValue.increment(-1),total:firebase.firestore.FieldValue.increment(-(ms.exists?(ms.data().total||0):0)),updatedAt:Date.now()});
+   tx.delete(memberRef);
+  });
+  S.clan=null;S.clanBoost=0;clanMembers=[];toast("Tu as quitté ton clan");save();await loadClans(true);render();
+ }catch(e){console.warn("Quitter clan:",e);clanError="Impossible de quitter le clan pour le moment.";render();}
+}
+function renderClans(panel){
+ const boostPct=Math.round((S.clanBoost||0)*1000)/10;
+ let own="";
+ if(S.clan){
+  const mine=(clanRows||[]).find(c=>c.id===S.clan.id);
+  own=`<div class="panel" style="margin-top:0"><h3 style="margin-top:0">🛡️ [${esc(S.clan.tag)}] ${esc(S.clan.name)}</h3>
+   <p>${mine?fmt(mine.members||1)+" membre(s) · production commune ✦ "+fmt(mine.total||0):"Production commune en cours de synchronisation"}<br>
+   Bonus de clan actuel : <b>+${String(boostPct).replace(".",",")} %</b> de production (membres + production totale du clan).</p>
+   ${clanMembers.length?clanMembers.map(m=>`<div class="clanrow"><div class="who2"><b>${esc(m.name||"Joueur")}${fbUser&&m.id===fbUser.uid?" (toi)":""}</b><div class="sub2">✦ ${fmt(m.total||0)} récoltés · ${fmt(m.perSec||0)}/s</div></div></div>`).join(""):""}
+   <button class="pillbtn" id="leaveclan">Quitter le clan</button></div>`;
+ }
+ const create=S.clan?"":`<div class="formgrid"><input id="clanname" maxlength="24" placeholder="Nom du clan" aria-label="Nom du clan">
+  <input id="clantag" maxlength="5" placeholder="TAG" aria-label="Tag du clan"></div>
+  <button class="bigbtn" id="createclan">🛡️ Créer mon clan</button>`;
+ const rows=!fbUser?`<p>Connecte-toi avec ton compte pour créer ou rejoindre un clan.</p>`
+  :clanError?rulesHTML(clanError)
+  :clanRows===null?`<p>Chargement des clans…</p>`
+  :clanRows.length?clanRows.map((c,i)=>`<div class="clanrow"><div class="pos" style="font-weight:900;color:var(--gold)">${i+1}.</div>
+    <div class="who2"><b>[${esc(c.tag||"")}] ${esc(c.name||"Clan")}</b><div class="sub2">${fmt(c.members||0)} membre(s) · production commune ✦ ${fmt(c.total||0)} · bonus estimé +${String(Math.round(clanBoostFor(c.members,c.total)*1000)/10).replace(".",",")} %</div></div>
+    ${S.clan&&S.clan.id===c.id?`<b>Ton clan</b>`:S.clan?"":`<button class="buy" data-join="${esc(c.id)}">Rejoindre</button>`}</div>`).join("")
+  :`<p>Aucun clan pour l'instant, crée le premier !</p>`;
+ panel.innerHTML=own+`<div class="panel"><h3 style="margin-top:0">🛡️ Clans</h3>
+  <p>Rejoins un clan connecté : la production de tous les membres compte dans le classement des clans et donne un bonus commun jusqu'à +20 %.</p>
+  ${create}<div style="margin-top:14px;text-align:left">${rows}</div>
+  ${fbUser?`<button class="pillbtn" id="refreshclans">🔄 Actualiser</button>`:""}</div>`;
+ const cc=$("createclan");if(cc)cc.onclick=()=>createClan($("clanname").value,$("clantag").value);
+ const lc=$("leaveclan");if(lc)lc.onclick=leaveClan;
+ const rc=$("refreshclans");if(rc)rc.onclick=()=>loadClans(true);
+ panel.querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>joinClan(b.dataset.join));
+ if(fbUser)loadClans(false);
+}
+function seasonReward(rank,score){
+ let minutes=30,fixed=1000000,label="Participation";
+ if(rank===1||score>=1e12){minutes=1440;fixed=100000000;label=rank===1?"Champion de saison":"Score légendaire";}
+ else if((rank&&rank<=3)||score>=1e11){minutes=720;fixed=50000000;label=rank?"Podium de saison":"Score galactique";}
+ else if((rank&&rank<=10)||score>=1e10){minutes=360;fixed=20000000;label=rank?"Top 10 de saison":"Score cosmique";}
+ else if((rank&&rank<=50)||score>=1e9){minutes=120;fixed=5000000;label=rank?"Top 50 de saison":"Score de héros";}
+ return{label,amount:Math.round(Math.max(fixed,perSecBase()*minutes*60))};
+}
+async function loadSeasonBoard(force){
+ if(!fbDb||!fbUser||seasonLoading)return;
+ if(!force&&Date.now()-seasonLoadedAt<15000)return;
+ seasonLoading=true;seasonLoadedAt=Date.now();ensureSeason();
+ try{
+  const snap=await fbDb.collection("seasonScores").where("seasonId","==",S.season.id).limit(100).get();
+  seasonRows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,20);
+  seasonError="";
+ }catch(e){console.warn("Saison YumeClicker:",e);seasonError="Le classement de saison n'est pas encore activé côté Firebase.";}
+ seasonLoading=false;
+ if(tab==="saison")render();
+}
+async function claimSeason(useRank){
+ ensureSeason();
+ const pending=S.seasonPending[0];if(!pending)return;
+ let rank=null;
+ if(useRank){
+  if(!fbDb||!fbUser){toast("Connecte-toi pour vérifier ton rang de saison");return;}
+  try{
+   await writeLeaderboard(true);
+   const snap=await fbDb.collection("seasonScores").where("seasonId","==",pending.id).limit(500).get();
+   const rows=snap.docs.map(d=>d.data()).sort((a,b)=>(b.score||0)-(a.score||0));
+   const idx=rows.findIndex(r=>r.uid===fbUser.uid);
+   if(idx>=0)rank=idx+1;
+  }catch(e){console.warn("Récompense saison:",e);seasonError="Impossible de vérifier le classement de la saison passée.";render();return;}
+ }
+ const reward=seasonReward(rank,pending.score||0);
+ S.seasonPending.shift();
+ S.seasonBadges[pending.id]={rank:rank||0,reward:reward.amount,label:reward.label,claimedAt:Date.now()};
+ gain(reward.amount,false);
+ toast("🌌 Récompense de saison : +"+fmt(reward.amount)+" éclats"+(rank?" · rang #"+rank:""));
+ save();render();
+}
+function renderSeason(panel){
+ ensureSeason();
+ const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);
+ const days=Math.max(0,Math.ceil((end-now)/86400000));
+ const pending=S.seasonPending[0];
+ const badges=Object.entries(S.seasonBadges||{}).sort().reverse().map(([id,b])=>`<div class="seasonrow"><div class="who2"><b>🏅 ${esc(seasonLabel(id))}</b><div class="sub2">${esc(b.label||"Récompense")}${b.rank?" · rang #"+b.rank:""} · ✦ ${fmt(b.reward||0)}</div></div></div>`).join("");
+ const rows=!fbUser?`<p>Connecte-toi pour apparaître au classement de saison.</p>`
+  :seasonError?rulesHTML(seasonError)
+  :seasonRows===null?`<p>Chargement du classement de saison…</p>`
+  :seasonRows.length?seasonRows.map((r,i)=>`<div class="seasonrow"><div style="font-weight:900;color:var(--gold)">${i+1}.</div><div class="who2"><b>${esc(r.name||"Joueur")}${fbUser&&r.uid===fbUser.uid?" (toi)":""}</b><div class="sub2">✦ ${fmt(r.score||0)} cette saison</div></div></div>`).join("")
+  :`<p>Personne au classement de cette saison pour l'instant.</p>`;
+ panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🌌 Saison de ${esc(seasonLabel(S.season.id))}</h3>
+  <p>Ton score de saison : <b>✦ ${fmt(S.season.score||0)}</b> · encore <b>${days} jour(s)</b>.<br>
+  À la fin du mois, récompense selon ton rang au classement : champion, podium, top 10, top 50 ou participation.</p>
+  ${pending?`<div class="panel"><h3 style="margin-top:0">🎁 Récompense en attente</h3>
+   <p>Saison de ${esc(seasonLabel(pending.id))} · score ✦ ${fmt(pending.score||0)}</p>
+   <button class="bigbtn" id="claimrank">Vérifier mon rang et réclamer</button>
+   <div style="margin-top:9px"><button class="pillbtn" id="claimscore">Réclamer selon mon score</button></div></div>`:""}
+  <div style="text-align:left">${rows}</div>
+  ${fbUser?`<button class="pillbtn" id="refreshseason">🔄 Actualiser</button>`:""}
+  ${badges?`<h3>🏅 Tes badges de saison</h3><div style="text-align:left">${badges}</div>`:""}</div>`;
+ const cr=$("claimrank");if(cr)cr.onclick=()=>claimSeason(true);
+ const cs=$("claimscore");if(cs)cs.onclick=()=>claimSeason(false);
+ const rs=$("refreshseason");if(rs)rs.onclick=()=>loadSeasonBoard(true);
+ if(fbUser)loadSeasonBoard(false);
 }
 
 // --- Compte et synchro Firebase (même projet que YumeCal/YumeFig) ---------
@@ -554,8 +935,7 @@ async function syncDown(){
    try{
     const remote=JSON.parse(raw);
     if(remote&&typeof remote.pts==="number"&&((remote.updatedAt||0)>(S.updatedAt||0)||(startupSig&&stateSig()===startupSig&&(remote.lifetime||0)>(S.lifetime||0)))){
-     S=Object.assign(freshState(),remote);
-     if(!S.pseudo)S.pseudo="Yaoro";
+     S=Object.assign(freshState(),remote);normalizeState();
      offlineDoneFor=0;applyOffline();lastLvl=level();
      lastSig=stateSig();startupSig=lastSig;
      try{localStorage.setItem("yumeclicker-v1",JSON.stringify(S))}catch(e){}
@@ -564,7 +944,7 @@ async function syncDown(){
     }
    }catch(_){}
   }
-  await syncUp(true);writeLeaderboard(true);
+  await syncUp(true);writeLeaderboard(true);writeClanContribution(true);
  }catch(e){console.warn("Synchro YumeClicker:",e);}
 }
 async function syncUp(now){
@@ -586,9 +966,16 @@ async function writeLeaderboard(now){
  if(!now&&Date.now()-lastLbWrite<60000)return;
  lastLbWrite=Date.now();
  try{
-  await fbDb.collection("leaderboard").doc(fbUser.uid).set({
-   name:(S.pseudo||"Yaoro").slice(0,24),total:Math.floor(S.lifetime||0),
-   level:level(),updatedAt:Date.now()});
+  ensureSeason();
+  const base={name:(S.pseudo||"Yaoro").slice(0,24),total:Math.floor(S.lifetime||0),
+   level:level(),seasonId:S.season.id,seasonScore:Math.floor(S.season.score||0),
+   clanName:S.clan?S.clan.name:"",clanTag:S.clan?S.clan.tag:"",updatedAt:Date.now()};
+  await Promise.all([
+   fbDb.collection("leaderboard").doc(fbUser.uid).set(base),
+   fbDb.collection("seasonScores").doc(S.season.id+"_"+fbUser.uid).set({
+    uid:fbUser.uid,name:base.name,seasonId:S.season.id,score:base.seasonScore,
+    total:base.total,updatedAt:Date.now()})
+  ]);
  }catch(e){console.warn("Classement YumeClicker:",e);}
 }
 async function loadLeaderboard(){
@@ -604,25 +991,19 @@ async function loadLeaderboard(){
    const d=doc.data();i++;
    const medal=i===1?"🥇":i===2?"🥈":i===3?"🥉":i+".";
    return `<div class="rankrow${doc.id===fbUser.uid?" me":""}"><div class="pos">${medal}</div>
-    <div class="who2">${esc(d.name||"Joueur")}${doc.id===fbUser.uid?" (toi)":""}</div>
+    <div class="who2">${esc(d.name||"Joueur")}${doc.id===fbUser.uid?" (toi)":""}${d.clanTag?" <span style=color:var(--mut)>["+esc(d.clanTag)+"]</span>":""}</div>
     <div>✦ ${fmt(d.total||0)}</div></div>`;
   }).join("");
  }catch(e){
   console.warn("Classement YumeClicker:",e);
-  box.innerHTML=`<p>Le classement n'est pas encore activé côté Firebase : les règles actuelles ne laissent chaque joueur lire que son propre document. Pour l'activer, ajoute ceci dans la console Firebase, Firestore, Règles, puis publie :</p>
-   <pre class="rules">match /leaderboard/{userId} {
-  allow read: if request.auth != null;
-  allow write: if request.auth != null
-    && request.auth.uid == userId;
-}</pre>
-   <p>En attendant, ta partie se synchronise normalement avec ton compte.</p>`;
+  box.innerHTML=rulesHTML("Le classement n'est pas encore activé côté Firebase.");
  }
 }
 try{
  if(window.firebase){
   const app=firebase.apps.length?firebase.apps[0]:firebase.initializeApp(FIREBASE_CONFIG);
   fbAuth=firebase.auth(app);fbDb=firebase.firestore(app);
-  fbAuth.onAuthStateChanged(u=>{fbUser=u;setAuthUI();if(u)syncDown();if(tab==="classement")render();});
+  fbAuth.onAuthStateChanged(u=>{fbUser=u;setAuthUI();if(u)syncDown();if(["classement","clans","saison"].includes(tab))render();});
   fbAuth.getRedirectResult().catch(()=>{});
  }
 }catch(e){console.warn("Firebase indisponible, mode local.",e);}
@@ -646,6 +1027,48 @@ $("agoogle").onclick=async()=>{
   alert("Connexion Google impossible ici, essaie l'e-mail et le mot de passe.");}}
 };
 
+// --- Nuit étoilée animée, elle évolue avec le niveau -----------------------
+let nightTierValue=0,nightStars=[],shootingStar=null,lastNightDraw=0;
+const reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function resizeNightSky(){
+ const c=$("nightsky");if(!c)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ c.width=Math.floor(innerWidth*dpr);c.height=Math.floor(innerHeight*dpr);
+ nightStars=Array.from({length:240},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.7,phase:Math.random()*Math.PI*2,speed:.4+Math.random()*1.2}));
+ drawNightSky(performance.now(),true);
+}
+function updateNightSky(tier){nightTierValue=tier;drawNightSky(performance.now(),true);}
+function drawNightSky(now,force){
+ const c=$("nightsky");if(!c||!c.width)return;
+ if(!force&&now-lastNightDraw<50)return;lastNightDraw=now;
+ const ctx=c.getContext("2d"),w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
+ const counts=[35,75,115,155,200,240],count=counts[nightTierValue]||35;
+ for(let i=0;i<count;i++){
+  const st=nightStars[i];if(!st)continue;
+  const tw=reducedMotion?.75:.45+.55*Math.abs(Math.sin(now/900*st.speed+st.phase));
+  ctx.globalAlpha=(.25+.75*tw)*(.45+nightTierValue*.1);
+  ctx.fillStyle=i%9===0?"#f9a8d4":i%5===0?"#67e8f9":"#ffffff";
+  ctx.beginPath();ctx.arc(st.x*w,st.y*h,st.r*(1+nightTierValue*.08),0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ if(!reducedMotion&&nightTierValue>=3){
+  if(!shootingStar&&Math.random()<.006)shootingStar={x:Math.random()*.7+.15,y:Math.random()*.3+.05,vx:.012+Math.random()*.008,vy:.006+Math.random()*.004,life:1};
+  if(shootingStar){
+   const sh=shootingStar,x=sh.x*w,y=sh.y*h;
+   const grad=ctx.createLinearGradient(x,y,x-110,y-55);
+   grad.addColorStop(0,"rgba(255,255,255,"+(.9*sh.life)+")");grad.addColorStop(1,"rgba(103,232,249,0)");
+   ctx.strokeStyle=grad;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-110,y-55);ctx.stroke();
+   sh.x+=sh.vx;sh.y+=sh.vy;sh.life-=.025;
+   if(sh.life<=0||sh.x>1.1||sh.y>.8)shootingStar=null;
+  }
+ }
+ if(!reducedMotion)requestAnimationFrame(t=>drawNightSky(t,false));
+}
+addEventListener("resize",resizeNightSky);
+resizeNightSky();
+if(!reducedMotion)requestAnimationFrame(t=>drawNightSky(t,false));
+
 // --- Interactions ---------------------------------------------------------
 ensureDaily();applyOffline();lastLvl=level();lastSig=stateSig();startupSig=lastSig;
 $("orb").addEventListener("pointerdown",e=>{
@@ -666,7 +1089,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
 $("reset").onclick=async()=>{
  if(!confirm("Réinitialiser toute ta partie YumeClicker, prestige et succès compris ?"))return;
  const pseudo=S.pseudo;S=freshState();S.pseudo=pseudo||"Yaoro";S.updatedAt=Date.now();lastSig=null;startupSig=null;
- boss=null;goldenUntil=0;lastLvl=1;save();await syncUp(true);writeLeaderboard(true);
+ boss=null;goldenUntil=0;lastLvl=1;clanRows=null;seasonRows=null;save();await syncUp(true);writeLeaderboard(true);
  toast("Partie réinitialisée");render();renderBoss();
 };
 let tickN=0;
@@ -687,7 +1110,7 @@ setInterval(()=>{
   boss=null;save();renderBoss();
  }
 },100);
-setInterval(()=>{save();writeLeaderboard();},5000);
+setInterval(()=>{save();writeLeaderboard();writeClanContribution();},5000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){save();syncUp(true);}});
 addEventListener("beforeunload",save);
 render();renderBoss();scheduleGolden();
