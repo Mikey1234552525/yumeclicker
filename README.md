@@ -9,8 +9,10 @@ monte de niveau.
 Fonctionnalités : compte et synchro entre appareils (même compte que YumeCal
 et YumeFig, jeu jouable sans compte en local), prestige avec bonus permanent,
 orbes dorés bonus ×3, succès/badges, quêtes du jour, skins d'orbe (dont
-skins de prestige), boss à cliquer avec loot et temps de recharge, paliers
-de prestige, en-tête qui se replie au défilement, classement entre joueurs
+skins de prestige), boss à cliquer équilibrés sur la puissance réelle du joueur
+(dégâts des clics + 8 % de la production des héros par frappe, PV
+proportionnés, améliorations de clic et de dégâts boss de haut niveau),
+loot et temps de recharge, paliers de prestige, en-tête qui se replie au défilement, classement entre joueurs
 connectés, clans Firebase avec production commune et classement de clans,
 événements week-end ×2 avec héros limité, roue de la fortune quotidienne,
 collection de cartes des héros avec bonus de collection, nuit étoilée animée

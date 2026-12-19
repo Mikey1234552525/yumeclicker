@@ -246,6 +246,12 @@ const UPGRADES=[
  {id:"auto5",name:"Panthéon anime",emoji:"🏛️",cost:10000000000000,desc:"Production des héros ×2",apply:s=>s.prodMult*=2},
  {id:"auto6",name:"Multivers Yume",emoji:"🌀",cost:500000000000000,desc:"Production des héros ×3",apply:s=>s.prodMult*=3},
  {id:"clic6",name:"Clic du créateur",emoji:"✨",cost:25000000000000000,desc:"Clic ×5",apply:s=>s.clickMult*=5},
+ {id:"boss1",name:"Gants de héros",emoji:"🥊",cost:500000000,desc:"Dégâts contre les boss ×1,5",apply:s=>s.bossMult*=1.5},
+ {id:"boss2",name:"Armée en renfort",emoji:"🛡️",cost:50000000000,desc:"Dégâts contre les boss ×1,5",apply:s=>s.bossMult*=1.5},
+ {id:"clic7",name:"Poing légendaire",emoji:"👊",cost:250000000000,desc:"Clic ×5",apply:s=>s.clickMult*=5},
+ {id:"boss3",name:"Frappe du panthéon",emoji:"🏛️",cost:5000000000000,desc:"Dégâts contre les boss ×2",apply:s=>s.bossMult*=2},
+ {id:"clic8",name:"Frappe cosmique",emoji:"☄️",cost:10000000000000,desc:"Clic ×5",apply:s=>s.clickMult*=5},
+ {id:"clic9",name:"Clic du dieu Yume",emoji:"🌌",cost:500000000000000,desc:"Clic ×10",apply:s=>s.clickMult*=10},
 ];
 const SKINS=[
  {id:"lune",name:"Lune violette",emoji:"🌙",cost:0,desc:"Le skin d'origine",bg:"radial-gradient(circle at 32% 28%,#c4b5fd 0%,#8b5cf6 38%,#5b21b6 72%,#3b1478 100%)"},
@@ -273,7 +279,7 @@ const fmt=n=>{n=Math.floor(n);if(n<1000)return""+n;const u=["k","M","Md","T","Qa
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 
 function freshState(){return{pts:0,total:0,lifetime:0,clicks:0,heroes:{},upgrades:{},clickMult:1,prodMult:1,
- prestige:0,prestiges:0,achievements:{},skins:{lune:1},skin:"lune",pseudo:"Yaoro",
+ prestige:0,prestiges:0,achievements:{},skins:{lune:1},skin:"lune",pseudo:"Yaoro",bossMult:1,
  bossLevel:1,bossKills:0,bossReadyAt:0,goldenCaught:0,quests:null,daily:null,
  fusions:{},cardsOwned:{},extraCards:{},wheelDate:"",wheelSpins:0,clan:null,clanBoost:0,
  season:null,seasonPending:[],seasonBadges:{},last:Date.now(),updatedAt:0};}
@@ -292,6 +298,7 @@ function normalizeState(){
  if(!Array.isArray(S.seasonPending))S.seasonPending=S.seasonPending?[S.seasonPending]:[];
  if(typeof S.clanBoost!=="number")S.clanBoost=0;
  if(typeof S.wheelSpins!=="number")S.wheelSpins=0;
+ if(typeof S.bossMult!=="number"||!(S.bossMult>0))S.bossMult=1;
  HEROES.forEach(h=>{if((S.heroes[h.id]||0)>0)S.cardsOwned[h.id]=1;});
  ensureSeason();
 }
@@ -350,7 +357,7 @@ function gain(n,countQuest=true){
  S.pts+=n;S.total+=n;S.lifetime+=n;
  ensureDaily();if(countQuest)S.daily.earned+=n;
 }
-function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed)]);}
+function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.bossMult,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed)]);}
 let lastSig=null,startupSig=null;
 function save(){
  S.last=Date.now();
@@ -421,17 +428,25 @@ function checkAchievements(){
 }
 
 // --- Boss -----------------------------------------------------------------
+const bossClickBase=()=>S.clickMult*prestigeMult()*eventMult();
+const bossDamage=()=>Math.max(1,(perClick()+perSec()*0.08)*(S.bossMult||1));
 function bossDef(){const b=BOSSES[(S.bossLevel-1)%BOSSES.length];
- const scale=1+(S.bossLevel-1)*0.15;
- const hp=Math.round((150*Math.pow(1.45,S.bossLevel-1)+perClick()*60+perSecBase()*1.5)*scale);
- const loot=Math.round(Math.max(500*Math.pow(1.5,S.bossLevel-1),perSecBase()*25));
- return{name:b.name,emoji:b.emoji,hpMax:hp,loot};}
+ // PV proportionnés à la puissance réelle (clics + production des héros),
+ // dimensionnés pour environ 11 à 22 secondes de clics actifs à 5 frappes/s.
+ // Les améliorations de dégâts boss et l'orbe doré rendent le combat plus facile,
+ // car ils ne sont pas comptés dans ce dimensionnement.
+ const expectedDps=bossClickBase()*5+perSecBase()*0.40;
+ const targetSeconds=Math.min(22,11+S.bossLevel*0.35);
+ const hp=Math.max(40,Math.round(expectedDps*targetSeconds));
+ const loot=Math.round(Math.max(500*Math.pow(1.5,Math.min(S.bossLevel-1,40)),perSecBase()*30+bossClickBase()*100));
+ return{name:b.name,emoji:b.emoji,hpMax:hp,loot,dmg:bossDamage(),targetSeconds};}
 function renderBoss(){
  const box=$("bossbox"),d=bossDef();
  if(!boss){
   const waitS=Math.max(0,Math.ceil(((S.bossReadyAt||0)-Date.now())/1000));
   box.innerHTML=`<h3>👹 Boss niveau ${S.bossLevel} : ${d.name}</h3>
-   <div class="bmeta">${fmt(d.hpMax)} PV · loot estimé ✦ ${fmt(d.loot)} · 30 secondes pour le vaincre en cliquant dessus</div>
+   <div class="bmeta">${fmt(d.hpMax)} PV · loot estimé ✦ ${fmt(d.loot)} · 30 secondes pour le vaincre<br>
+   Tes dégâts : <b>${fmt(d.dmg)} par frappe</b> (clics + 8 % de ta production par seconde${(S.bossMult||1)>1?" · bonus boss ×"+S.bossMult:""})</div>
    <div style="margin-top:10px"><button class="bigbtn" id="bossstart" ${waitS?"disabled":""}>${waitS?"⏳ Prochain boss dans "+Math.floor(waitS/60)+" min "+String(waitS%60).padStart(2,"0")+" s":"⚔️ Affronter "+d.name}</button></div>`;
   if(!waitS)$("bossstart").onclick=()=>{boss={...d,hp:d.hpMax,ends:Date.now()+30000};renderBoss();};
   return;
@@ -440,10 +455,10 @@ function renderBoss(){
  box.innerHTML=`<h3>${boss.emoji} ${boss.name} — niveau ${S.bossLevel}</h3>
   <button class="bossface" id="bossface" aria-label="Frapper le boss">${boss.emoji}</button>
   <div class="hpbar"><i style="width:${Math.max(0,boss.hp/boss.hpMax*100)}%"></i></div>
-  <div class="bmeta">${fmt(Math.max(0,boss.hp))} / ${fmt(boss.hpMax)} PV · ⏱️ ${left} s · loot ✦ ${fmt(boss.loot)}</div>`;
+  <div class="bmeta">${fmt(Math.max(0,boss.hp))} / ${fmt(boss.hpMax)} PV · ⏱️ ${left} s · loot ✦ ${fmt(boss.loot)}<br>${fmt(bossDamage())} dégâts par frappe</div>`;
  $("bossface").addEventListener("pointerdown",e=>{
   if(!boss)return;
-  const dmg=perClick()+perSecBase()*0.02;
+   const dmg=bossDamage();
   boss.hp-=dmg;S.clicks++;ensureDaily();S.daily.clicks++;
   floatText(e,"-"+fmt(dmg),"#fda4af");
   if(boss.hp<=0){
