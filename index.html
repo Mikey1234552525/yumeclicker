@@ -12,15 +12,12 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#3b1d7a 0%,var(--bg) 60%);color:var(--txt);min-height:100dvh;overflow-x:hidden}
 .stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%,#c4b5fd 50%,transparent 51%),radial-gradient(2px 2px at 88% 44%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 64%,#67e8f9 50%,transparent 51%),radial-gradient(2px 2px at 58% 82%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 88%,#f9a8d4 50%,transparent 51%)}
-header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(21,11,46,.88);padding:12px 16px 8px;text-align:center;transition:padding .25s}
-header .fold{max-height:120px;opacity:1;overflow:hidden;transition:max-height .25s,opacity .2s}
-header.compact{padding:6px 16px 5px}
-header.compact .fold{max-height:0;opacity:0}
-header.compact .score{font-size:1.35rem;margin-top:0}
-header.compact .rate{font-size:.78rem}
-header.compact .lvlbar{height:8px;margin-top:4px}
-header.compact .lvltxt{display:none}
-.score{transition:font-size .25s}
+header{padding:12px 16px 8px;text-align:center}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;padding:calc(7px + env(safe-area-inset-top)) 12px 7px;background:rgba(21,11,46,.96);backdrop-filter:blur(10px);border-bottom:1px solid #3b256e;transform:translateY(-110%);transition:transform .22s ease;pointer-events:none}
+.topbar.show{transform:translateY(0)}
+.topbar .tpts{font-size:1.15rem;font-weight:800;line-height:1.2}
+.topbar .tpts small{font-size:.78rem;color:var(--gold)}
+.topbar .trate{color:var(--mut);font-size:.76rem;overflow:hidden;text-overflow:ellipsis}
 h1{margin:0;font-size:1.45rem}h1 .y{background:linear-gradient(90deg,var(--acc2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);font-size:.82rem;margin-top:2px}
 .authbar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
@@ -101,14 +98,13 @@ pre.rules{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background
 </head>
 <body>
 <div class="stars"></div>
+<div class="topbar" id="topbar" aria-hidden="true"><span class="tpts"><span id="pts2">0</span> <small>✦ éclats</small></span><span class="trate" id="rate2"></span></div>
 <header>
-  <div class="fold">
   <h1>✨ <span class="y">YumeClicker</span></h1>
   <div class="sub">Clique, débloque tes héros anime, deviens légendaire</div>
   <div class="authbar">
     <button class="pillbtn" id="authbtn">🔐 Se connecter</button>
     <span class="who" id="authstate">Mode local</span>
-  </div>
   </div>
   <div class="score"><span id="pts">0</span> <small>✦ éclats</small></div>
   <div class="rate" id="rate">par clic : 1 · par seconde : 0</div>
@@ -411,8 +407,9 @@ function applySkin(){
  $("orb").style.background=sk.bg;$("orbemoji").textContent=sk.emoji;
 }
 function renderHead(){
- $("pts").textContent=fmt(S.pts);
- $("rate").textContent="par clic : "+fmt(perClick())+" · par seconde : "+fmt(perSec())+(S.prestige?" · prestige +"+(S.prestige*10)+" %":"");
+ $("pts").textContent=fmt(S.pts);$("pts2").textContent=fmt(S.pts);
+ const rateTxt="par clic : "+fmt(perClick())+" · par seconde : "+fmt(perSec())+(S.prestige?" · prestige +"+(S.prestige*10)+" %":"");
+ $("rate").textContent=rateTxt;$("rate2").textContent=rateTxt;
  $("boost").textContent=Date.now()<goldenUntil?"🌟 BONUS DORÉ ×3 — encore "+Math.ceil((goldenUntil-Date.now())/1000)+" s":"";
  const l=level(),cur=lvlNeed(l-1),next=lvlNeed(l);
  $("lvlfill").style.width=Math.min(100,Math.max(0,(S.total-cur)/(next-cur)*100))+"%";
@@ -694,17 +691,17 @@ setInterval(()=>{save();writeLeaderboard();},5000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){save();syncUp(true);}});
 addEventListener("beforeunload",save);
 render();renderBoss();scheduleGolden();
-let lastScrollY=window.scrollY,scrollTick=false;
+let scrollTick=false;
+function updateTopbar(){
+ const y=window.scrollY,tb=$("topbar");
+ if(y>260)tb.classList.add("show");
+ else if(y<180)tb.classList.remove("show");
+}
 addEventListener("scroll",()=>{
  if(scrollTick)return;scrollTick=true;
- requestAnimationFrame(()=>{
-  const y=window.scrollY,hd=document.querySelector("header");
-  if(y<60)hd.classList.remove("compact");
-  else if(y>lastScrollY+6&&y>140)hd.classList.add("compact");
-  else if(y<lastScrollY-6)hd.classList.remove("compact");
-  lastScrollY=y;scrollTick=false;
- });
+ requestAnimationFrame(()=>{updateTopbar();scrollTick=false;});
 },{passive:true});
+updateTopbar();
 setInterval(()=>{if(!boss&&(S.bossReadyAt||0)>Date.now())renderBoss();},1000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
