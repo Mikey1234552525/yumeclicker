@@ -1,9 +1,10 @@
 # ✨ YumeClicker
 
 Jeu cliqueur anime de la famille Yume : clique sur l'orbe, récolte des éclats,
-débloque 32 héros anime en photo (Gabimaru, Luffy, Zoro, Gojo, Kaoruko Ange,
-Asta, Deku, Rengoku, Eren, Saber, Shanks, Vegeta, Sung Jinwoo et 4 héros
-limités du week-end en rotation), améliore leur production automatique et
+débloque 38 héros anime en photo (Gabimaru, Luffy, Zoro, Gojo, Kaoruko Ange,
+Asta, Deku, Rengoku, Eren, Saber, Shanks, Vegeta, Sung Jinwoo, 4 héros
+limités du week-end en rotation et 6 héros secrets à révéler par des
+conditions cachées), améliore leur production automatique et
 monte de niveau.
 
 Fonctionnalités : compte et synchro entre appareils (même compte que YumeCal
@@ -18,7 +19,16 @@ connectés, clans Firebase avec production commune et classement de clans,
 collection de cartes des héros avec bonus de collection, nuit étoilée animée
 qui évolue avec le niveau, fusions dorées de 10 copies, saisons mensuelles
 avec score, classement de saison, récompenses selon le rang et badges,
-sauvegarde locale, gains hors ligne, PWA installable.
+arbre de talents en 4 branches financé par les points de prestige, donjons de
+5 boss enchaînés avec coffre final, animaux familiers qui cliquent tout seuls
+à côté de l'orbe, pluies d'éclats aléatoires à attraper, achats de héros et
+familiers en ×1, ×10 ou ×100, statistiques avancées avec historique graphique,
+production par héros et origine des éclats, thèmes Nuit étoilée, Pastel
+kawaii, Bordeaux et LEGO, sauvegarde locale, gains hors ligne, PWA installable.
+
+Navigation pensée pour le mobile : 4 grandes catégories (Jeu, Progression,
+Collection, Social) avec sous-sections, barre du bas avec les accès principaux
+et recherche de section. Chaque destination se trouve en 2 taps maximum.
 
 Les clans, le classement et les saisons utilisent Firestore. Si les règles
 ne sont pas encore publiées, l'application affiche le texte exact à ajouter

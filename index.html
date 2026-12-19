@@ -8,12 +8,12 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:dark;--bg:#150b2e;--card:#241547;--card2:#2d1b57;--txt:#f4efff;--mut:#b9a8e8;--acc:#8b5cf6;--acc2:#22d3ee;--gold:#fbbf24;--pink:#f472b6;--ok:#34d399;--r:20px}
+:root{color-scheme:dark;--bg:#150b2e;--card:#241547;--card2:#2d1b57;--txt:#f4efff;--mut:#b9a8e8;--acc:#8b5cf6;--acc2:#22d3ee;--gold:#fbbf24;--pink:#f472b6;--ok:#34d399;--r:20px;--border:var(--border);--deep:var(--deep);--input:var(--input);--topbg:rgba(21,11,46,.96);--navbg:rgba(21,11,46,.94)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#3b1d7a 0%,var(--bg) 60%);color:var(--txt);min-height:100dvh;overflow-x:hidden}
 .stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%,#c4b5fd 50%,transparent 51%),radial-gradient(2px 2px at 88% 44%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 64%,#67e8f9 50%,transparent 51%),radial-gradient(2px 2px at 58% 82%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 88%,#f9a8d4 50%,transparent 51%)}
 header{padding:12px 16px 8px;text-align:center}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;padding:calc(7px + env(safe-area-inset-top)) 12px 7px;background:rgba(21,11,46,.96);backdrop-filter:blur(10px);border-bottom:1px solid #3b256e;transform:translateY(-110%);transition:transform .22s ease;pointer-events:none}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;padding:calc(7px + env(safe-area-inset-top)) 12px 7px;background:var(--topbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);transform:translateY(-110%);transition:transform .22s ease;pointer-events:none}
 .topbar.show{transform:translateY(0)}
 .topbar .tpts{font-size:1.15rem;font-weight:800;line-height:1.2}
 .topbar .tpts small{font-size:.78rem;color:var(--gold)}
@@ -22,12 +22,12 @@ h1{margin:0;font-size:1.45rem}h1 .y{background:linear-gradient(90deg,var(--acc2)
 .sub{color:var(--mut);font-size:.82rem;margin-top:2px}
 .authbar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .authbar .who{color:var(--mut);font-size:.82rem;font-weight:600;max-width:70vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pillbtn{border:1px solid #3b256e;background:var(--card);color:var(--txt);padding:7px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.85rem}
+.pillbtn{border:1px solid var(--border);background:var(--card);color:var(--txt);padding:7px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.85rem}
 .score{font-size:2.1rem;font-weight:800;line-height:1.1;margin-top:8px}
 .score small{font-size:.95rem;color:var(--gold)}
 .rate{color:var(--mut);font-size:.88rem}
 .boost{color:var(--gold);font-weight:800;font-size:.9rem;min-height:1.1em}
-.lvlbar{max-width:520px;margin:8px auto 2px;background:#120826;border:1px solid #3b256e;border-radius:999px;height:14px;overflow:hidden}
+.lvlbar{max-width:520px;margin:8px auto 2px;background:var(--deep);border:1px solid var(--border);border-radius:999px;height:14px;overflow:hidden}
 .lvlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px;transition:width .35s}
 .lvltxt{font-size:.78rem;color:var(--mut);margin-top:4px}
 main{max-width:980px;margin:0 auto;padding:8px 14px 110px;position:relative;z-index:1}
@@ -40,19 +40,19 @@ main{max-width:980px;margin:0 auto;padding:8px 14px 110px;position:relative;z-in
 @keyframes up{to{transform:translateY(-90px) scale(1.15);opacity:0}}
 .golden{position:fixed;z-index:11;width:74px;height:74px;border-radius:50%;border:3px solid #fde68a;cursor:pointer;font-size:2.1rem;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fef3c7,#f59e0b 55%,#b45309);box-shadow:0 0 34px rgba(251,191,36,.9);animation:goldpop .35s ease-out;touch-action:manipulation}
 @keyframes goldpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
-.boss{max-width:640px;margin:14px auto 4px;background:linear-gradient(160deg,#3b1030,#241547);border:1px solid #7f1d3a;border-radius:var(--r);padding:14px;text-align:center}
+.boss{max-width:640px;margin:14px auto 4px;background:linear-gradient(160deg,color-mix(in srgb,var(--pink) 24%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--pink) 55%,var(--border));border-radius:var(--r);padding:14px;text-align:center}
 .boss h3{margin:0 0 4px;font-size:1.05rem}
-.boss .bmeta{color:var(--mut);font-size:.84rem}
+.boss .bmeta,.panel .bmeta{color:var(--mut);font-size:.84rem}
 .bossface{font-size:3rem;line-height:1.15;cursor:pointer;user-select:none;touch-action:manipulation;background:none;border:none;color:inherit;padding:2px 10px}
 .bossface:active{transform:scale(.92)}
-.hpbar{background:#120826;border:1px solid #7f1d3a;border-radius:999px;height:16px;overflow:hidden;margin:8px 0 4px}
+.hpbar{background:var(--deep);border:1px solid #7f1d3a;border-radius:999px;height:16px;overflow:hidden;margin:8px 0 4px}
 .hpbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#f472b6);transition:width .15s}
 .tabs{display:flex;gap:8px;justify-content:flex-start;margin:16px 0 12px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:1px solid #3b256e;background:var(--card);color:var(--txt);padding:9px 15px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.9rem}
+.tab{flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--txt);padding:9px 15px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.9rem}
 .tab.on{background:linear-gradient(90deg,var(--acc),#6d28d9);border-color:transparent}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #3b256e;border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;min-width:0}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;min-width:0}
 .card.locked{opacity:.55;filter:saturate(.4)}
 .ava{flex:0 0 62px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),var(--g,#444);box-shadow:inset 0 -10px 18px rgba(0,0,0,.3);overflow:hidden}
 .ava img{width:100%;height:100%;object-fit:contain;display:block}
@@ -62,40 +62,40 @@ main{max-width:980px;margin:0 auto;padding:8px 14px 110px;position:relative;z-in
 .rar{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;display:inline-block;margin-bottom:3px}
 .r-commun{background:#334155;color:#cbd5e1}.r-rare{background:#0e4a5f;color:#67e8f9}.r-epique{background:#4c1d95;color:#c4b5fd}.r-legendaire{background:#713f12;color:#fcd34d}.r-mythique{background:#831843;color:#f9a8d4}.r-divin{background:#155e75;color:#a5f3fc}.r-cosmique{background:linear-gradient(90deg,#4c1d95,#831843);color:#fde68a}
 .buy{flex:0 0 auto;border:none;border-radius:14px;padding:10px 12px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#fff;font-size:.85rem;min-width:86px}
-.buy:disabled{background:#2a1b4d;color:#8b7bb8;cursor:not-allowed}
+.buy:disabled{background:var(--deep);color:var(--mut);cursor:not-allowed}
 .buy:active:not(:disabled){transform:scale(.96)}
 .count{font-size:1.3rem;font-weight:800;color:var(--acc2)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:var(--card);border:1px solid #3b256e;border-radius:var(--r);padding:16px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center}
 .stat b{display:block;font-size:1.35rem;margin-bottom:2px}.stat span{color:var(--mut);font-size:.82rem}
-.panel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #3b256e;border-radius:var(--r);padding:16px;margin:14px 0;text-align:center}
+.panel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--r);padding:16px;margin:14px 0;text-align:center}
 .panel p{color:var(--mut);font-size:.9rem;line-height:1.45}
 .bigbtn{border:none;border-radius:14px;padding:12px 20px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#2a1503;font-size:.95rem}
-.bigbtn:disabled{background:#2a1b4d;color:#8b7bb8;cursor:not-allowed}
+.bigbtn:disabled{background:var(--deep);color:var(--mut);cursor:not-allowed}
 .danger{margin-top:18px;text-align:center}
 .danger button{background:none;border:1px solid #7f1d3a;color:#fda4af;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#2d1b57;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:16px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:12;max-width:92vw;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--card2);border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:16px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:12;max-width:92vw;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translateX(-50%)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(21,11,46,.92);backdrop-filter:blur(10px);border-top:1px solid #3b256e;display:flex;justify-content:center;gap:6px;padding:10px calc(10px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--navbg);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;justify-content:center;gap:6px;padding:10px calc(10px + env(safe-area-inset-bottom))}
 nav button{flex:1;max-width:170px;border:none;background:none;color:var(--mut);font-weight:700;font-size:.85rem;padding:8px 4px;border-radius:14px;cursor:pointer}
 nav button.on{background:var(--card2);color:var(--txt)}
-dialog{background:var(--card2);color:var(--txt);border:1px solid #3b256e;border-radius:22px;padding:22px;width:min(92vw,380px)}
+dialog{background:var(--card2);color:var(--txt);border:1px solid var(--border);border-radius:22px;padding:22px;width:min(92vw,380px)}
 dialog::backdrop{background:rgba(5,2,16,.7)}
 dialog label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
-dialog input,.pseudo input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid #3b256e;background:#170b33;color:var(--txt);font-size:1rem}
+dialog input,.pseudo input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:var(--input);color:var(--txt);font-size:1rem}
 dialog .row{display:flex;flex-direction:column;gap:9px;margin-top:16px}
 dialog .row button{border:none;border-radius:13px;padding:12px;font-weight:800;cursor:pointer;background:var(--card);color:var(--txt)}
 dialog .row button.primary{background:linear-gradient(90deg,var(--acc),#6d28d9);color:#fff}
-.rankrow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid #3b256e;border-radius:16px;padding:11px 14px;margin-bottom:8px;min-width:0}
+.rankrow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:11px 14px;margin-bottom:8px;min-width:0}
 .rankrow .pos{font-weight:900;color:var(--gold);flex:0 0 38px}
 .rankrow .who2{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rankrow.me{border-color:var(--gold)}
 .pseudo{display:flex;gap:8px;max-width:480px;margin:12px auto;flex-wrap:wrap}
 .pseudo input{flex:1;min-width:160px}
-pre.rules{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#120826;border-radius:14px;padding:12px;font-size:.74rem;color:var(--mut)}
+pre.rules{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--deep);border-radius:14px;padding:12px;font-size:.74rem;color:var(--mut)}
 #nightsky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 header{position:relative;z-index:1}
-body[data-night="2"]{background:radial-gradient(900px 520px at 50% -10%,#2b1a6e 0%,#120826 62%)}
+body[data-night="2"]{background:radial-gradient(900px 520px at 50% -10%,#2b1a6e 0%,var(--deep) 62%)}
 body[data-night="3"]{background:radial-gradient(1000px 560px at 20% -10%,#312e81 0%,transparent 55%),radial-gradient(900px 520px at 85% 0%,#581c87 0%,#0d0620 62%)}
 body[data-night="4"]{background:radial-gradient(1000px 600px at 15% -10%,#155e75 0%,transparent 52%),radial-gradient(1000px 600px at 88% -5%,#831843 0%,#09051a 64%)}
 body[data-night="5"]{background:radial-gradient(1100px 650px at 10% -10%,#0e7490 0%,transparent 50%),radial-gradient(1100px 650px at 90% -5%,#a21caf 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#713f12 0%,#070313 68%)}
@@ -103,25 +103,83 @@ body[data-night="5"]{background:radial-gradient(1100px 650px at 10% -10%,#0e7490
 .card.goldenhero{border-color:var(--gold);box-shadow:0 0 22px rgba(251,191,36,.28)}
 .fusionbadge{color:#fde68a;font-weight:900}
 .wheelwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-.wheel{width:min(72vw,300px);aspect-ratio:1;border-radius:50%;border:10px solid #3b256e;position:relative;display:grid;place-items:center;font-size:2.6rem;background:conic-gradient(#7c3aed 0 60deg,#0e7490 60deg 120deg,#be185d 120deg 180deg,#b45309 180deg 240deg,#166534 240deg 300deg,#312e81 300deg 360deg);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 12px rgba(255,255,255,.08);transition:transform 3.2s cubic-bezier(.12,.8,.16,1)}
-.wheel::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#170b33;border:2px solid rgba(255,255,255,.25)}
+.wheel{width:min(72vw,300px);aspect-ratio:1;border-radius:50%;border:10px solid var(--border);position:relative;display:grid;place-items:center;font-size:2.6rem;background:conic-gradient(#7c3aed 0 60deg,#0e7490 60deg 120deg,#be185d 120deg 180deg,#b45309 180deg 240deg,#166534 240deg 300deg,#312e81 300deg 360deg);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 12px rgba(255,255,255,.08);transition:transform 3.2s cubic-bezier(.12,.8,.16,1)}
+.wheel::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--input);border:2px solid rgba(255,255,255,.25)}
 .wheel span{position:relative;z-index:1}
 .prizelegend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%;text-align:left}
-.prizelegend div{background:var(--card);border:1px solid #3b256e;border-radius:14px;padding:10px;color:var(--mut);font-size:.84rem}
+.prizelegend div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px;color:var(--mut);font-size:.84rem}
 .cardsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
-.playercard{background:linear-gradient(165deg,var(--card2),var(--card));border:2px solid #3b256e;border-radius:20px;padding:12px;text-align:center;min-width:0;overflow:hidden}
+.playercard{background:linear-gradient(165deg,var(--card2),var(--card));border:2px solid var(--border);border-radius:20px;padding:12px;text-align:center;min-width:0;overflow:hidden}
 .playercard.locked{opacity:.48;filter:saturate(.35)}
 .playercard.golden{border-color:var(--gold);background:linear-gradient(165deg,#713f12,#241547 58%);box-shadow:0 0 24px rgba(251,191,36,.35)}
 .playercard img{width:100%;height:128px;object-fit:contain;display:block;border-radius:14px;background:rgba(0,0,0,.18)}
 .playercard .cardemoji{height:128px;display:grid;place-items:center;font-size:3.2rem}
 .playercard .name{margin-top:8px}
 .smallbtn{border:none;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#2a1503;margin-top:9px;width:100%}
-.smallbtn:disabled{background:#2a1b4d;color:#8b7bb8;cursor:not-allowed}
+.smallbtn:disabled{background:var(--deep);color:var(--mut);cursor:not-allowed}
 .formgrid{display:grid;grid-template-columns:1fr 110px;gap:8px;max-width:560px;margin:12px auto}
-.formgrid input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid #3b256e;background:#170b33;color:var(--txt);font-size:1rem;min-width:0}
-.clanrow,.seasonrow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid #3b256e;border-radius:16px;padding:11px 14px;margin-bottom:8px;text-align:left;min-width:0}
+.formgrid input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:var(--input);color:var(--txt);font-size:1rem;min-width:0}
+.clanrow,.seasonrow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:11px 14px;margin-bottom:8px;text-align:left;min-width:0}
 .clanrow .who2,.seasonrow .who2{flex:1;min-width:0}
 .clanrow .sub2,.seasonrow .sub2{color:var(--mut);font-size:.8rem;overflow-wrap:anywhere}
+
+/* Navigation par catégories : 2 taps maximum */
+.navwrap{max-width:760px;margin:16px auto 12px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--border);border-radius:22px;padding:8px}
+.catrow{display:grid;grid-template-columns:.72fr 1.38fr 1.18fr .82fr 40px;gap:6px}
+.catbtn,.searchbtn{border:1px solid var(--border);background:var(--deep);color:var(--mut);border-radius:14px;padding:10px 4px;font-weight:900;cursor:pointer;font-size:.82rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catbtn.on{background:linear-gradient(90deg,var(--acc),var(--pink));color:#fff;border-color:transparent}
+.searchbtn{font-size:1rem;color:var(--txt)}
+.subtabs{display:flex;gap:7px;overflow-x:auto;padding:8px 1px 2px;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs .tab{padding:8px 12px;font-size:.84rem}
+.buybar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 auto 12px;color:var(--mut);font-weight:800;font-size:.86rem}
+.buybar button{border:1px solid var(--border);background:var(--card);color:var(--txt);border-radius:999px;padding:8px 15px;font-weight:900;cursor:pointer}
+.buybar button.on{background:linear-gradient(90deg,var(--acc),var(--pink));color:#fff;border-color:transparent}
+.orbwrap{position:relative}
+.petcompanion{position:absolute;right:max(2vw,8px);bottom:20px;z-index:2;text-align:center;pointer-events:none;animation:petbob 1.8s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.petcompanion .petface{font-size:3rem;line-height:1}
+.petcompanion .petrate{display:block;margin-top:2px;background:var(--card);border:1px solid var(--border);color:var(--txt);border-radius:999px;padding:3px 8px;font-size:.7rem;font-weight:900;white-space:nowrap}
+@keyframes petbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.shardrain{position:fixed;top:-70px;z-index:15;border:none;background:none;cursor:pointer;font-size:2.15rem;line-height:1;padding:8px;filter:drop-shadow(0 0 12px rgba(251,191,36,.95));animation:shardfall linear forwards;touch-action:manipulation}
+@keyframes shardfall{to{transform:translateY(118vh) rotate(340deg)}}
+.talentgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;text-align:left;margin-top:14px}
+.talentbranch{background:var(--deep);border:1px solid var(--border);border-radius:18px;padding:12px;min-width:0}
+.talentbranch h4{margin:0 0 10px;text-align:center}
+.talentnode{width:100%;text-align:left;border:1px solid var(--border);background:var(--card);color:var(--txt);border-radius:15px;padding:11px;margin:0 0 8px;cursor:pointer}
+.talentnode b{display:block}.talentnode span{color:var(--mut);font-size:.82rem;line-height:1.35}
+.talentnode.owned{border-color:var(--gold);background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 24%,var(--card)),var(--card))}
+.talentnode:disabled{opacity:.48;cursor:not-allowed}
+.dungeonstages{display:flex;justify-content:center;gap:7px;margin:12px 0;flex-wrap:wrap}
+.dungeonstages i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--deep);border:1px solid var(--border);font-style:normal;font-weight:900}
+.dungeonstages i.done{background:var(--ok);color:#052e22}.dungeonstages i.current{background:var(--gold);color:#3a2400;box-shadow:0 0 18px rgba(251,191,36,.65)}
+.r-secret{background:linear-gradient(90deg,#111827,#7c2d12);color:#fde68a;border:1px solid var(--gold)}
+.secretbadge{color:var(--gold);font-weight:900}
+.chartpanel{text-align:left}.chartpanel canvas{width:100%;height:auto;display:block;background:var(--deep);border:1px solid var(--border);border-radius:16px}
+.barrows{display:grid;gap:8px;margin-top:10px}
+.barrow{display:grid;grid-template-columns:minmax(82px,130px) 1fr minmax(62px,auto);gap:9px;align-items:center;font-size:.82rem;min-width:0}
+.barrow .barlabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800}
+.bartrack{height:14px;background:var(--deep);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bartrack i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px}
+.themechoice .ava{font-size:1.7rem}
+.searchresults{display:grid;gap:8px;margin-top:14px;max-height:55dvh;overflow:auto}
+.searchresults button{width:100%;text-align:left;border:1px solid var(--border);background:var(--card);color:var(--txt);border-radius:14px;padding:12px;font-weight:800;cursor:pointer}
+.searchresults small{display:block;color:var(--mut);font-weight:600;margin-top:2px}
+dialog input{box-sizing:border-box}
+nav button{font-size:.72rem;padding:8px 1px;letter-spacing:-.02em}
+@media(max-width:560px){.catbtn{font-size:.72rem;padding:9px 1px}.catrow{grid-template-columns:.72fr 1.38fr 1.18fr .82fr 38px}.petcompanion{right:2px;bottom:12px}.petcompanion .petface{font-size:2.35rem}.barrow{grid-template-columns:82px 1fr 58px}}
+/* Thèmes */
+body[data-theme="pastel"]{color-scheme:light;--bg:#fff1f7;--card:#ffffff;--card2:#ffe4f1;--txt:#4a2440;--mut:#8a5a7d;--acc:#ec4899;--acc2:#14b8a6;--gold:#d97706;--pink:#f472b6;--border:#f3b8d4;--deep:#fff7fb;--input:#ffffff;--topbg:rgba(255,241,247,.96);--navbg:rgba(255,241,247,.95);background:radial-gradient(900px 500px at 50% -10%,#ffd6ea 0%,#fff1f7 62%)}
+body[data-theme="pastel"] .stars,body[data-theme="pastel"] #nightsky{opacity:.16}
+body[data-theme="pastel"] .buy{background:linear-gradient(180deg,#f472b6,#db2777)}
+body[data-theme="pastel"] .tab.on,body[data-theme="pastel"] .catbtn.on{background:linear-gradient(90deg,#ec4899,#14b8a6)}
+body[data-theme="bordeaux"]{--bg:#1d050d;--card:#3d0a1c;--card2:#571127;--txt:#fff1f2;--mut:#e7a6b7;--acc:#be123c;--acc2:#f59e0b;--gold:#fbbf24;--pink:#fb7185;--border:#7f1d3a;--deep:#260713;--input:#2b0714;--topbg:rgba(29,5,13,.96);--navbg:rgba(29,5,13,.94);background:radial-gradient(900px 520px at 50% -10%,#6d102b 0%,#1d050d 62%)}
+body[data-theme="bordeaux"] .buy{background:linear-gradient(180deg,#e11d48,#881337)}
+body[data-theme="lego"]{color-scheme:light;--bg:#fff7df;--card:#ffffff;--card2:#fff1c2;--txt:#252525;--mut:#6b5a35;--acc:#d01012;--acc2:#0067c0;--gold:#b45309;--pink:#d01012;--ok:#237841;--border:#e3c878;--deep:#fffdf4;--input:#ffffff;--topbg:rgba(255,247,223,.97);--navbg:rgba(255,247,223,.96);--r:12px;background:radial-gradient(circle at 18px 18px,rgba(208,16,18,.13) 0 7px,transparent 8px) 0 0/54px 54px,radial-gradient(900px 500px at 50% -10%,#ffe89a 0%,#fff7df 62%)}
+body[data-theme="lego"] .stars,body[data-theme="lego"] #nightsky{opacity:.08}
+body[data-theme="lego"] .card,body[data-theme="lego"] .panel,body[data-theme="lego"] .stat{box-shadow:0 4px 0 rgba(180,83,9,.18)}
+body[data-theme="lego"] .buy{background:linear-gradient(180deg,#e63329,#b30d10)}
+body[data-theme="lego"] .tab.on,body[data-theme="lego"] .catbtn.on{background:linear-gradient(90deg,#d01012,#0067c0)}
+body[data-theme="lego"] .bigbtn{background:linear-gradient(180deg,#ffd500,#f2a900)}
 @media(max-width:560px){.formgrid{grid-template-columns:1fr}.cardsgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.score{font-size:1.8rem}.buy{min-width:78px}}
 </style>
@@ -147,34 +205,31 @@ body[data-night="5"]{background:radial-gradient(1100px 650px at 10% -10%,#0e7490
   <section id="view-jeu">
     <div class="orbwrap">
       <button class="orb" id="orb" aria-label="Cliquer pour gagner des éclats"><span id="orbemoji">🌙</span><small>CLIQUE !</small></button>
+      <div class="petcompanion" id="petcompanion" hidden><span class="petface" id="petface">🐱</span><span class="petrate" id="petrate"></span></div>
     </div>
     <div class="boss" id="bossbox"></div>
-    <div class="tabs" id="tabs">
-      <button class="tab on" data-tab="heros">🦸 Héros</button>
-      <button class="tab" data-tab="bonus">⚡ Améliorations</button>
-      <button class="tab" data-tab="quetes">🎯 Quêtes</button>
-      <button class="tab" data-tab="roue">🎡 Roue</button>
-      <button class="tab" data-tab="cartes">🃏 Cartes & fusion</button>
-      <button class="tab" data-tab="succes">🏆 Succès</button>
-      <button class="tab" data-tab="skins">🎨 Skins</button>
-      <button class="tab" data-tab="prestige">🌟 Prestige</button>
-      <button class="tab" data-tab="clans">🛡️ Clans</button>
-      <button class="tab" data-tab="classement">👑 Classement</button>
-      <button class="tab" data-tab="saison">🌌 Saison</button>
+    <div class="navwrap" aria-label="Navigation du jeu">
+      <div class="catrow" id="catrow"></div>
+      <div class="subtabs" id="subtabs" aria-label="Sous-sections"></div>
     </div>
+    <div class="buybar" id="buybar" hidden></div>
     <div id="listwrap"><div class="grid" id="list"></div></div>
     <div id="panelwrap"></div>
   </section>
   <section id="view-stats" hidden>
     <h2 style="text-align:center">📊 Tes stats</h2>
     <div class="stats" id="stats"></div>
+    <div id="statscharts"></div>
     <div class="danger"><button id="reset">🗑️ Réinitialiser la partie</button></div>
   </section>
 </main>
 <div class="toast" id="toast"></div>
-<nav>
-  <button class="on" data-view="jeu">🎮 Jeu</button>
-  <button data-view="stats">📊 Stats</button>
+<nav aria-label="Accès principaux">
+  <button class="on" data-nav="jeu">🎮<br>Jeu</button>
+  <button data-nav="progression">🚀<br>Progression</button>
+  <button data-nav="collection">🃏<br>Collection</button>
+  <button data-nav="social">🛡️<br>Social</button>
+  <button data-nav="stats">📊<br>Stats</button>
 </nav>
 
 <dialog id="auth">
@@ -189,6 +244,13 @@ body[data-night="5"]{background:radial-gradient(1100px 650px at 10% -10%,#0e7490
   </div>
 </dialog>
 
+
+<dialog id="searchdialog" aria-label="Rechercher dans YumeClicker">
+  <h2 style="margin-top:0">🔎 Trouver une section</h2>
+  <input id="searchinput" type="search" placeholder="Ex. donjon, talent, thème, clan…" aria-label="Rechercher une section">
+  <div class="searchresults" id="searchresults"></div>
+  <div class="row"><button id="searchclose">Fermer</button></div>
+</dialog>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -233,6 +295,16 @@ const EVENT_HEROES=[
  {id:"event-kaoruko",name:"Kaoruko Céleste",emoji:"🪽",img:heroImg("kaoruko"),g:"#831843",rar:"cosmique",cost:8000000000000,prod:650000000,desc:"Héros limité du week-end : l'ange aux ailes roses",event:true},
 ];
 HEROES.push(...EVENT_HEROES);
+
+const SECRET_HEROES=[
+ {id:"secret-ichigo",name:"Ichigo Vasto Lorde",emoji:"👹",img:heroImg("ichigo"),g:"#111827",rar:"secret",cost:500000000000,prod:12000000,desc:"Forme interdite révélée par les clics",secret:true,condition:"clicks7777",hint:"Indice secret : clique comme si ta vie en dépendait… 7 777 fois."},
+ {id:"secret-naruto",name:"Naruto Mode Baryon",emoji:"🦊",img:heroImg("naruto"),g:"#7c2d12",rar:"secret",cost:5000000000000,prod:60000000,desc:"La puissance dorée du renard",secret:true,condition:"golden7",hint:"Indice secret : attrape 7 orbes dorés."},
+ {id:"secret-gojo",name:"Gojo Éveillé",emoji:"♾️",img:heroImg("gojo"),g:"#172554",rar:"secret",cost:80000000000000,prod:500000000,desc:"L'Infini, sans aucune limite",secret:true,condition:"boss25",hint:"Indice secret : vaincs 25 boss."},
+ {id:"secret-frieren",name:"Frieren Millénaire",emoji:"🌌",img:heroImg("frieren"),g:"#365314",rar:"secret",cost:500000000000000,prod:2500000000,desc:"Mille ans de magie, enfin déchaînés",secret:true,condition:"level75",hint:"Indice secret : atteins le niveau 75."},
+ {id:"secret-jinwoo",name:"Jinwoo, Monarque des Ombres",emoji:"🌑",img:heroImg("jinwoo"),g:"#030712",rar:"secret",cost:5000000000000000,prod:12000000000,desc:"Toute l'armée des ombres récolte pour toi",secret:true,condition:"dungeon3",hint:"Indice secret : termine 3 donjons."},
+ {id:"secret-kaoruko",name:"Kaoruko Ange Gardienne",emoji:"🪽",img:heroImg("kaoruko"),g:"#831843",rar:"secret",cost:50000000000000000,prod:60000000000,desc:"La gardienne légendaire veille sur tes éclats",secret:true,condition:"weather50",hint:"Indice secret : attrape 50 éclats pendant les pluies d'éclats."},
+];
+HEROES.push(...SECRET_HEROES);
 const UPGRADES=[
  {id:"clic1",name:"Doigt entraîné",emoji:"☝️",cost:500,desc:"Clic ×2",apply:s=>s.clickMult*=2},
  {id:"auto1",name:"Équipe soudée",emoji:"🤝",cost:5000,desc:"Production des héros +50 %",apply:s=>s.prodMult*=1.5},
@@ -257,7 +329,7 @@ const SKINS=[
  {id:"lune",name:"Lune violette",emoji:"🌙",cost:0,desc:"Le skin d'origine",bg:"radial-gradient(circle at 32% 28%,#c4b5fd 0%,#8b5cf6 38%,#5b21b6 72%,#3b1478 100%)"},
  {id:"sakura",name:"Sakura rose",emoji:"🌸",cost:50000,desc:"Pétales et douceur",bg:"radial-gradient(circle at 32% 28%,#fbcfe8 0%,#f472b6 42%,#be185d 75%,#831843 100%)"},
  {id:"soleil",name:"Soleil doré",emoji:"☀️",cost:500000,desc:"Il brille comme tes éclats",bg:"radial-gradient(circle at 32% 28%,#fef3c7 0%,#fbbf24 42%,#d97706 75%,#92400e 100%)"},
- {id:"galaxie",name:"Galaxie",emoji:"🌌",cost:5000000,desc:"Un univers dans ta main",bg:"radial-gradient(circle at 32% 28%,#67e8f9 0%,#2563eb 40%,#4c1d95 75%,#120826 100%)"},
+ {id:"galaxie",name:"Galaxie",emoji:"🌌",cost:5000000,desc:"Un univers dans ta main",bg:"radial-gradient(circle at 32% 28%,#67e8f9 0%,#2563eb 40%,#4c1d95 75%,var(--deep) 100%)"},
  {id:"feu",name:"Feu de héros",emoji:"🔥",cost:25000000,desc:"Pour les cliqueurs enragés",bg:"radial-gradient(circle at 32% 28%,#fde68a 0%,#f97316 42%,#dc2626 75%,#7f1d1d 100%)"},
  {id:"nebuleuse",name:"Nébuleuse",emoji:"🪐",cost:1000000000000,desc:"Pour les récolteurs interstellaires",bg:"radial-gradient(circle at 32% 28%,#f0abfc 0%,#7c3aed 42%,#1e1b4b 78%,#090514 100%)"},
  {id:"ange",name:"Ange légendaire",emoji:"👼",cost:0,prestige:1,desc:"Débloqué après ton premier prestige",bg:"radial-gradient(circle at 32% 28%,#ffffff 0%,#fbcfe8 42%,#c4b5fd 75%,#7c3aed 100%)"},
@@ -272,34 +344,84 @@ const BOSSES=[
  {name:"Zeref",emoji:"⏳"},{name:"Acnologia",emoji:"🐲"},{name:"Yhwach",emoji:"👁️"},
  {name:"Kaguya",emoji:"🌙"},{name:"Broly",emoji:"💚"},{name:"Anos Voldigoad",emoji:"😈"},
 ];
-const RAR={commun:"Commun",rare:"Rare",epique:"Épique",legendaire:"Légendaire",mythique:"Mythique",divin:"Divin",cosmique:"Cosmique"};
+
+const TALENT_BRANCHES=[
+ {id:"poing",name:"👊 Poing légendaire",nodes:[
+  {id:"tal-click1",name:"Doigts d'acier",emoji:"☝️",cost:1,desc:"Clics ×1,25"},
+  {id:"tal-click2",name:"Poing de foudre",emoji:"⚡",cost:2,desc:"Clics ×1,5"},
+  {id:"tal-click3",name:"Frappe de héros",emoji:"💥",cost:4,desc:"Clics ×2"},
+  {id:"tal-click4",name:"Clic du créateur",emoji:"🌌",cost:7,desc:"Clics ×3"}]},
+ {id:"armee",name:"🦸 Armée anime",nodes:[
+  {id:"tal-prod1",name:"Esprit d'équipe",emoji:"🤝",cost:1,desc:"Production des héros ×1,25"},
+  {id:"tal-prod2",name:"Aura collective",emoji:"🔥",cost:2,desc:"Production des héros ×1,5"},
+  {id:"tal-prod3",name:"Légion légendaire",emoji:"🏰",cost:4,desc:"Production des héros ×2"},
+  {id:"tal-prod4",name:"Panthéon Yume",emoji:"👑",cost:7,desc:"Production des héros ×3"}]},
+ {id:"fortune",name:"🍀 Fortune étoilée",nodes:[
+  {id:"tal-fortune1",name:"Porte-bonheur",emoji:"🍀",cost:1,desc:"Orbes dorés, pluie d'éclats et roue ×1,5"},
+  {id:"tal-fortune2",name:"Étoile filante",emoji:"🌠",cost:2,desc:"Bonus de fortune ×1,5"},
+  {id:"tal-fortune3",name:"Pluie de chance",emoji:"☄️",cost:4,desc:"Bonus de fortune ×2"},
+  {id:"tal-fortune4",name:"Destin doré",emoji:"🌟",cost:7,desc:"Bonus de fortune ×2"}]},
+ {id:"chasseur",name:"👹 Chasseur de boss",nodes:[
+  {id:"tal-boss1",name:"Instinct du chasseur",emoji:"🎯",cost:1,desc:"Dégâts boss et donjons ×1,5"},
+  {id:"tal-boss2",name:"Arme anti-boss",emoji:"🗡️",cost:2,desc:"Dégâts boss et donjons ×2"},
+  {id:"tal-boss3",name:"Terreur des donjons",emoji:"🏯",cost:4,desc:"Dégâts boss et donjons ×3"},
+  {id:"tal-boss4",name:"Fléau cosmique",emoji:"💀",cost:7,desc:"Dégâts boss et donjons ×5"}]},
+];
+const PETS=[
+ {id:"chat",name:"Chat porte-bonheur",emoji:"🐱",cost:2500,cps:.2,power:.25,desc:"Il tape l'orbe avec sa patte"},
+ {id:"renard",name:"Renard étoilé",emoji:"🦊",cost:100000,cps:.5,power:.35,desc:"Neuf queues, plein de clics"},
+ {id:"hibou",name:"Hibou lunaire",emoji:"🦉",cost:5000000,cps:1,power:.5,desc:"Il veille et clique toute la nuit"},
+ {id:"panda",name:"Panda héros",emoji:"🐼",cost:250000000,cps:1.5,power:.75,desc:"Doux, mais très motivé"},
+ {id:"lapin",name:"Lapin sakura",emoji:"🐰",cost:10000000000,cps:2.5,power:1,desc:"Il bondit sur l'orbe sans arrêt"},
+ {id:"dragonnet",name:"Dragonnet",emoji:"🐲",cost:500000000000,cps:4,power:1.5,desc:"Petit dragon, gros clics"},
+ {id:"kitsune",name:"Kitsune céleste",emoji:"🦊",cost:25000000000000,cps:6,power:2.5,desc:"Ses flammes bleues cliquent pour toi"},
+ {id:"phenix",name:"Phénix miniature",emoji:"🐦‍🔥",cost:1000000000000000,cps:10,power:4,desc:"Il renaît à chaque clic"},
+];
+const THEMES=[
+ {id:"nuit",name:"Nuit étoilée",emoji:"🌙",desc:"Le thème d'origine, violet et cyan",meta:"#1b1035",preview:"linear-gradient(135deg,#3b1d7a,#150b2e)"},
+ {id:"pastel",name:"Pastel kawaii",emoji:"🌸",desc:"Rose pâle, crème et menthe",meta:"#fff1f7",preview:"linear-gradient(135deg,#ffd6ea,#c8f7e8)"},
+ {id:"bordeaux",name:"Bordeaux",emoji:"🍷",desc:"Rouge profond et doré, comme Taru",meta:"#1d050d",preview:"linear-gradient(135deg,#6d102b,#1d050d)"},
+ {id:"lego",name:"LEGO",emoji:"🧱",desc:"Crème, rouge, jaune et bleu, esprit YumeBrick",meta:"#fff7df",preview:"linear-gradient(135deg,#ffd500,#d01012 55%,#0067c0)"},
+];
+const RAR={commun:"Commun",rare:"Rare",epique:"Épique",legendaire:"Légendaire",mythique:"Mythique",divin:"Divin",cosmique:"Cosmique",secret:"Secret"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>{n=Math.floor(n);if(n<1000)return""+n;const u=["k","M","Md","T","Qa","Qi","Sx","Sp"];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2).replace(".",",")+" "+u[i]};
+const fmt=n=>{if(!Number.isFinite(n))return"∞";n=Math.floor(n);if(n<1000)return""+n;const u=["k","M","Md","T","Qa","Qi","Sx","Sp"];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2).replace(".",",")+" "+u[i]};
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 
 function freshState(){return{pts:0,total:0,lifetime:0,clicks:0,heroes:{},upgrades:{},clickMult:1,prodMult:1,
  prestige:0,prestiges:0,achievements:{},skins:{lune:1},skin:"lune",pseudo:"Yaoro",bossMult:1,
  bossLevel:1,bossKills:0,bossReadyAt:0,goldenCaught:0,quests:null,daily:null,
  fusions:{},cardsOwned:{},extraCards:{},wheelDate:"",wheelSpins:0,clan:null,clanBoost:0,
- season:null,seasonPending:[],seasonBadges:{},last:Date.now(),updatedAt:0};}
+ season:null,seasonPending:[],seasonBadges:{},talents:{},pets:{},theme:"nuit",buyQty:1,
+ secretUnlocked:{},dungeonLevel:1,dungeonClears:0,dungeonReadyAt:0,weatherCaught:0,weatherEvents:0,
+ statSources:{click:0,heroes:0,pets:0,boss:0,bonus:0},statsHistory:[],playSeconds:0,
+ last:Date.now(),updatedAt:0};}
 let S;
 try{S=JSON.parse(localStorage.getItem("yumeclicker-v1"))||null}catch(e){S=null}
 if(!S||typeof S.pts!=="number")S=freshState();
 S=Object.assign(freshState(),S);
 if(!S.lifetime)S.lifetime=S.total||0;
 normalizeState();
-let tab="heros",boss=null,goldenUntil=0,lastLvl=1;
+let tab="heros",category="jeu",currentView="jeu",boss=null,dungeon=null,goldenUntil=0,lastLvl=1;
 let clanRows=null,clanMembers=[],clanError="",clanLoading=false,clanLoadedAt=0,lastClanWrite=0;
 let seasonRows=null,seasonError="",seasonLoading=false,seasonLoadedAt=0,wheelSpinning=false,wheelAngle=0;
 function normalizeState(){
  if(!S.pseudo)S.pseudo="Yaoro";
- ["heroes","upgrades","achievements","skins","fusions","cardsOwned","extraCards","seasonBadges"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={};});
+ ["heroes","upgrades","achievements","skins","fusions","cardsOwned","extraCards","seasonBadges","talents","pets","secretUnlocked","statSources"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={};});
  if(!Array.isArray(S.seasonPending))S.seasonPending=S.seasonPending?[S.seasonPending]:[];
  if(typeof S.clanBoost!=="number")S.clanBoost=0;
  if(typeof S.wheelSpins!=="number")S.wheelSpins=0;
  if(typeof S.bossMult!=="number"||!(S.bossMult>0))S.bossMult=1;
  HEROES.forEach(h=>{if((S.heroes[h.id]||0)>0)S.cardsOwned[h.id]=1;});
+
+ if(!THEMES.some(t=>t.id===S.theme))S.theme="nuit";
+ if(![1,10,100].includes(S.buyQty))S.buyQty=1;
+ ["dungeonLevel","dungeonClears","dungeonReadyAt","weatherCaught","weatherEvents","playSeconds"].forEach(k=>{if(typeof S[k]!=="number"||!(S[k]>=0))S[k]=k==="dungeonLevel"?1:0;});
+ if(!Array.isArray(S.statsHistory))S.statsHistory=[];
+ S.statsHistory=S.statsHistory.filter(x=>x&&typeof x.t==="number").slice(-96);
+ ["click","heroes","pets","boss","bonus"].forEach(k=>{if(typeof S.statSources[k]!=="number")S.statSources[k]=0;});
+ HEROES.filter(h=>h.secret&&(S.heroes[h.id]||0)>0).forEach(h=>S.secretUnlocked[h.id]=1);
  ensureSeason();
 }
 const PRESTIGE_TIERS=[{n:1,label:"Renaissance",bonus:0},{n:3,label:"Âme éternelle",bonus:5},{n:5,label:"Légende immortelle",bonus:10},{n:10,label:"Dieu des éclats",bonus:15},{n:25,label:"Créateur Yume",bonus:25}];
@@ -326,10 +448,25 @@ const cardMult=()=>1+Math.min(.16,distinctCards()*.005);
 const fusionLevel=h=>S.fusions[h.id]||0;
 const heroEffectiveCount=h=>{const n=S.heroes[h.id]||0,f=fusionLevel(h);return (n+f*30)*(1+f*.25);};
 const clanMult=()=>1+Math.max(0,Math.min(.25,S.clanBoost||0));
-const heroCost=h=>{const n=S.heroes[h.id]||0;return Math.ceil(h.cost*Math.pow(1.15,n)*Math.pow(1.02,Math.max(0,n-25))*Math.pow(1.04,Math.max(0,n-60)))};
-const perSecBase=()=>HEROES.reduce((a,h)=>a+heroEffectiveCount(h)*h.prod,0)*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult();
+const talentHas=id=>!!(S.talents&&S.talents[id]);
+const talentSpent=()=>TALENT_BRANCHES.reduce((a,b)=>a+b.nodes.reduce((x,n)=>x+(talentHas(n.id)?n.cost:0),0),0);
+const talentAvailable=()=>Math.max(0,(S.prestige||0)-talentSpent());
+const talentClickMult=()=>(talentHas("tal-click1")?1.25:1)*(talentHas("tal-click2")?1.5:1)*(talentHas("tal-click3")?2:1)*(talentHas("tal-click4")?3:1);
+const talentProdMult=()=>(talentHas("tal-prod1")?1.25:1)*(talentHas("tal-prod2")?1.5:1)*(talentHas("tal-prod3")?2:1)*(talentHas("tal-prod4")?3:1);
+const talentFortuneMult=()=>(talentHas("tal-fortune1")?1.5:1)*(talentHas("tal-fortune2")?1.5:1)*(talentHas("tal-fortune3")?2:1)*(talentHas("tal-fortune4")?2:1);
+const talentBossMult=()=>(talentHas("tal-boss1")?1.5:1)*(talentHas("tal-boss2")?2:1)*(talentHas("tal-boss3")?3:1)*(talentHas("tal-boss4")?5:1);
+const clickBaseValue=()=>S.clickMult*prestigeMult()*eventMult()*talentClickMult();
+const petCount=p=>S.pets[p.id]||0;
+const petAutoCps=()=>PETS.reduce((a,p)=>a+petCount(p)*p.cps,0);
+const petPerSecBase=()=>PETS.reduce((a,p)=>a+petCount(p)*p.cps*p.power,0)*clickBaseValue();
+const petCostAt=(p,n)=>Math.ceil(p.cost*Math.pow(1.35,n));
+const bulkCost=(costAt,start,qty)=>{let total=0;for(let i=0;i<qty;i++)total+=costAt(start+i);return total;};
+const heroCostAt=(h,n)=>Math.ceil(h.cost*Math.pow(1.15,n)*Math.pow(1.02,Math.max(0,n-25))*Math.pow(1.04,Math.max(0,n-60)));
+const heroCost=h=>heroCostAt(h,S.heroes[h.id]||0);
+const heroPerSecBase=()=>HEROES.reduce((a,h)=>a+heroEffectiveCount(h)*h.prod,0)*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult()*talentProdMult();
+const perSecBase=()=>heroPerSecBase()+petPerSecBase();
 const perSec=()=>perSecBase()*goldenMult();
-const perClick=()=>S.clickMult*prestigeMult()*goldenMult()*eventMult();
+const perClick=()=>clickBaseValue()*goldenMult();
 const level=()=>Math.floor(Math.pow(S.total/1000,0.25))+1;
 const lvlNeed=l=>1000*Math.pow(l,4);
 const teamCount=()=>HEROES.reduce((a,h)=>a+(S.heroes[h.id]||0),0);
@@ -351,13 +488,14 @@ function ensureDaily(){
   S.quests={date:t,list};
  }
 }
-function gain(n,countQuest=true){
+function gain(n,countQuest=true,source="bonus"){
  if(!(n>0))return;
  ensureSeason();S.season.score=(S.season.score||0)+n;
  S.pts+=n;S.total+=n;S.lifetime+=n;
+ if(S.statSources&&source in S.statSources)S.statSources[source]+=n;
  ensureDaily();if(countQuest)S.daily.earned+=n;
 }
-function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.bossMult,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed)]);}
+function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.bossMult,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed),S.talents,S.pets,S.theme,S.buyQty,S.secretUnlocked,S.dungeonLevel,S.dungeonClears,S.weatherCaught,S.statSources]);}
 let lastSig=null,startupSig=null;
 function save(){
  S.last=Date.now();
@@ -375,10 +513,31 @@ function applyOffline(){
  if(offlineDoneFor===S.last)return;offlineDoneFor=S.last;
  const away=(Date.now()-(S.last||Date.now()))/1000;
  const g=perSecBase()*Math.min(Math.max(away,0),4*3600)*0.5;
- if(g>=10){gain(g);setTimeout(()=>toast("🌙 Pendant ton absence, tes héros ont récolté "+fmt(g)+" éclats !"),600)}
+ if(g>=10){gain(g,true,"heroes");setTimeout(()=>toast("🌙 Pendant ton absence, tes héros et familiers ont récolté "+fmt(g)+" éclats !"),600)}
 }
 
 // --- Succès ---------------------------------------------------------------
+
+const SECRET_CONDITIONS={
+ clicks7777:()=>S.clicks>=7777,
+ golden7:()=>S.goldenCaught>=7,
+ boss25:()=>S.bossKills>=25,
+ level75:()=>level()>=75,
+ dungeon3:()=>S.dungeonClears>=3,
+ weather50:()=>S.weatherCaught>=50,
+};
+const secretUnlocked=h=>!h.secret||!!S.secretUnlocked[h.id]||(S.heroes[h.id]||0)>0;
+function checkSecrets(){
+ let changed=false;
+ SECRET_HEROES.forEach(h=>{
+  if(!S.secretUnlocked[h.id]&&SECRET_CONDITIONS[h.condition]&&SECRET_CONDITIONS[h.condition]()){
+   S.secretUnlocked[h.id]=Date.now();changed=true;
+   toast("🔓 Héros secret révélé : "+h.name+" !");
+  }
+ });
+ if(changed)save();
+ return changed;
+}
 const ACHIEVEMENTS=[
  {id:"a-click1",emoji:"☝️",name:"Premier clic",desc:"Cliquer 1 fois",reward:50,test:()=>S.clicks>=1},
  {id:"a-click1k",emoji:"🖱️",name:"Doigt en feu",desc:"Cliquer 1 000 fois",reward:5000,test:()=>S.clicks>=1000},
@@ -390,7 +549,7 @@ const ACHIEVEMENTS=[
  {id:"a-heroes10",emoji:"⚔️",name:"Grande équipe",desc:"Débloquer 10 héros différents",reward:100000,test:()=>unlockedCount()>=10},
  {id:"a-heroes20",emoji:"🌌",name:"Grande collection",desc:"Débloquer 20 héros différents",reward:10000000,test:()=>unlockedCount()>=20},
  {id:"a-heroes24",emoji:"🪐",name:"Panthéon divin",desc:"Débloquer 24 héros différents",reward:500000000,test:()=>unlockedCount()>=24},
- {id:"a-heroes28",emoji:"♾️",name:"Collection cosmique complète",desc:"Débloquer les 28 héros",reward:50000000000,test:()=>unlockedCount()>=28},
+ {id:"a-heroes28",emoji:"♾️",name:"Collection cosmique",desc:"Débloquer 28 héros différents",reward:50000000000,test:()=>unlockedCount()>=28},
  {id:"a-team50",emoji:"🏰",name:"Armée de héros",desc:"Avoir 50 héros dans ton équipe",reward:50000,test:()=>teamCount()>=50},
  {id:"a-boss1",emoji:"👹",name:"Chasseur de boss",desc:"Vaincre ton premier boss",reward:5000,test:()=>S.bossKills>=1},
  {id:"a-boss10",emoji:"🐲",name:"Terreur des boss",desc:"Vaincre 10 boss",reward:250000,test:()=>S.bossKills>=10},
@@ -415,8 +574,17 @@ const ACHIEVEMENTS=[
  {id:"a-fusion1",emoji:"✨",name:"Première fusion dorée",desc:"Fusionner 10 copies d'un héros",reward:250000,test:()=>Object.values(S.fusions).some(v=>v>=1)},
  {id:"a-clan1",emoji:"🛡️",name:"Esprit de clan",desc:"Rejoindre ou créer un clan",reward:100000,test:()=>!!S.clan},
  {id:"a-season1m",emoji:"🌌",name:"Étoile de saison",desc:"Récolter 1 M d'éclats pendant une saison",reward:50000,test:()=>(S.season&&S.season.score>=1e6)||S.seasonPending.some(x=>x.score>=1e6)},
+
+ {id:"a-talent1",emoji:"🌿",name:"Premier talent",desc:"Débloquer un talent avec tes points de prestige",reward:1000000,test:()=>talentSpent()>=1},
+ {id:"a-dungeon1",emoji:"🏯",name:"Explorateur de donjon",desc:"Terminer ton premier donjon",reward:500000,test:()=>S.dungeonClears>=1},
+ {id:"a-dungeon10",emoji:"🗝️",name:"Maître des donjons",desc:"Terminer 10 donjons",reward:500000000,test:()=>S.dungeonClears>=10},
+ {id:"a-pet1",emoji:"🐱",name:"Premier familier",desc:"Adopter un animal familier",reward:10000,test:()=>PETS.some(p=>petCount(p)>0)},
+ {id:"a-weather25",emoji:"🌧️",name:"Chasseur d'éclats",desc:"Attraper 25 éclats pendant les pluies d'éclats",reward:250000,test:()=>S.weatherCaught>=25},
+ {id:"a-secret1",emoji:"🔓",name:"Secret révélé",desc:"Révéler un héros secret",reward:1000000,test:()=>Object.keys(S.secretUnlocked).length>=1},
+ {id:"a-secretall",emoji:"🕵️",name:"Tous les secrets",desc:"Révéler les 6 héros secrets",reward:10000000000,test:()=>SECRET_HEROES.every(h=>secretUnlocked(h))},
 ];
 function checkAchievements(){
+ checkSecrets();
  let changed=false;
  ACHIEVEMENTS.forEach(a=>{
   if(!S.achievements[a.id]&&a.test()){
@@ -429,7 +597,7 @@ function checkAchievements(){
 
 // --- Boss -----------------------------------------------------------------
 const bossClickBase=()=>S.clickMult*prestigeMult()*eventMult();
-const bossDamage=()=>Math.max(1,(perClick()+perSec()*0.08)*(S.bossMult||1));
+const bossDamage=()=>Math.max(1,(perClick()+perSec()*0.08)*(S.bossMult||1)*talentBossMult());
 function bossDef(){const b=BOSSES[(S.bossLevel-1)%BOSSES.length];
  // PV proportionnés à la puissance réelle (clics + production des héros),
  // dimensionnés pour environ 11 à 22 secondes de clics actifs à 5 frappes/s.
@@ -463,11 +631,124 @@ function renderBoss(){
   floatText(e,"-"+fmt(dmg),"#fda4af");
   if(boss.hp<=0){
    const loot=boss.loot;boss=null;S.bossKills++;S.bossLevel++;S.bossReadyAt=Date.now()+5*60000;ensureDaily();S.daily.boss++;
-   gain(loot);toast("🎉 Boss vaincu ! Loot : +"+fmt(loot)+" éclats");
+   gain(loot,true,"boss");toast("🎉 Boss vaincu ! Loot : +"+fmt(loot)+" éclats");
    checkAchievements();save();
   }
   renderBoss();renderHead();
  });
+}
+
+
+// --- Donjons : 5 boss enchaînés -------------------------------------------
+function dungeonStageDef(stage){
+ const b=BOSSES[((S.dungeonLevel-1)*2+stage-1)%BOSSES.length];
+ const expectedDps=bossClickBase()*5+perSecBase()*0.40;
+ const seconds=7+stage*1.7+Math.min(5,S.dungeonLevel*.12);
+ const hp=Math.max(60,Math.round(expectedDps*seconds));
+ const loot=Math.round(Math.max(1000*Math.pow(1.6,Math.min(S.dungeonLevel+stage,45)),perSecBase()*(18+stage*12)+bossClickBase()*80));
+ return{name:b.name,emoji:b.emoji,hpMax:hp,loot,seconds:Math.round(seconds)};
+}
+function startDungeon(){
+ if(dungeon)return;
+ if(boss){toast("Termine d'abord le boss en cours avant d'entrer dans un donjon");return;}
+ if(Date.now()<(S.dungeonReadyAt||0)){toast("Le prochain donjon ouvre bientôt");return;}
+ const def=dungeonStageDef(1);
+ dungeon={stage:1,...def,hp:def.hpMax,ends:Date.now()+30000,totalLoot:0};
+ render();
+}
+function failDungeon(){
+ if(!dungeon)return;
+ const name=dungeon.name;dungeon=null;S.dungeonReadyAt=Date.now()+2*60000;
+ toast("💨 "+name+" t'a repoussé hors du donjon… réessaie dans 2 minutes");
+ save();render();
+}
+function hitDungeon(e){
+ if(!dungeon)return;
+ const dmg=bossDamage();dungeon.hp-=dmg;S.clicks++;ensureDaily();S.daily.clicks++;
+ floatText(e,"-"+fmt(dmg),"#fda4af");
+ if(dungeon.hp>0){render();renderHead();return;}
+ const loot=dungeon.loot;dungeon.totalLoot+=loot;gain(loot,true,"boss");ensureDaily();S.daily.boss++;
+ if(dungeon.stage>=5){
+  const chest=Math.round(Math.max(10000*Math.pow(1.7,Math.min(S.dungeonLevel,40)),perSecBase()*300+bossClickBase()*500)*talentFortuneMult());
+  const total=dungeon.totalLoot+chest;
+  dungeon=null;S.dungeonClears++;S.dungeonLevel++;S.dungeonReadyAt=Date.now()+5*60000;
+  gain(chest,true,"boss");
+  const pool=HEROES.filter(h=>!h.secret);
+  const card=pool[Math.floor(Math.random()*pool.length)];
+  S.extraCards[card.id]=(S.extraCards[card.id]||0)+1;S.cardsOwned[card.id]=1;
+  toast("🏯 Donjon terminé ! +"+fmt(total)+" éclats et carte de "+card.name);
+  checkAchievements();save();render();renderHead();return;
+ }
+ dungeon.stage++;
+ const def=dungeonStageDef(dungeon.stage);
+ Object.assign(dungeon,def,{hp:def.hpMax,ends:Date.now()+30000});
+ toast("🏯 Salle "+dungeon.stage+" / 5 : "+def.name+" arrive !");
+ checkAchievements();save();render();renderHead();
+}
+function renderDungeon(panel){
+ const waitS=Math.max(0,Math.ceil(((S.dungeonReadyAt||0)-Date.now())/1000));
+ const stages=[1,2,3,4,5].map(i=>`<i class="${dungeon?(i<dungeon.stage?"done":i===dungeon.stage?"current":""):""}">${i<=(dungeon?dungeon.stage-1:0)?"✓":i}</i>`).join("");
+ if(!dungeon){
+  const first=dungeonStageDef(1);
+  panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🏯 Donjon niveau ${S.dungeonLevel}</h3>
+   <p>Enchaîne <b>5 boss</b> sans pause, 30 secondes par salle. Chaque victoire donne un loot, et la dernière salle ouvre un coffre final avec une carte de héros.<br>
+   Donjons terminés : <b>${S.dungeonClears}</b> · premier gardien : ${first.emoji} ${esc(first.name)} (${fmt(first.hpMax)} PV)<br>
+   Tes dégâts : <b>${fmt(bossDamage())} par frappe</b> (clics + production + talents de chasseur).</p>
+   <div class="dungeonstages">${stages}</div>
+   <button class="bigbtn" id="dungeonstart" ${waitS?"disabled":""}>${waitS?"⏳ Prochain donjon dans "+Math.floor(waitS/60)+" min "+String(waitS%60).padStart(2,"0")+" s":"🏯 Entrer dans le donjon"}</button></div>`;
+  const b=$("dungeonstart");if(b&&!waitS)b.onclick=startDungeon;
+  return;
+ }
+ const left=Math.max(0,Math.ceil((dungeon.ends-Date.now())/1000));
+ panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🏯 Donjon niveau ${S.dungeonLevel} · salle ${dungeon.stage} / 5</h3>
+  <div class="dungeonstages">${stages}</div>
+  <button class="bossface" id="dungeonface" aria-label="Frapper le gardien du donjon">${dungeon.emoji}</button>
+  <div class="hpbar"><i style="width:${Math.max(0,dungeon.hp/dungeon.hpMax*100)}%"></i></div>
+  <div class="bmeta">${esc(dungeon.name)} · ${fmt(Math.max(0,dungeon.hp))} / ${fmt(dungeon.hpMax)} PV · ⏱️ <span id="dungeontimer">${left}</span> s<br>
+  Loot de la salle ✦ ${fmt(dungeon.loot)} · déjà gagné ✦ ${fmt(dungeon.totalLoot)} · ${fmt(bossDamage())} dégâts par frappe</div></div>`;
+ $("dungeonface").addEventListener("pointerdown",hitDungeon);
+}
+
+// --- Météo d'éclats ---------------------------------------------------------
+let weatherActive=false;
+function scheduleWeather(first=false){
+ setTimeout(()=>{
+  if(document.hidden){scheduleWeather();return;}
+  spawnWeather();
+  scheduleWeather();
+ },first?45000+Math.random()*45000:180000+Math.random()*240000);
+}
+function spawnWeather(){
+ if(weatherActive)return;
+ weatherActive=true;S.weatherEvents++;
+ const total=16;let caught=0,finished=0;
+ toast("🌧️ Pluie d'éclats ! Attrape les ✦ qui tombent !");
+ for(let i=0;i<total;i++){
+  setTimeout(()=>{
+   const drop=document.createElement("button");
+   drop.className="shardrain";drop.textContent="✦";
+   drop.setAttribute("aria-label","Attraper un éclat de la pluie");
+   drop.style.left=(3+Math.random()*82)+"vw";
+   const dur=4800+Math.random()*3200;
+   drop.style.animationDuration=dur+"ms";
+   document.body.appendChild(drop);
+   let done=false;
+   const finish=()=>{if(done)return;done=true;drop.remove();finished++;
+    if(finished>=total){weatherActive=false;
+     if(caught>=10){const bonus=Math.round(Math.max(1000,perSecBase()*30)*talentFortuneMult());gain(bonus,false,"bonus");toast("🌧️ Pluie maîtrisée : "+caught+" éclats attrapés, bonus +"+fmt(bonus));}
+     else if(caught>0)toast("🌧️ Pluie terminée : "+caught+" éclat(s) attrapé(s)");
+     checkAchievements();save();renderHead();
+    }};
+   drop.onclick=e=>{
+    if(done)return;caught++;S.weatherCaught++;
+    const reward=Math.round(Math.max(25,perSecBase()*2+perClick()*5)*talentFortuneMult());
+    gain(reward,false,"bonus");floatText(e,"+"+fmt(reward));
+    checkAchievements();renderHead();finish();
+   };
+   setTimeout(finish,dur+100);
+  },i*260);
+ }
+ save();
 }
 
 // --- Orbe doré ------------------------------------------------------------
@@ -481,8 +762,8 @@ function scheduleGolden(){
    const kill=setTimeout(()=>g.remove(),12000);
    g.onclick=()=>{
     clearTimeout(kill);g.remove();S.goldenCaught++;
-    goldenUntil=Date.now()+30000;
-    toast("🌟 Orbe doré ! Production et clics ×3 pendant 30 secondes");
+    goldenUntil=Date.now()+30000*talentFortuneMult();
+    toast("🌟 Orbe doré ! Production et clics ×3 pendant "+Math.round(30*talentFortuneMult())+" secondes");
     checkAchievements();save();renderHead();
    };
   }
@@ -492,7 +773,7 @@ function scheduleGolden(){
 
 // --- Roue de la fortune ----------------------------------------------------
 function wheelPrizes(){
- const minute=Math.max(1000,perSecBase()*60);
+ const minute=Math.max(1000,perSecBase()*60)*talentFortuneMult();
  return [
   {icon:"✦",label:"Éclats ×5 min",type:"pts",amount:minute*5},
   {icon:"🌟",label:"Bonus ×3 · 60 s",type:"boost"},
@@ -506,7 +787,7 @@ function awardWheelPrize(prize){
  if(prize.type==="pts"||prize.type==="both")gain(prize.amount,false);
  if(prize.type==="boost"||prize.type==="both")goldenUntil=Math.max(goldenUntil,Date.now()+60000);
  if(prize.type==="card"){
-  const h=HEROES[Math.floor(Math.random()*HEROES.length)];
+  const pool=HEROES.filter(x=>!x.secret);const h=pool[Math.floor(Math.random()*pool.length)];
   S.extraCards[h.id]=(S.extraCards[h.id]||0)+1;S.cardsOwned[h.id]=1;
   toast("🎡 Roue : carte de "+h.name+" ajoutée à ta collection !");
  }else if(prize.type==="boost")toast("🎡 Roue : bonus ×3 pendant 60 secondes !");
@@ -536,13 +817,13 @@ function renderWheel(panel){
 function renderCards(panel){
  const distinct=distinctCards(),bonus=Math.round((cardMult()-1)*1000)/10;
  const tiles=HEROES.map(h=>{
-  const owned=!!S.cardsOwned[h.id]||(S.heroes[h.id]||0)>0;
+  const owned=!!S.cardsOwned[h.id]||(S.heroes[h.id]||0)>0;const revealed=owned||secretUnlocked(h);
   const copies=S.heroes[h.id]||0,extra=S.extraCards[h.id]||0,f=fusionLevel(h);
-  const ava=owned?`<img src="${h.img}" alt="${esc(h.name)}" loading="lazy" onerror="this.outerHTML='<div class=cardemoji>${h.emoji}</div>'">`:`<div class="cardemoji">❓</div>`;
+  const ava=revealed?`<img src="${h.img}" alt="${esc(h.name)}" loading="lazy" onerror="this.outerHTML='<div class=cardemoji>${h.emoji}</div>'">`:`<div class="cardemoji">❓</div>`;
   return `<div class="playercard${owned?"":" locked"}${f?" golden":""}">${ava}
-   <div class="name">${owned?esc(h.name):"Carte mystère"}</div>
+   <div class="name">${revealed?esc(h.name):"Carte secrète"}</div>
    <span class="rar r-${h.rar}">${RAR[h.rar]}</span>
-   <div class="meta">${owned?copies+" copie(s) dans l'équipe"+(extra?" · "+extra+" carte(s) bonus":"")+(f?"<br><span class=fusionbadge>✨ Version dorée ×"+f+"</span>":""):"Débloque ce héros ou gagne sa carte à la roue"}</div>
+   <div class="meta">${revealed?copies+" copie(s) dans l'équipe"+(extra?" · "+extra+" carte(s) bonus":"")+(f?"<br><span class=fusionbadge>✨ Version dorée ×"+f+"</span>":""):esc(h.hint||"Débloque ce héros ou gagne sa carte à la roue")}</div>
    <button class="smallbtn" data-fuse="${h.id}" ${copies>=10?"":"disabled"}>${f?"✨ Fusionner encore 10 copies":"✨ Fusionner 10 copies"}</button></div>`;
  }).join("");
  panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🃏 Collection de cartes</h3>
@@ -570,6 +851,156 @@ function applySkin(){
  const sk=SKINS.find(s=>s.id===S.skin)||SKINS[0];
  $("orb").style.background=sk.bg;$("orbemoji").textContent=sk.emoji;
 }
+
+function applyTheme(){
+ const t=THEMES.find(x=>x.id===S.theme)||THEMES[0];
+ document.body.dataset.theme=t.id;
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",t.meta);
+}
+const NAV_CATEGORIES=[
+ {id:"jeu",label:"🎮 Jeu",tabs:[
+  {id:"heros",label:"🦸 Héros",keys:"personnages equipe acheter secret"},
+  {id:"bonus",label:"⚡ Améliorations",keys:"bonus clic production upgrade"},
+  {id:"donjons",label:"🏯 Donjons",keys:"boss salles coffre combat"},
+  {id:"familiers",label:"🐱 Familiers",keys:"animaux pets chat dragon auto clic"}]},
+ {id:"progression",label:"🚀 Progression",tabs:[
+  {id:"quetes",label:"🎯 Quêtes",keys:"objectifs jour recompenses"},
+  {id:"roue",label:"🎡 Roue",keys:"fortune gratuit jour"},
+  {id:"succes",label:"🏆 Succès",keys:"badges trophees"},
+  {id:"talents",label:"🌿 Talents",keys:"arbre prestige branches points"},
+  {id:"prestige",label:"🌟 Prestige",keys:"recommencer bonus permanent"}]},
+ {id:"collection",label:"🃏 Collection",tabs:[
+  {id:"cartes",label:"🃏 Cartes & fusion",keys:"collection doree fusionner"},
+  {id:"skins",label:"🎨 Skins",keys:"orbe apparence"},
+  {id:"themes",label:"🌈 Thèmes",keys:"couleurs pastel bordeaux lego fond"}]},
+ {id:"social",label:"🛡️ Social",tabs:[
+  {id:"clans",label:"🛡️ Clans",keys:"equipe joueurs bonus commun"},
+  {id:"classement",label:"👑 Classement",keys:"joueurs rang pseudo"},
+  {id:"saison",label:"🌌 Saison",keys:"mensuel rang recompense"}]},
+];
+const lastTabByCat={jeu:"heros",progression:"quetes",collection:"cartes",social:"clans"};
+function destination(id){
+ for(const c of NAV_CATEGORIES){const t=c.tabs.find(x=>x.id===id);if(t)return{...t,cat:c.id,catLabel:c.label};}
+ return null;
+}
+function renderNav(){
+ const catrow=$("catrow"),sub=$("subtabs");if(!catrow||!sub)return;
+ catrow.innerHTML=NAV_CATEGORIES.map(c=>`<button class="catbtn${currentView==="jeu"&&category===c.id?" on":""}" data-cat="${c.id}" aria-label="Catégorie ${esc(c.label)}">${esc(c.label)}</button>`).join("")
+  +`<button class="searchbtn" id="opensearch" aria-label="Rechercher une section">🔎</button>`;
+ const cat=NAV_CATEGORIES.find(c=>c.id===category)||NAV_CATEGORIES[0];
+ sub.innerHTML=cat.tabs.map(t=>`<button class="tab${currentView==="jeu"&&tab===t.id?" on":""}" data-tab="${t.id}">${esc(t.label)}</button>`).join("");
+ catrow.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>goToCategory(b.dataset.cat));
+ sub.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>goToTab(b.dataset.tab));
+ $("opensearch").onclick=openSearch;
+ document.querySelectorAll("nav button").forEach(b=>{
+  const id=b.dataset.nav;
+  b.classList.toggle("on",id==="stats"?currentView==="stats":currentView==="jeu"&&category===id);
+ });
+}
+function showGameView(){
+ currentView="jeu";$("view-jeu").hidden=false;$("view-stats").hidden=true;
+}
+function goToCategory(cat,scroll=false){
+ category=cat;tab=lastTabByCat[cat]||NAV_CATEGORIES.find(c=>c.id===cat).tabs[0].id;
+ showGameView();renderNav();render();
+ if(scroll)document.querySelector(".navwrap")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function goToTab(id,scroll=false){
+ if(id==="stats"){currentView="stats";$("view-jeu").hidden=true;$("view-stats").hidden=false;renderNav();render();return;}
+ const d=destination(id);if(!d)return;
+ category=d.cat;tab=id;lastTabByCat[category]=id;
+ showGameView();renderNav();render();
+ if(scroll)document.querySelector(".navwrap")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderSearch(){
+ const q=($("searchinput").value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+ const all=NAV_CATEGORIES.flatMap(c=>c.tabs.map(t=>({...t,catLabel:c.label})));
+ all.push({id:"stats",label:"📊 Statistiques avancées",catLabel:"📊 Stats",keys:"graphiques production historique chiffres"});
+ const rows=all.filter(t=>!q||(t.label+" "+t.catLabel+" "+t.keys).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(q));
+ $("searchresults").innerHTML=rows.length?rows.map(t=>`<button data-goto="${t.id}">${esc(t.label)}<small>${esc(t.catLabel)} · 1 tap pour ouvrir</small></button>`).join("")
+  :`<p style="color:var(--mut)">Aucune section trouvée. Essaie « donjon », « talent », « thème » ou « clan ».</p>`;
+ $("searchresults").querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{
+  $("searchdialog").close();goToTab(b.dataset.goto,true);
+ });
+}
+function openSearch(){
+ const d=$("searchdialog");if(!d)return;
+ $("searchinput").value="";renderSearch();
+ if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
+ setTimeout(()=>$("searchinput").focus(),50);
+}
+function renderTalents(panel){
+ const spent=talentSpent(),available=talentAvailable();
+ const branches=TALENT_BRANCHES.map(branch=>{
+  const nodes=branch.nodes.map((n,i)=>{
+   const owned=talentHas(n.id);
+   const prevOk=i===0||talentHas(branch.nodes[i-1].id);
+   const can=!owned&&prevOk&&available>=n.cost;
+   return `<button class="talentnode${owned?" owned":""}" data-talent="${n.id}" ${can?"":"disabled"}>
+    <b>${n.emoji} ${esc(n.name)} ${owned?"✅":"· "+n.cost+" pt"}</b>
+    <span>${esc(n.desc)}${!owned&&!prevOk?"<br>🔒 Débloque d'abord le talent précédent":""}${!owned&&prevOk&&available<n.cost?"<br>Il te manque "+(n.cost-available)+" point(s) de prestige":""}</span></button>`;
+  }).join("");
+  return `<div class="talentbranch"><h4>${esc(branch.name)}</h4>${nodes}</div>`;
+ }).join("");
+ panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🌿 Arbre de talents</h3>
+  <p>Dépense tes <b>points de prestige</b> dans 4 branches permanentes. Ton bonus de prestige de base reste acquis.<br>
+  Points de prestige : <b>${S.prestige}</b> · investis dans les talents : <b>${spent}</b> · disponibles : <b>${available}</b>${S.prestige?"":"<br>Fais un premier prestige pour gagner des points à investir ici."}</p>
+  <div class="talentgrid">${branches}</div>
+  ${spent?`<div style="margin-top:14px"><button class="pillbtn" id="resettalents">↩️ Réinitialiser les talents (remboursement)</button></div>`:""}
+ </div>`;
+ panel.querySelectorAll("[data-talent]").forEach(b=>b.onclick=()=>{
+  for(const branch of TALENT_BRANCHES){
+   const i=branch.nodes.findIndex(n=>n.id===b.dataset.talent);
+   if(i<0)continue;
+   const n=branch.nodes[i];
+   if(talentHas(n.id)||(i>0&&!talentHas(branch.nodes[i-1].id))||talentAvailable()<n.cost)return;
+   S.talents[n.id]=1;toast("🌿 Talent débloqué : "+n.name);
+   checkAchievements();save();render();renderBoss();return;
+  }
+ });
+ const reset=$("resettalents");
+ if(reset)reset.onclick=()=>{
+  if(!confirm("Réinitialiser tes talents et récupérer tes points de prestige investis ?"))return;
+  S.talents={};toast("🌿 Talents réinitialisés, points remboursés");save();render();renderBoss();
+ };
+}
+function sampleStats(force=false){
+ const now=Date.now(),last=S.statsHistory[S.statsHistory.length-1];
+ if(!force&&last&&now-last.t<30000)return;
+ S.statsHistory.push({t:now,total:Math.floor(S.lifetime||0),perSec:Math.floor(perSecBase()),clicks:S.clicks||0});
+ S.statsHistory=S.statsHistory.slice(-96);
+}
+function drawStatsCharts(){
+ const canvas=$("historychart");if(!canvas)return;
+ const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ const hist=S.statsHistory||[];
+ ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--mut")||"#b9a8e8";
+ ctx.font="700 15px system-ui";
+ if(hist.length<2){ctx.fillText("L'historique se remplit toutes les 30 secondes pendant que tu joues.",18,34);return;}
+ const series=[
+  {key:"total",label:"Éclats récoltés",color:"#fbbf24"},
+  {key:"perSec",label:"Production / seconde",color:"#22d3ee"},
+ ];
+ const pad={l:18,r:18,t:28,b:28};
+ series.forEach((serie,si)=>{
+  const vals=hist.map(x=>Math.log10(Math.max(1,x[serie.key]||0)));
+  const min=Math.min(...vals),max=Math.max(...vals),span=Math.max(1,max-min);
+  ctx.strokeStyle=serie.color;ctx.lineWidth=3;ctx.beginPath();
+  vals.forEach((v,i)=>{
+   const x=pad.l+i/(vals.length-1)*(w-pad.l-pad.r);
+   const y=h-pad.b-(v-min)/span*(h-pad.t-pad.b);
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  ctx.fillStyle=serie.color;ctx.fillText(serie.label,pad.l+si*230,19);
+ });
+ ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--mut")||"#b9a8e8";
+ ctx.font="13px system-ui";
+ ctx.fillText(new Date(hist[0].t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),pad.l,h-7);
+ const end=new Date(hist[hist.length-1].t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ ctx.fillText(end,w-pad.r-42,h-7);
+}
 function renderHead(){
  $("pts").textContent=fmt(S.pts);$("pts2").textContent=fmt(S.pts);
  const rateTxt="par clic : "+fmt(perClick())+" · par seconde : "+fmt(perSec())+(S.prestige?" · prestige +"+(S.prestige*10)+" %":"");
@@ -580,6 +1011,17 @@ function renderHead(){
  else eb.hidden=true;
  const nightTier=level()>=75?5:level()>=50?4:level()>=30?3:level()>=15?2:level()>=5?1:0;
  if(document.body.dataset.night!==String(nightTier)){document.body.dataset.night=nightTier;updateNightSky(nightTier);}
+
+ const ownedPets=PETS.filter(p=>petCount(p)>0);
+ const petBox=$("petcompanion");
+ if(petBox){
+  petBox.hidden=!ownedPets.length;
+  if(ownedPets.length){
+   const top=ownedPets[ownedPets.length-1];
+   $("petface").textContent=top.emoji;
+   $("petrate").textContent="🐾 "+String(Math.round(petAutoCps()*10)/10).replace(".",",")+" clics auto/s";
+  }
+ }
  const l=level(),cur=lvlNeed(l-1),next=lvlNeed(l);
  $("lvlfill").style.width=Math.min(100,Math.max(0,(S.total-cur)/(next-cur)*100))+"%";
  $("lvltxt").textContent="Niveau "+l+" · encore "+fmt(Math.max(0,next-S.total))+" éclats pour le niveau "+(l+1);
@@ -595,18 +1037,36 @@ function render(){
  ensureDaily();renderHead();applySkin();
  const list=$("list"),panel=$("panelwrap");
  list.innerHTML="";panel.innerHTML="";
- list.parentElement.hidden=!(tab==="heros"||tab==="bonus"||tab==="succes"||tab==="skins");
+ list.parentElement.hidden=!(tab==="heros"||tab==="bonus"||tab==="succes"||tab==="skins"||tab==="familiers"||tab==="themes");
+ const buybar=$("buybar");
+ if(tab==="heros"||tab==="familiers"){
+  buybar.hidden=false;
+  buybar.innerHTML=`<span>Quantité d'achat :</span>`+[1,10,100].map(q=>`<button data-buyqty="${q}" class="${S.buyQty===q?"on":""}">×${q}</button>`).join("");
+  buybar.querySelectorAll("[data-buyqty]").forEach(b=>b.onclick=()=>{S.buyQty=Number(b.dataset.buyqty);save();render();});
+ }else buybar.hidden=true;
  if(tab==="heros"){
+  checkSecrets();
   HEROES.filter(h=>!h.event||(S.heroes[h.id]||0)>0||h.id===activeEventHero().id).forEach(h=>{
-   const n=S.heroes[h.id]||0,c=heroCost(h),unlocked=n>0||S.total>=h.cost*0.5,f=fusionLevel(h);
+   const n=S.heroes[h.id]||0,qty=S.buyQty||1;
+   const c=bulkCost(x=>heroCostAt(h,x),n,qty);
+   const secretLocked=h.secret&&!secretUnlocked(h);
+   const unlocked=!secretLocked&&(n>0||S.total>=h.cost*0.5||h.secret);
+   const f=fusionLevel(h);
    const eventLocked=h.event&&n===0&&!isWeekend();
    const d=document.createElement("div");d.className="card"+(unlocked?"":" locked")+(f?" goldenhero":"");
    const ava=unlocked?`<img src="${h.img}" alt="${esc(h.name)}" loading="lazy" onerror="this.outerHTML='${h.emoji}'">`:"❓";
-   d.innerHTML=cardHTML(ava,h.g,h.rar,unlocked?esc(h.name):"Héros mystère",
-    unlocked?esc(h.desc)+(h.event?"<br>🎉 Héros limité du week-end":"")+(f?"<br><span class=fusionbadge>✨ Version dorée ×"+f+"</span>":"")+"<br>+"+fmt(h.prod*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult())+" éclats/s par copie":"Atteins "+fmt(h.cost*0.5)+" éclats au total pour le révéler",
-    n?"×"+n:"",eventLocked?"🔒 Week-end":(n?"Améliorer":"Débloquer")+"<br>✦ "+fmt(c),S.pts<c||eventLocked);
-   d.querySelector(".buy").onclick=()=>{if(S.pts<c||eventLocked)return;S.pts-=c;S.heroes[h.id]=n+1;S.cardsOwned[h.id]=1;ensureDaily();S.daily.buys++;
-    if(!n)toast("🎉 "+h.name+" rejoint ton équipe !");checkAchievements();save();render();renderBoss();};
+   const meta=secretLocked?`<span class="secretbadge">🔒 Héros secret</span><br>${esc(h.hint)}`
+    :unlocked?esc(h.desc)+(h.secret?"<br><span class=secretbadge>🔓 Héros secret révélé</span>":"")+(h.event?"<br>🎉 Héros limité du week-end":"")+(f?"<br><span class=fusionbadge>✨ Version dorée ×"+f+"</span>":"")+"<br>+"+fmt(h.prod*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult()*talentProdMult())+" éclats/s par copie"
+    :"Atteins "+fmt(h.cost*0.5)+" éclats au total pour le révéler";
+   const label=secretLocked?"🔒 Secret":eventLocked?"🔒 Week-end":(n?"Améliorer":"Débloquer")+(qty>1?" ×"+qty:"")+"<br>✦ "+fmt(c);
+   d.innerHTML=cardHTML(ava,h.g,h.rar,unlocked?esc(h.name):(h.secret?"Héros secret":"Héros mystère"),meta,n?"×"+n:"",label,S.pts<c||eventLocked||secretLocked);
+   d.querySelector(".buy").onclick=()=>{
+    if(S.pts<c||eventLocked||secretLocked)return;
+    S.pts-=c;S.heroes[h.id]=n+qty;S.cardsOwned[h.id]=1;ensureDaily();S.daily.buys+=qty;
+    if(!n)toast("🎉 "+h.name+" rejoint ton équipe !");
+    else if(qty>1)toast("🦸 "+qty+" × "+h.name+" ajoutés à ton équipe");
+    checkAchievements();save();render();renderBoss();
+   };
    list.appendChild(d);
   });
  }else if(tab==="bonus"){
@@ -643,6 +1103,34 @@ function render(){
    };
    list.appendChild(d);
   });
+ }else if(tab==="familiers"){
+  PETS.forEach(pet=>{
+   const n=petCount(pet),qty=S.buyQty||1;
+   const c=bulkCost(x=>petCostAt(pet,x),n,qty);
+   const d=document.createElement("div");d.className="card"+(n?"":" locked");
+   const each=pet.cps*pet.power*clickBaseValue();
+   d.innerHTML=cardHTML(pet.emoji,"#155e75",null,esc(pet.name),
+    esc(pet.desc)+"<br>🐾 "+String(pet.cps).replace(".",",")+" clic(s) auto/s · puissance "+String(pet.power).replace(".",",")+"× ton clic<br>+"+fmt(each)+" éclats/s par familier"+(n?" · total +"+fmt(each*n)+" éclats/s":""),
+    n?"×"+n:"",(n?"Améliorer":"Adopter")+(qty>1?" ×"+qty:"")+"<br>✦ "+fmt(c),S.pts<c);
+   d.querySelector(".buy").onclick=()=>{
+    if(S.pts<c)return;
+    S.pts-=c;S.pets[pet.id]=n+qty;ensureDaily();S.daily.buys+=qty;
+    toast("🐾 "+pet.name+" clique maintenant tout seul !");
+    checkAchievements();save();render();renderBoss();
+   };
+   list.appendChild(d);
+  });
+ }else if(tab==="themes"){
+  THEMES.forEach(theme=>{
+   const active=S.theme===theme.id;
+   const d=document.createElement("div");d.className="card themechoice"+(active?" goldenhero":"");
+   d.innerHTML=cardHTML(theme.emoji,theme.preview,null,esc(theme.name),esc(theme.desc),"",active?"✅ Actif":"Appliquer",active);
+   d.querySelector(".buy").onclick=()=>{
+    if(active)return;
+    S.theme=theme.id;applyTheme();toast("🌈 Thème appliqué : "+theme.name);save();render();
+   };
+   list.appendChild(d);
+  });
  }else if(tab==="quetes"){
   const rows=S.quests.list.map(q=>{
    const prog=Math.min(S.daily[q.type]||0,q.target),done=prog>=q.target;
@@ -660,7 +1148,7 @@ function render(){
   const gainP=prestigeGain();
   panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🌟 Prestige</h3>
    <p>Repars à zéro (éclats, héros et améliorations de cette partie) en échange de <b>points de prestige</b> permanents : chaque point donne <b>+10 %</b> de production et de clics, pour toujours.<br>
-   Tu gardes tes succès, tes skins, tes quêtes, tes cartes, ton clan, ta saison et ton niveau de boss. Les fusions dorées repartent avec l'équipe.</p>
+   Tes familiers et tes fusions dorées repartent avec l'équipe. Tu gardes tes succès, skins, thème, cartes, talents, héros secrets révélés, clan, saison, donjons et niveau de boss.</p>
    <p>Points de prestige actuels : <b>${S.prestige}</b> (+${S.prestige*10} %) · prestiges effectués : ${S.prestiges}<br>
    En prestigiant maintenant, tu gagnerais <b>${gainP} point(s)</b>${gainP?"":" — il faut au moins 500 M d'éclats récoltés dans cette partie pour gagner 1 point"}.</p>
    <p style="text-align:left"><b>Paliers de prestige</b> (bonus permanent cumulé : +${prestigeTierBonus()} %)<br>
@@ -673,11 +1161,19 @@ function render(){
     achievements:S.achievements,skins:S.skins,skin:S.skin,pseudo:S.pseudo,bossLevel:S.bossLevel,
     bossKills:S.bossKills,bossReadyAt:S.bossReadyAt,goldenCaught:S.goldenCaught,quests:S.quests,daily:S.daily,
     cardsOwned:S.cardsOwned,extraCards:S.extraCards,wheelDate:S.wheelDate,wheelSpins:S.wheelSpins,
-    clan:S.clan,clanBoost:S.clanBoost,season:S.season,seasonPending:S.seasonPending,seasonBadges:S.seasonBadges};
-   S=Object.assign(freshState(),keep);boss=null;goldenUntil=0;lastLvl=1;
+    clan:S.clan,clanBoost:S.clanBoost,season:S.season,seasonPending:S.seasonPending,seasonBadges:S.seasonBadges,
+    talents:S.talents,theme:S.theme,buyQty:S.buyQty,secretUnlocked:S.secretUnlocked,
+    dungeonLevel:S.dungeonLevel,dungeonClears:S.dungeonClears,dungeonReadyAt:S.dungeonReadyAt,
+    weatherCaught:S.weatherCaught,weatherEvents:S.weatherEvents,statSources:S.statSources,
+    statsHistory:S.statsHistory,playSeconds:S.playSeconds};
+   S=Object.assign(freshState(),keep);boss=null;dungeon=null;goldenUntil=0;lastLvl=1;applyTheme();
    toast("🌟 Prestige effectué ! Bonus permanent : ×"+prestigeMult().toFixed(2).replace(".",","));
    checkAchievements();save();render();renderBoss();
   };
+ }else if(tab==="talents"){
+  renderTalents(panel);
+ }else if(tab==="donjons"){
+  renderDungeon(panel);
  }else if(tab==="roue"){
   renderWheel(panel);
  }else if(tab==="cartes"){
@@ -701,6 +1197,7 @@ function render(){
   loadLeaderboard();
  }
  const owned=teamCount(),unlocked=unlockedCount();
+ const playH=Math.floor((S.playSeconds||0)/3600),playM=Math.floor(((S.playSeconds||0)%3600)/60);
  $("stats").innerHTML=[
   [fmt(S.lifetime),"éclats récoltés au total (toutes parties)"],[fmt(S.total),"éclats cette partie"],
   [fmt(S.clicks),"clics"],[level(),"niveau"],
@@ -709,14 +1206,41 @@ function render(){
   [Object.keys(S.upgrades).length+" / "+UPGRADES.length,"améliorations"],
   [Object.keys(S.achievements).length+" / "+ACHIEVEMENTS.length,"succès"],
   [S.bossKills,"boss vaincus (niveau "+S.bossLevel+")"],
+  [S.dungeonClears,"donjons terminés (niveau "+S.dungeonLevel+")"],
   [S.prestige+" pt (+"+(S.prestige*10)+" %)","prestige permanent"],
+  [talentSpent()+" investis · "+talentAvailable()+" dispo","points de talents"],
+  [String(Math.round(petAutoCps()*10)/10).replace(".",",")+" /s","clics automatiques des familiers"],
   [S.goldenCaught,"orbes dorés attrapés"],
+  [S.weatherCaught,"éclats attrapés sous la pluie"],
+  [SECRET_HEROES.filter(h=>secretUnlocked(h)).length+" / "+SECRET_HEROES.length,"héros secrets révélés"],
   [distinctCards()+" / "+HEROES.length,"cartes de héros"],
   [Object.values(S.fusions).reduce((a,v)=>a+v,0),"fusions dorées"],
+  [(THEMES.find(t=>t.id===S.theme)||THEMES[0]).name,"thème actuel"],
+  [playH+" h "+String(playM).padStart(2,"0"),"temps de jeu enregistré"],
   [S.clan?S.clan.name:"Aucun","clan"],
   [fmt(S.season?S.season.score:0),"éclats cette saison"],
   [fbUser?"Connecté":"Mode local","compte et synchro"],
  ].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+ const heroRows=HEROES.map(h=>({name:h.name,value:heroEffectiveCount(h)*h.prod*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult()*talentProdMult()}))
+  .filter(x=>x.value>0).sort((a,b)=>b.value-a.value).slice(0,8);
+ const heroMax=Math.max(1,...heroRows.map(x=>x.value));
+ const sourceLabels={click:"👆 Clics manuels",heroes:"🦸 Héros",pets:"🐾 Familiers",boss:"👹 Boss et donjons",bonus:"🎁 Bonus et récompenses"};
+ const sourceRows=Object.entries(sourceLabels).map(([id,label])=>({label,value:S.statSources[id]||0})).sort((a,b)=>b.value-a.value);
+ const sourceMax=Math.max(1,...sourceRows.map(x=>x.value));
+ const barRows=(rows,max)=>rows.length?rows.map(x=>`<div class="barrow"><span class="barlabel">${esc(x.name||x.label)}</span><span class="bartrack"><i style="width:${Math.max(2,Math.sqrt(x.value/max)*100)}%"></i></span><span>✦ ${fmt(x.value)}</span></div>`).join("")
+  :`<p>Aucune donnée pour l'instant, joue un peu et reviens voir tes graphiques.</p>`;
+ $("statscharts").innerHTML=`
+  <div class="panel chartpanel"><h3 style="margin-top:0">📈 Historique de production</h3>
+   <p>Échantillon toutes les 30 secondes, échelle logarithmique pour suivre les très gros chiffres.</p>
+   <canvas id="historychart" width="760" height="240" aria-label="Graphique de l'historique de production"></canvas></div>
+  <div class="panel chartpanel"><h3 style="margin-top:0">🦸 Production par héros</h3>
+   <p>Tes 8 plus gros producteurs actuels, fusions et bonus compris.</p>
+   <div class="barrows">${barRows(heroRows,heroMax)}</div></div>
+  <div class="panel chartpanel"><h3 style="margin-top:0">✦ D'où viennent tes éclats ?</h3>
+   <p>Répartition enregistrée depuis l'ajout des statistiques avancées.</p>
+   <div class="barrows">${barRows(sourceRows,sourceMax)}</div></div>`;
+ if(currentView==="stats")drawStatsCharts();
+
 }
 
 // --- Clans et saisons (Firebase) -------------------------------------------
@@ -955,7 +1479,7 @@ async function syncDown(){
      lastSig=stateSig();startupSig=lastSig;
      try{localStorage.setItem("yumeclicker-v1",JSON.stringify(S))}catch(e){}
      toast("☁️ Partie récupérée depuis ton compte");
-     render();renderBoss();
+     applyTheme();renderNav();render();renderBoss();
     }
    }catch(_){}
   }
@@ -1087,48 +1611,57 @@ if(!reducedMotion)requestAnimationFrame(t=>drawNightSky(t,false));
 // --- Interactions ---------------------------------------------------------
 ensureDaily();applyOffline();lastLvl=level();lastSig=stateSig();startupSig=lastSig;
 $("orb").addEventListener("pointerdown",e=>{
- const g=perClick();gain(g);S.clicks++;ensureDaily();S.daily.clicks++;
+ const g=perClick();gain(g,true,"click");S.clicks++;ensureDaily();S.daily.clicks++;
  floatText(e,"+"+fmt(g));
  if(level()>lastLvl){lastLvl=level();toast("⭐ Niveau "+lastLvl+" atteint !")}
  checkAchievements();render();
 });
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
- tab=b.dataset.tab;
- document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
- render();
-});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
- $("view-jeu").hidden=b.dataset.view!=="jeu";$("view-stats").hidden=b.dataset.view!=="stats";render();
+ const id=b.dataset.nav;
+ if(id==="stats"){goToTab("stats");return;}
+ if(id==="jeu"){goToTab("heros");window.scrollTo({top:0,behavior:"smooth"});return;}
+ goToCategory(id,true);
 });
+$("searchinput").addEventListener("input",renderSearch);
+$("searchclose").onclick=()=>$("searchdialog").close();
+
 $("reset").onclick=async()=>{
  if(!confirm("Réinitialiser toute ta partie YumeClicker, prestige et succès compris ?"))return;
  const pseudo=S.pseudo;S=freshState();S.pseudo=pseudo||"Yaoro";S.updatedAt=Date.now();lastSig=null;startupSig=null;
- boss=null;goldenUntil=0;lastLvl=1;clanRows=null;seasonRows=null;save();await syncUp(true);writeLeaderboard(true);
+ boss=null;dungeon=null;goldenUntil=0;lastLvl=1;clanRows=null;seasonRows=null;applyTheme();renderNav();save();await syncUp(true);writeLeaderboard(true);
  toast("Partie réinitialisée");render();renderBoss();
 };
 let tickN=0;
 setInterval(()=>{
  tickN++;
- const g=perSec()/10;
- if(g>0){gain(g);
-  if(level()>lastLvl){lastLvl=level();toast("⭐ Niveau "+lastLvl+" atteint !")}
- }
+ const heroGain=heroPerSecBase()*goldenMult()/10;
+ const petGain=petPerSecBase()*goldenMult()/10;
+ if(heroGain>0)gain(heroGain,true,"heroes");
+ if(petGain>0)gain(petGain,true,"pets");
+ if((heroGain>0||petGain>0)&&level()>lastLvl){lastLvl=level();toast("⭐ Niveau "+lastLvl+" atteint !")}
  renderHead();
  if(tickN%10===0){
+  S.playSeconds=(S.playSeconds||0)+1;
+  sampleStats();
   checkAchievements();
-  if(tab==="heros"||tab==="bonus"||tab==="quetes")render();
+  if(tab==="heros"||tab==="bonus"||tab==="quetes"||tab==="familiers")render();
   if(boss)renderBoss();
+  if(dungeon&&tab==="donjons"){
+   const timer=$("dungeontimer");
+   if(timer)timer.textContent=Math.max(0,Math.ceil((dungeon.ends-Date.now())/1000));
+  }
  }
  if(boss&&Date.now()>boss.ends){
   toast("💨 "+boss.name+" s'est enfui… réessaie quand tu es plus fort !");
   boss=null;save();renderBoss();
  }
+ if(dungeon&&Date.now()>dungeon.ends)failDungeon();
+
 },100);
 setInterval(()=>{save();writeLeaderboard();writeClanContribution();},5000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){save();syncUp(true);}});
 addEventListener("beforeunload",save);
-render();renderBoss();scheduleGolden();
+applyTheme();renderNav();sampleStats(true);render();renderBoss();scheduleGolden();scheduleWeather(true);
 let scrollTick=false;
 function updateTopbar(){
  const y=window.scrollY,tb=$("topbar");
