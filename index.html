@@ -148,6 +148,17 @@ body[data-night="5"]{background:radial-gradient(1100px 650px at 10% -10%,#0e7490
 .petcompanion .petface{font-size:3rem;line-height:1}
 .petcompanion .petrate{display:block;margin-top:2px;background:var(--card);border:1px solid var(--border);color:var(--txt);border-radius:999px;padding:3px 8px;font-size:.7rem;font-weight:900;white-space:nowrap}
 @keyframes petbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.autoclickcompanion{position:absolute;left:max(2vw,8px);bottom:20px;z-index:2;text-align:center;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.autoclickcompanion .autoface{font-size:3rem;line-height:1;display:block;transition:transform .09s}
+.autoclickcompanion.tap .autoface{transform:translate(14px,10px) rotate(-18deg) scale(.92)}
+.autoclickcompanion .autorate{display:block;margin-top:2px;background:var(--card);border:1px solid var(--border);color:var(--txt);border-radius:999px;padding:3px 8px;font-size:.7rem;font-weight:900;white-space:nowrap}
+.autoclickcompanion.off{opacity:.45;filter:grayscale(.7)}
+.orb.autotap{transform:scale(.95)}
+.autoclickpanel{grid-column:1/-1;text-align:left}
+.autoclickpanel .autoclickrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.autoclickpanel .autoclickrow .buy{flex:1 1 220px;width:auto}
+.autoclickpanel .autoclicktoggle{flex:0 0 auto}
+@media(max-width:560px){.autoclickcompanion{left:2px;bottom:12px}.autoclickcompanion .autoface{font-size:2.35rem}}
 .shardrain{position:fixed;top:-70px;z-index:15;border:none;background:none;cursor:pointer;font-size:2.15rem;line-height:1;padding:8px;filter:drop-shadow(0 0 12px rgba(251,191,36,.95));animation:shardfall linear forwards;touch-action:manipulation}
 @keyframes shardfall{to{transform:translateY(118vh) rotate(340deg)}}
 .talentgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;text-align:left;margin-top:14px}
@@ -236,6 +247,7 @@ body[data-theme="lego"] .bigbtn{background:linear-gradient(180deg,#ffd500,#f2a90
       <button class="orb" id="orb" aria-label="Cliquer pour gagner des éclats"><span id="orbemoji">🌙</span><small>CLIQUE !</small></button>
       <div class="equipbadge" id="equipbadge" hidden></div>
       <div class="petcompanion" id="petcompanion" hidden><span class="petface" id="petface">🐱</span><span class="petrate" id="petrate"></span></div>
+      <div class="autoclickcompanion" id="autoclickcompanion" hidden><span class="autoface" id="autoface">🤖</span><span class="autorate" id="autorate"></span></div>
     </div>
     <div class="boss" id="bossbox"></div>
     <div class="navwrap" aria-label="Navigation du jeu">
@@ -400,6 +412,18 @@ const UPGRADES=[
  {id:"auto8",name:"Panthéon transcendant",emoji:"👑",cost:10000000000000000000000,desc:"Production des héros ×1,5",apply:s=>s.prodMult*=1.5},
  {id:"auto9",name:"Univers Yume",emoji:"🪐",cost:1000000000000000000000000,desc:"Production des héros ×1,5",apply:s=>s.prodMult*=1.5},
 ];
+// Main automatique : clics auto visibles sur l'orbe. Chaque clic vaut ton clic
+// plus une part de la production des héros, pour rester utile à tous les stades
+// (le clic seul devient négligeable face aux héros dès le milieu de partie).
+// Équilibrage simulé : part de revenu 2 % -> 25 %, retour sur investissement
+// d'environ 30 à 45 min par palier, progression globale accélérée d'environ 11 %.
+const AUTOCLICK_LEVELS=[
+ {cost:500,cps:.5,share:.02},{cost:6000,cps:1,share:.035},{cost:75000,cps:1.5,share:.05},
+ {cost:900000,cps:2,share:.065},{cost:11000000,cps:2.5,share:.08},{cost:135000000,cps:3,share:.095},
+ {cost:1600000000,cps:4,share:.11},{cost:20000000000,cps:5,share:.125},{cost:250000000000,cps:6,share:.14},
+ {cost:3000000000000,cps:7,share:.16},{cost:37000000000000,cps:8,share:.18},{cost:450000000000000,cps:10,share:.20},
+ {cost:5400000000000000,cps:12,share:.22},{cost:65000000000000000,cps:14,share:.235},{cost:780000000000000000,cps:16,share:.25},
+];
 const SKINS=[
  {id:"lune",name:"Lune violette",emoji:"🌙",cost:0,desc:"Le skin d'origine",bg:"radial-gradient(circle at 32% 28%,#c4b5fd 0%,#8b5cf6 38%,#5b21b6 72%,#3b1478 100%)"},
  {id:"sakura",name:"Sakura rose",emoji:"🌸",cost:50000,desc:"Pétales et douceur",bg:"radial-gradient(circle at 32% 28%,#fbcfe8 0%,#f472b6 42%,#be185d 75%,#831843 100%)"},
@@ -528,7 +552,8 @@ function freshState(){return{pts:0,total:0,lifetime:0,clicks:0,heroes:{},upgrade
  fusions:{},cardsOwned:{},extraCards:{},wheelDate:"",wheelSpins:0,clan:null,clanBoost:0,
  season:null,seasonPending:[],seasonBadges:{},talents:{},pets:{},theme:"nuit",buyQty:1,
  secretUnlocked:{},dungeonLevel:1,dungeonClears:0,dungeonReadyAt:0,weatherCaught:0,weatherEvents:0,
- statSources:{click:0,heroes:0,pets:0,boss:0,bonus:0},statsHistory:[],playSeconds:0,
+ statSources:{click:0,heroes:0,pets:0,boss:0,bonus:0,autoclick:0},statsHistory:[],playSeconds:0,
+ autoClick:{lvl:0,on:1,clicks:0},
  settings:{levelNotif:1,successNotif:1,animations:1,sound:1,vibration:1,volume:40,autoNight:0},specialCards:{},lastWheel:null,
  petEvo:{},equipmentOwned:{},equipped:{},towerBest:0,towerClears:0,towerReadyAt:0,
  guild:{active:[],completed:0},fishing:{casts:0,caught:0,best:0,readyAt:0},
@@ -575,7 +600,11 @@ function normalizeState(){
  ["dungeonLevel","dungeonClears","dungeonReadyAt","weatherCaught","weatherEvents","playSeconds"].forEach(k=>{if(typeof S[k]!=="number"||!(S[k]>=0))S[k]=k==="dungeonLevel"?1:0;});
  if(!Array.isArray(S.statsHistory))S.statsHistory=[];
  S.statsHistory=S.statsHistory.filter(x=>x&&typeof x.t==="number").slice(-96);
- ["click","heroes","pets","boss","bonus"].forEach(k=>{if(typeof S.statSources[k]!=="number")S.statSources[k]=0;});
+ ["click","heroes","pets","boss","bonus","autoclick"].forEach(k=>{if(typeof S.statSources[k]!=="number")S.statSources[k]=0;});
+ if(!S.autoClick||typeof S.autoClick!=="object")S.autoClick={lvl:0,on:1,clicks:0};
+ S.autoClick.lvl=Math.max(0,Math.min(AUTOCLICK_LEVELS.length,Math.floor(S.autoClick.lvl)||0));
+ S.autoClick.on=S.autoClick.on===0?0:1;
+ if(typeof S.autoClick.clicks!=="number"||!(S.autoClick.clicks>=0))S.autoClick.clicks=0;
  HEROES.filter(h=>h.secret&&(S.heroes[h.id]||0)>0).forEach(h=>S.secretUnlocked[h.id]=1);
  ensureSeason();
 }
@@ -647,7 +676,10 @@ const bulkCost=(costAt,start,qty)=>{let total=0;for(let i=0;i<qty;i++)total+=cos
 const heroCostAt=(h,n)=>Math.ceil(h.cost*Math.pow(1.22,n)*Math.pow(1.03,Math.max(0,n-25))*Math.pow(1.06,Math.max(0,n-60))*Math.pow(1.10,Math.max(0,n-100)));
 const heroCost=h=>heroCostAt(h,S.heroes[h.id]||0);
 const heroPerSecBase=()=>HEROES.reduce((a,h)=>a+heroEffectiveCount(h)*h.prod,0)*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult()*talentProdMult()*(1+equipBonus("armure"))*worldMult("prod")*shopProdMult()*petSpecialMult("tortue",.05);
-const perSecBase=()=>heroPerSecBase()+petPerSecBase();
+const autoClickDef=()=>S.autoClick&&S.autoClick.lvl>0?AUTOCLICK_LEVELS[S.autoClick.lvl-1]:null;
+const autoClickOn=()=>!!(S.autoClick&&S.autoClick.lvl>0&&S.autoClick.on!==0);
+const autoClickPerSecBase=()=>{const d=autoClickDef();return d&&autoClickOn()?heroPerSecBase()*d.share+d.cps*clickBaseValue():0;};
+const perSecBase=()=>heroPerSecBase()+petPerSecBase()+autoClickPerSecBase();
 const perSec=()=>perSecBase()*goldenMult();
 const perClick=()=>clickBaseValue()*goldenMult();
 const level=()=>S.total<1000?1:1+Math.floor(8*Math.log10(S.total/1000));
@@ -687,7 +719,7 @@ function gain(n,countQuest=true,source="bonus"){
  if(S.statSources&&source in S.statSources)S.statSources[source]+=n;
  ensureDaily();if(countQuest)S.daily.earned+=n;
 }
-function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.bossMult,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed),S.talents,S.pets,S.theme,S.buyQty,S.secretUnlocked,S.dungeonLevel,S.dungeonClears,S.weatherCaught,S.statSources,S.settings,S.specialCards,S.lastWheel,S.petEvo,S.equipmentOwned,S.equipped,S.towerBest,S.towerClears,S.guild,S.fishing,S.prestigeShop,S.cardLevels,S.blackMarket,S.blackMarketBuys,S.clanEvent,S.clanEventClaims,S.adventClaims,S.redeemedCodes]);}
+function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.bossMult,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed),S.talents,S.pets,S.theme,S.buyQty,S.secretUnlocked,S.dungeonLevel,S.dungeonClears,S.weatherCaught,S.statSources,S.settings,S.specialCards,S.lastWheel,S.petEvo,S.equipmentOwned,S.equipped,S.towerBest,S.towerClears,S.guild,S.fishing,S.prestigeShop,S.cardLevels,S.blackMarket,S.blackMarketBuys,S.clanEvent,S.clanEventClaims,S.adventClaims,S.redeemedCodes,S.autoClick]);}
 let lastSig=null,startupSig=null;
 function save(){
  S.last=Date.now();
@@ -735,7 +767,7 @@ function applyOffline(){
  const robot=petOwned("robot");
  const capHours=2+.5*shopLevel("shop-offline")+(robot?1+petStage(robot)*.25:0);
  const g=perSecBase()*Math.min(Math.max(away,0),capHours*3600)*(robot?.6:.5);
- if(g>=10){gain(g,true,"heroes");setTimeout(()=>toast("🌙 Pendant ton absence, tes héros et familiers ont récolté "+fmt(g)+" éclats !"),600)}
+ if(g>=10){gain(g,true,"heroes");setTimeout(()=>toast("🌙 Pendant ton absence, tes héros, familiers et ta main automatique ont récolté "+fmt(g)+" éclats !"),600)}
 }
 
 // --- Succès ---------------------------------------------------------------
@@ -801,6 +833,8 @@ const ACHIEVEMENTS=[
  {id:"a-dungeon1",emoji:"🏯",name:"Explorateur de donjon",desc:"Terminer ton premier donjon",reward:500000,test:()=>S.dungeonClears>=1},
  {id:"a-dungeon10",emoji:"🗝️",name:"Maître des donjons",desc:"Terminer 10 donjons",reward:500000000,test:()=>S.dungeonClears>=10},
  {id:"a-pet1",emoji:"🐱",name:"Premier familier",desc:"Adopter un animal familier",reward:10000,test:()=>PETS.some(p=>petCount(p)>0)},
+ {id:"a-autoclick1",emoji:"🤖",name:"Main automatique",desc:"Débloquer la main automatique",reward:1000,test:()=>(S.autoClick&&S.autoClick.lvl)>=1},
+ {id:"a-autoclick10",emoji:"🦾",name:"Main de légende",desc:"Monter la main automatique au niveau 10",reward:1000000000,test:()=>(S.autoClick&&S.autoClick.lvl)>=10},
  {id:"a-weather25",emoji:"🌧️",name:"Chasseur d'éclats",desc:"Attraper 25 éclats pendant les pluies d'éclats",reward:250000,test:()=>S.weatherCaught>=25},
  {id:"a-secret1",emoji:"🔓",name:"Secret révélé",desc:"Révéler un héros secret",reward:1000000,test:()=>Object.keys(S.secretUnlocked).length>=1},
  {id:"a-secretall",emoji:"🕵️",name:"Tous les secrets",desc:"Révéler les 6 héros secrets",reward:10000000000,test:()=>SECRET_HEROES.every(h=>secretUnlocked(h))},
@@ -1516,7 +1550,7 @@ function applyTheme(){
 const NAV_CATEGORIES=[
  {id:"jeu",label:"🎮 Jeu",tabs:[
   {id:"heros",label:"🦸 Héros",keys:"personnages equipe acheter secret"},
-  {id:"bonus",label:"⚡ Améliorations",keys:"bonus clic production upgrade"},
+  {id:"bonus",label:"⚡ Améliorations",keys:"bonus clic production upgrade clic automatique main robot auto"},
    {id:"donjons",label:"🏯 Donjons",keys:"boss salles coffre combat"},
   {id:"tour",label:"🗼 Tour",keys:"tour infini etages boss record grimper"},
   {id:"familiers",label:"🐱 Familiers",keys:"animaux pets chat dragon licorne slime robot corbeau tortue evolution auto clic"},
@@ -1694,6 +1728,17 @@ function renderHead(){
    $("petrate").textContent="🐾 "+String(Math.round(petAutoCps()*10)/10).replace(".",",")+" clics auto/s";
   }
  }
+ const autoBox=$("autoclickcompanion");
+ if(autoBox){
+  const d=autoClickDef();
+  autoBox.hidden=!d;
+  if(d){
+   autoBox.classList.toggle("off",!autoClickOn());
+   $("autorate").textContent=autoClickOn()
+    ?"🤖 "+String(d.cps).replace(".",",")+" clics auto/s · +"+fmt(autoClickPerSecBase()*goldenMult())+"/s"
+    :"🤖 Main automatique en pause";
+  }
+ }
  const l=level(),cur=lvlNeed(l-1),next=lvlNeed(l);
  $("lvlfill").style.width=Math.min(100,Math.max(0,(S.total-cur)/(next-cur)*100))+"%";
  $("lvltxt").textContent="Niveau "+l+" · encore "+fmt(Math.max(0,next-S.total))+" éclats pour le niveau "+(l+1);
@@ -1744,6 +1789,33 @@ function render(){
    list.appendChild(d);
   });
  }else if(tab==="bonus"){
+  const ac=S.autoClick||{lvl:0,on:1,clicks:0};
+  const acDef=autoClickDef(),acNext=AUTOCLICK_LEVELS[ac.lvl]||null;
+  const acPanel=document.createElement("div");acPanel.className="panel autoclickpanel";
+  acPanel.innerHTML=`<h3 style="margin-top:0">🤖 Main automatique ${ac.lvl?"· niveau "+ac.lvl+" / "+AUTOCLICK_LEVELS.length:""}</h3>
+   <p>Elle clique sur l'orbe toute seule, sans que tu touches à rien. Chaque clic automatique vaut ton clic plus une part de la production de tes héros, donc elle reste utile même quand tes héros produisent énormément. Tu la vois taper l'orbe à gauche, avec son compteur.<br>
+   ${acDef?`Actuellement : <b>${String(acDef.cps).replace(".",",")} clics/s</b> · <b>+${fmt(autoClickPerSecBase()*goldenMult())} éclats/s</b> (${String(Math.round(acDef.share*1000)/10).replace(".",",")} % de la production de tes héros + tes clics) · ${fmt(ac.clicks)} clics automatiques au total${autoClickOn()?"":" · <b>en pause</b>"}`
+    :"Pas encore débloquée : le premier niveau clique 1 fois toutes les 2 secondes."}
+   ${acNext?`<br>Prochain niveau : <b>${String(acNext.cps).replace(".",",")} clics/s</b> · ${String(Math.round(acNext.share*1000)/10).replace(".",",")} % de la production de tes héros.`:"<br>🏆 Niveau maximum atteint, elle clique comme une légende."}</p>
+   <div class="autoclickrow">
+    ${acNext?`<button class="buy" id="autoclickbuy" ${S.pts<acNext.cost?"disabled":""}>${ac.lvl?"Améliorer la main automatique":"Débloquer la main automatique"}<br>✦ ${fmt(acNext.cost)}</button>`:""}
+    ${ac.lvl?`<button class="pillbtn autoclicktoggle" id="autoclicktoggle">${autoClickOn()?"⏸️ Mettre en pause":"▶️ Réactiver"}</button>`:""}
+   </div>`;
+  list.appendChild(acPanel);
+  const acBuy=$("autoclickbuy");
+  if(acBuy)acBuy.onclick=()=>{
+   const next=AUTOCLICK_LEVELS[S.autoClick.lvl];
+   if(!next||S.pts<next.cost)return;
+   S.pts-=next.cost;S.autoClick.lvl++;S.autoClick.on=1;ensureDaily();S.daily.buys++;
+   toast("🤖 Main automatique niveau "+S.autoClick.lvl+" : "+String(next.cps).replace(".",",")+" clics/s !");
+   feedback("buy");checkAchievements();save();render();
+  };
+  const acToggle=$("autoclicktoggle");
+  if(acToggle)acToggle.onclick=()=>{
+   S.autoClick.on=autoClickOn()?0:1;
+   toast(S.autoClick.on?"🤖 Main automatique réactivée":"🤖 Main automatique en pause");
+   save();render();
+  };
   UPGRADES.forEach(u=>{
    const owned=!!S.upgrades[u.id];
    const d=document.createElement("div");d.className="card"+(owned?" locked":"");
@@ -1841,7 +1913,7 @@ function render(){
   const gainP=prestigeGain();
   panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🌟 Prestige</h3>
    <p>Repars à zéro (éclats, héros et améliorations de cette partie) en échange de <b>points de prestige</b> permanents : ils donnent un bonus permanent de production et de clics qui grandit en douceur (logarithmique), sans exploser.<br>
-   Tes familiers, leurs évolutions, ton équipement et tes fusions dorées repartent avec l'équipe. Tu gardes tes succès, skins, thème, cartes et leurs niveaux, cartes spéciales, talents, boutique de prestige, héros secrets révélés, clan, saison, donjons, record de la Tour, missions de guilde terminées, pêche, niveau de boss, cases de l'avent ouvertes, codes secrets utilisés et paramètres.</p>
+   Tes familiers, leurs évolutions, ton équipement, tes fusions dorées et ta main automatique repartent avec l'équipe. Tu gardes tes succès, skins, thème, cartes et leurs niveaux, cartes spéciales, talents, boutique de prestige, héros secrets révélés, clan, saison, donjons, record de la Tour, missions de guilde terminées, pêche, niveau de boss, cases de l'avent ouvertes, codes secrets utilisés et paramètres.</p>
    <p>Points de prestige actuels : <b>${S.prestige}</b> (bonus permanent ${prestigeBonusTxt()}) · prestiges effectués : ${S.prestiges}<br>
    En prestigiant maintenant, tu gagnerais <b>${gainP} point(s)</b>${gainP?"":" — il faut au moins 500 M d'éclats récoltés dans cette partie pour gagner 1 point"}.</p>
    <p style="text-align:left"><b>Paliers de prestige</b> (bonus permanent cumulé : +${prestigeTierBonus()} %)<br>
@@ -1861,7 +1933,8 @@ function render(){
      statsHistory:S.statsHistory,playSeconds:S.playSeconds,settings:S.settings,specialCards:S.specialCards,lastWheel:S.lastWheel,
      towerBest:S.towerBest,towerClears:S.towerClears,guild:{active:[],completed:S.guild.completed},fishing:S.fishing,
      prestigeShop:S.prestigeShop,cardLevels:S.cardLevels,blackMarket:S.blackMarket,blackMarketBuys:S.blackMarketBuys,
-     clanEvent:S.clanEvent,clanEventClaims:S.clanEventClaims,adventClaims:S.adventClaims,redeemedCodes:S.redeemedCodes};
+     clanEvent:S.clanEvent,clanEventClaims:S.clanEventClaims,adventClaims:S.adventClaims,redeemedCodes:S.redeemedCodes,
+     autoClick:{lvl:0,on:1,clicks:(S.autoClick&&S.autoClick.clicks)||0}};
    S=Object.assign(freshState(),keep);boss=null;dungeon=null;tower=null;goldenUntil=0;lastLvl=1;applyTheme();
    toast("🌟 Prestige effectué ! Bonus permanent : ×"+prestigeMult().toFixed(2).replace(".",","));
    checkAchievements();save();render();renderBoss();
@@ -1920,6 +1993,7 @@ function render(){
   [S.prestige+" pt ("+prestigeBonusTxt()+")","prestige permanent"],
   [talentSpent()+" investis · "+talentAvailable()+" dispo","points de talents"],
   [String(Math.round(petAutoCps()*10)/10).replace(".",",")+" /s","clics automatiques des familiers"],
+  [S.autoClick&&S.autoClick.lvl?("niveau "+S.autoClick.lvl+" · "+fmt(S.autoClick.clicks)+" clics"):"non débloquée","🤖 main automatique"],
   [S.goldenCaught,"orbes dorés attrapés"],
   [S.weatherCaught,"éclats attrapés sous la pluie"],
   [SECRET_HEROES.filter(h=>secretUnlocked(h)).length+" / "+SECRET_HEROES.length,"héros secrets révélés"],
@@ -1944,7 +2018,7 @@ function render(){
  const heroRows=HEROES.map(h=>({name:h.name,value:heroEffectiveCount(h)*h.prod*S.prodMult*prestigeMult()*cardMult()*clanMult()*eventMult()*talentProdMult()}))
   .filter(x=>x.value>0).sort((a,b)=>b.value-a.value).slice(0,8);
  const heroMax=Math.max(1,...heroRows.map(x=>x.value));
- const sourceLabels={click:"👆 Clics manuels",heroes:"🦸 Héros",pets:"🐾 Familiers",boss:"👹 Boss et donjons",bonus:"🎁 Bonus et récompenses"};
+ const sourceLabels={click:"👆 Clics manuels",heroes:"🦸 Héros",pets:"🐾 Familiers",autoclick:"🤖 Main automatique",boss:"👹 Boss et donjons",bonus:"🎁 Bonus et récompenses"};
  const sourceRows=Object.entries(sourceLabels).map(([id,label])=>({label,value:S.statSources[id]||0})).sort((a,b)=>b.value-a.value);
  const sourceMax=Math.max(1,...sourceRows.map(x=>x.value));
  const barRows=(rows,max)=>rows.length?rows.map(x=>`<div class="barrow"><span class="barlabel">${esc(x.name||x.label)}</span><span class="bartrack"><i style="width:${Math.max(2,Math.sqrt(x.value/max)*100)}%"></i></span><span>✦ ${fmt(x.value)}</span></div>`).join("")
@@ -2398,14 +2472,34 @@ $("reset").onclick=async()=>{
  boss=null;dungeon=null;tower=null;goldenUntil=0;lastLvl=1;clanRows=null;seasonRows=null;applyTheme();renderNav();save();await syncUp(true);writeLeaderboard(true);
  toast("Partie réinitialisée");render();renderBoss();
 };
-let tickN=0;
+let tickN=0,autoClickAcc=0;
 setInterval(()=>{
  tickN++;
  const heroGain=heroPerSecBase()*goldenMult()/10;
  const petGain=petPerSecBase()*goldenMult()/10;
+ const autoGain=autoClickPerSecBase()*goldenMult()/10;
  if(heroGain>0)gain(heroGain,true,"heroes");
  if(petGain>0)gain(petGain,true,"pets");
- if((heroGain>0||petGain>0)&&level()>lastLvl){lastLvl=level();levelToast(lastLvl)}
+ if(autoGain>0)gain(autoGain,true,"autoclick");
+ if((heroGain>0||petGain>0||autoGain>0)&&level()>lastLvl){lastLvl=level();levelToast(lastLvl)}
+ // Clics automatiques visibles : la main tape l'orbe au rythme du niveau,
+ // le compteur avance, sans compter comme des clics manuels (succès et secret intacts).
+ if(autoClickOn()){
+  autoClickAcc+=autoClickDef().cps/10;
+  const taps=Math.floor(autoClickAcc);
+  if(taps>0){
+   autoClickAcc-=taps;S.autoClick.clicks+=taps;
+   const box=$("autoclickcompanion"),orb=$("orb");
+   if(box&&(!S.settings||S.settings.animations!==0)){
+    box.classList.add("tap");if(orb)orb.classList.add("autotap");
+    setTimeout(()=>{box.classList.remove("tap");if(orb)orb.classList.remove("autotap");},110);
+    if(orb&&autoGain>0){
+     const r=orb.getBoundingClientRect();
+     if(r.bottom>0&&r.top<innerHeight)floatText({clientX:r.left+r.width*(0.3+Math.random()*0.4),clientY:r.top+r.height*0.35},"+"+fmt(autoGain*10/autoClickDef().cps),"var(--acc2)");
+    }
+   }
+  }
+ }
  renderHead();
  if(tickN%10===0){
   S.playSeconds=(S.playSeconds||0)+1;

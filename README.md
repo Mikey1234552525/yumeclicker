@@ -33,7 +33,12 @@ amulette), guilde de héros avec missions et butin au retour, pêche aux
 objectif commun, météo du monde avec bonus du jour, animaux familiers
 qui cliquent tout seuls à côté de l'orbe (13 espèces dont licorne, slime,
 robot, corbeau et tortue géante à pouvoirs spéciaux, évolutions en
-3 stades), pluies d'éclats aléatoires à attraper, achats de héros et
+3 stades), main automatique déblocable et améliorable en 15 niveaux
+(onglet Améliorations : elle clique visiblement sur l'orbe de 0,5 à
+16 clics/s, chaque clic vaut le clic du joueur plus 2 % à 25 % de la
+production des héros, interrupteur pause/reprise, compteur de clics
+automatiques, repart à zéro au prestige), pluies d'éclats aléatoires
+à attraper, achats de héros et
 familiers en ×1, ×10 ou ×100, statistiques avancées avec historique graphique,
 production par héros et origine des éclats, calendrier de l'avent de décembre
 (une case par jour jusqu'au 25, rattrapage des jours passés jusqu'au
