@@ -55,7 +55,7 @@ main{max-width:980px;margin:0 auto;padding:8px 14px 110px;position:relative;z-in
 .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;min-width:0}
 .card.locked{opacity:.55;filter:saturate(.4)}
 .ava{flex:0 0 62px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),var(--g,#444);box-shadow:inset 0 -10px 18px rgba(0,0,0,.3);overflow:hidden}
-.ava img{width:100%;height:100%;object-fit:contain;display:block}
+.ava img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .info{flex:1;min-width:0}
 .name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{color:var(--mut);font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
@@ -118,7 +118,7 @@ body[data-night="5"]{background:radial-gradient(1100px 650px at 10% -10%,#0e7490
 .playercard{background:linear-gradient(165deg,var(--card2),var(--card));border:2px solid var(--border);border-radius:20px;padding:12px;text-align:center;min-width:0;overflow:hidden}
 .playercard.locked{opacity:.48;filter:saturate(.35)}
 .playercard.golden{border-color:var(--gold);background:linear-gradient(165deg,#713f12,#241547 58%);box-shadow:0 0 24px rgba(251,191,36,.35)}
-.playercard img{width:100%;height:128px;object-fit:contain;display:block;border-radius:14px;background:rgba(0,0,0,.18)}
+.playercard img{width:100%;height:128px;object-fit:cover;object-position:50% 18%;display:block;border-radius:14px;background:rgba(0,0,0,.18)}
 .playercard .cardemoji{height:128px;display:grid;place-items:center;font-size:3.2rem}
 .playercard .name{margin-top:8px}
 .smallbtn{border:none;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#2a1503;margin-top:9px;width:100%}
@@ -182,6 +182,16 @@ body[data-theme="pastel"] .marketpanel p,body[data-theme="lego"] .marketpanel p{
 dialog input{box-sizing:border-box}
 nav button{font-size:.72rem;padding:8px 1px;letter-spacing:-.02em}
 @media(max-width:560px){.catbtn{font-size:.72rem;padding:9px 1px}.catrow{grid-template-columns:.72fr 1.38fr 1.18fr .82fr 38px}.petcompanion{right:2px;bottom:12px}.petcompanion .petface{font-size:2.35rem}.barrow{grid-template-columns:82px 1fr 58px}}
+.adventgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.adventdoor{border:1px solid var(--border);background:var(--deep);color:var(--txt);border-radius:16px;padding:10px 4px;cursor:pointer;font-weight:800;min-width:0}
+.adventdoor b{display:block;font-size:1.25rem;line-height:1.15}
+.adventdoor small{display:block;color:var(--mut);font-size:.66rem;font-weight:700;margin-top:3px;overflow-wrap:anywhere}
+.adventdoor.openable{border-color:var(--gold);background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 28%,var(--card)),var(--card));box-shadow:0 0 16px rgba(251,191,36,.3)}
+.adventdoor.today{outline:2px solid var(--pink);outline-offset:1px}
+.adventdoor.claimed{border-color:var(--ok);opacity:.85}
+.adventdoor:disabled{cursor:not-allowed}
+.adventdoor.future{opacity:.45}
+@media(max-width:560px){.adventgrid{gap:6px}.adventdoor{padding:8px 2px;border-radius:13px}.adventdoor b{font-size:1.05rem}.adventdoor small{font-size:.58rem}}
 /* Thèmes */
 body[data-theme="pastel"]{color-scheme:light;--bg:#fff1f7;--card:#ffffff;--card2:#ffe4f1;--txt:#4a2440;--mut:#8a5a7d;--acc:#ec4899;--acc2:#14b8a6;--gold:#d97706;--pink:#f472b6;--border:#f3b8d4;--deep:#fff7fb;--input:#ffffff;--topbg:rgba(255,241,247,.96);--navbg:rgba(255,241,247,.95);background:radial-gradient(900px 500px at 50% -10%,#ffd6ea 0%,#fff1f7 62%)}
 body[data-theme="pastel"] .stars,body[data-theme="pastel"] #nightsky{opacity:.16}
@@ -520,7 +530,7 @@ function freshState(){return{pts:0,total:0,lifetime:0,clicks:0,heroes:{},upgrade
  petEvo:{},equipmentOwned:{},equipped:{},towerBest:0,towerClears:0,towerReadyAt:0,
  guild:{active:[],completed:0},fishing:{casts:0,caught:0,best:0,readyAt:0},
  prestigeShop:{},cardLevels:{},blackMarket:{date:"",bought:{}},blackMarketBuys:0,
- clanEvent:null,clanEventClaims:0,
+ clanEvent:null,clanEventClaims:0,adventClaims:{},redeemedCodes:{},
  last:Date.now(),updatedAt:0};}
 let S;
 try{S=JSON.parse(localStorage.getItem("yumeclicker-v1"))||null}catch(e){S=null}
@@ -542,7 +552,7 @@ function normalizeState(){
  // Rééquilibrage : les multiplicateurs sont recalculés depuis les améliorations possédées
  S.clickMult=1;S.prodMult=1;S.bossMult=1;
  UPGRADES.forEach(u=>{if(S.upgrades[u.id])u.apply(S);});
- ["heroes","upgrades","achievements","skins","fusions","cardsOwned","extraCards","seasonBadges","talents","pets","secretUnlocked","statSources","specialCards","petEvo","equipmentOwned","equipped","prestigeShop","cardLevels"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={};});
+ ["heroes","upgrades","achievements","skins","fusions","cardsOwned","extraCards","seasonBadges","talents","pets","secretUnlocked","statSources","specialCards","petEvo","equipmentOwned","equipped","prestigeShop","cardLevels","adventClaims","redeemedCodes"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={};});
  if(!Array.isArray(S.seasonPending))S.seasonPending=S.seasonPending?[S.seasonPending]:[];
  if(typeof S.clanBoost!=="number")S.clanBoost=0;
  if(typeof S.wheelSpins!=="number")S.wheelSpins=0;
@@ -674,7 +684,7 @@ function gain(n,countQuest=true,source="bonus"){
  if(S.statSources&&source in S.statSources)S.statSources[source]+=n;
  ensureDaily();if(countQuest)S.daily.earned+=n;
 }
-function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.bossMult,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed),S.talents,S.pets,S.theme,S.buyQty,S.secretUnlocked,S.dungeonLevel,S.dungeonClears,S.weatherCaught,S.statSources,S.settings,S.specialCards,S.lastWheel,S.petEvo,S.equipmentOwned,S.equipped,S.towerBest,S.towerClears,S.guild,S.fishing,S.prestigeShop,S.cardLevels,S.blackMarket,S.blackMarketBuys,S.clanEvent,S.clanEventClaims]);}
+function stateSig(){return JSON.stringify([Math.round(S.pts),Math.round(S.total),S.clicks,S.heroes,S.upgrades,S.prestige,S.achievements,S.skins,S.skin,S.bossLevel,S.bossKills,S.bossMult,S.pseudo,S.fusions,S.cardsOwned,S.extraCards,S.wheelDate,S.clan,S.clanBoost,S.season&&Math.round(S.season.score||0),S.seasonPending,S.seasonBadges,S.quests&&S.quests.list.map(q=>q.claimed),S.talents,S.pets,S.theme,S.buyQty,S.secretUnlocked,S.dungeonLevel,S.dungeonClears,S.weatherCaught,S.statSources,S.settings,S.specialCards,S.lastWheel,S.petEvo,S.equipmentOwned,S.equipped,S.towerBest,S.towerClears,S.guild,S.fishing,S.prestigeShop,S.cardLevels,S.blackMarket,S.blackMarketBuys,S.clanEvent,S.clanEventClaims,S.adventClaims,S.redeemedCodes]);}
 let lastSig=null,startupSig=null;
 function save(){
  S.last=Date.now();
@@ -805,6 +815,9 @@ const ACHIEVEMENTS=[
  {id:"a-tower25",emoji:"🏯",name:"Maître de la Tour",desc:"Atteindre l'étage 25 de la Tour de l'infini",reward:500000000000,test:()=>S.towerBest>=25},
  {id:"a-equip",emoji:"⚔️",name:"Héros équipé",desc:"Équiper une arme, une armure et une amulette",reward:100000000,test:()=>!!(S.equipped.arme&&S.equipped.armure&&S.equipped.amulette)},
  {id:"a-seasonhero",emoji:"🌌",name:"Héros de saison",desc:"Débloquer un héros de saison mensuel",reward:100000000000,test:()=>SEASON_HEROES.some(h=>(S.heroes[h.id]||0)>0)},
+ {id:"a-advent1",emoji:"🎄",name:"Première case de l'avent",desc:"Ouvrir une case du calendrier de l'avent",reward:25000,test:()=>Object.keys(S.adventClaims||{}).length>=1},
+ {id:"a-advent25",emoji:"🎅",name:"Calendrier complet",desc:"Ouvrir les 25 cases d'un calendrier de l'avent",reward:1000000000,test:()=>{const byYear={};Object.keys(S.adventClaims||{}).forEach(k=>{const y=k.split("-")[0];byYear[y]=(byYear[y]||0)+1;});return Object.values(byYear).some(n=>n>=25);}},
+ {id:"a-code1",emoji:"🔑",name:"Code secret",desc:"Utiliser un code secret",reward:25000,test:()=>Object.keys(S.redeemedCodes||{}).length>=1},
  {id:"a-guild10",emoji:"🏰",name:"Guilde active",desc:"Terminer 10 missions de guilde",reward:500000000,test:()=>S.guild.completed>=10},
  {id:"a-fish25",emoji:"🎣",name:"Pêcheur d'éclats",desc:"Attraper 25 poissons d'éclats",reward:250000000,test:()=>S.fishing.caught>=25},
  {id:"a-cardlvl5",emoji:"🃏",name:"Carte renforcée",desc:"Monter une carte au niveau 5",reward:1000000000,test:()=>HEROES.some(h=>(S.cardLevels[h.id]||0)>=5)},
@@ -1046,6 +1059,80 @@ function renderWheel(panel){
   btn.disabled=true;btn.textContent="La roue tourne…";
   setTimeout(()=>{wheelSpinning=false;awardWheelPrize(prize);if(tab==="roue")render();},3300);
  };
+}
+
+// --- Cadeaux : calendrier de l'avent et codes secrets ----------------------
+// Récompenses plafonnées en minutes de production actuelle, comme la roue.
+const rewardMinute=()=>Math.max(1000,perSecBase()*60);
+function grantReward(r){
+ const parts=[];
+ if(r.minutes){const amt=Math.round(rewardMinute()*r.minutes);gain(amt,false);parts.push("✦ +"+fmt(amt)+" éclats");}
+ if(r.boost){goldenUntil=Math.max(goldenUntil,Date.now()+r.boost*1000);parts.push("🌟 Bonus ×3 pendant "+r.boost+" secondes");}
+ if(r.card){
+  const pool=HEROES.filter(x=>!x.secret&&!x.seasonHero);const h=pool[Math.floor(Math.random()*pool.length)];
+  S.extraCards[h.id]=(S.extraCards[h.id]||0)+1;S.cardsOwned[h.id]=1;
+  parts.push("🃏 Carte de "+h.name);
+ }
+ return parts.join(" + ");
+}
+function adventReward(day){
+ if(day===25)return{minutes:5,card:1,icon:"🎄",label:"5 min de production + carte"};
+ if(day===24)return{minutes:4,boost:60,icon:"🎅",label:"4 min + bonus ×3 (60 s)"};
+ if(day%6===0)return{minutes:3,card:1,icon:"🃏",label:"3 min de production + carte"};
+ if(day%5===0)return{minutes:2,boost:45,icon:"🌟",label:"2 min + bonus ×3 (45 s)"};
+ return{minutes:1,icon:"✦",label:"1 min de production"};
+}
+const SECRET_CODES=[
+ {code:"YUME2026",label:"✦ 3 min de production",reward:{minutes:3}},
+ {code:"KAORUKO",label:"🃏 Carte de héros + 1 min de production",reward:{minutes:1,card:1}},
+ {code:"ECLATDORE",label:"🌟 Bonus ×3 (60 s) + 2 min de production",reward:{minutes:2,boost:60}},
+ {code:"GEAR5",label:"✦ 4 min de production",reward:{minutes:4}},
+ {code:"VASTOLORDE",label:"🃏 Carte de héros + 2 min de production",reward:{minutes:2,card:1}},
+ {code:"NOEL2026",label:"🎄 5 min de production + bonus ×3 (45 s)",reward:{minutes:5,boost:45}},
+];
+const normalizeCode=v=>String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+function renderGifts(panel){
+ const now=new Date(),year=now.getFullYear(),inDec=now.getMonth()===11,today=now.getDate();
+ const claimedThisYear=Object.keys(S.adventClaims).filter(k=>k.startsWith(year+"-")).length;
+ const doors=[];
+ for(let day=1;day<=25;day++){
+  const key=year+"-"+day,claimed=S.adventClaims[key],r=adventReward(day);
+  const openable=inDec&&day<=today&&!claimed,future=!inDec||day>today;
+  doors.push(`<button class="adventdoor${claimed?" claimed":openable?" openable":" future"}${inDec&&day===today?" today":""}" data-door="${day}" ${openable?"":"disabled"} aria-label="Case du ${day} décembre${claimed?", déjà ouverte":openable?", à ouvrir":", verrouillée"}">
+   <b>${claimed?"✅":openable?r.icon:"🔒"}</b>${day}<small>${claimed?esc(claimed):openable?esc(r.label):"Surprise"}</small></button>`);
+ }
+ const usedCodes=SECRET_CODES.filter(c=>S.redeemedCodes[c.code]);
+ panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🎄 Calendrier de l'avent</h3>
+  <p>${inDec?"Ouvre une case par jour jusqu'au 25 décembre. Les jours déjà passés restent ouvrables jusqu'au 31 décembre, tu peux rattraper ton retard !":"Le calendrier ouvre le 1er décembre : une récompense par jour jusqu'au 25. Reviens en décembre pour ouvrir tes cases !"}</p>
+  <p>Cases ouvertes cette année : <b>${claimedThisYear} / 25</b> · les éclats suivent ta production actuelle, plafonnés à quelques minutes par case.</p>
+  <div class="adventgrid">${doors.join("")}</div></div>
+  <div class="panel"><h3 style="margin-top:0">🔑 Codes secrets</h3>
+  <p>Des codes secrets circulent… tape-en un pour recevoir son bonus. Chaque code ne marche qu'une seule fois. Il t'en reste <b>${SECRET_CODES.length-usedCodes.length} / ${SECRET_CODES.length}</b> à trouver.</p>
+  <div class="pseudo"><input id="codeinput" maxlength="32" placeholder="Tape ton code secret" aria-label="Code secret" autocomplete="off" autocapitalize="characters">
+  <button class="pillbtn" id="redeemcode">🎁 Valider</button></div>
+  ${usedCodes.length?`<p>Codes déjà utilisés :<br>${usedCodes.map(c=>"✅ <b>"+esc(c.code)+"</b> — "+esc(S.redeemedCodes[c.code])).join("<br>")}</p>`:""}</div>`;
+ panel.querySelectorAll("[data-door]").forEach(b=>b.onclick=()=>{
+  const day=Number(b.dataset.door),key=year+"-"+day;
+  const n=new Date();
+  if(n.getFullYear()!==year||n.getMonth()!==11||day>n.getDate()||S.adventClaims[key])return;
+  const result=grantReward(adventReward(day));
+  S.adventClaims[key]=result;
+  toast("🎄 Case du "+day+" décembre : "+result+" !");feedback("reward");
+  checkAchievements();save();renderHead();render();
+ });
+ const redeem=()=>{
+  const input=$("codeinput"),code=normalizeCode(input.value);
+  if(!code){toast("🔑 Tape d'abord un code secret.");return;}
+  const entry=SECRET_CODES.find(c=>c.code===code);
+  if(!entry){toast("❌ Code inconnu… vérifie l'orthographe !");feedback("error");return;}
+  if(S.redeemedCodes[code]){toast("🔑 Code déjà utilisé : "+code);feedback("error");return;}
+  const result=grantReward(entry.reward);
+  S.redeemedCodes[code]=result;
+  toast("🎁 Code "+code+" : "+result+" !");feedback("reward");
+  checkAchievements();save();renderHead();render();
+ };
+ $("redeemcode").onclick=redeem;
+ $("codeinput").addEventListener("keydown",e=>{if(e.key==="Enter")redeem();});
 }
 
 // --- Cartes et fusions -----------------------------------------------------
@@ -1436,6 +1523,7 @@ const NAV_CATEGORIES=[
  {id:"progression",label:"🚀 Progression",tabs:[
   {id:"quetes",label:"🎯 Quêtes",keys:"objectifs jour recompenses"},
   {id:"roue",label:"🎡 Roue",keys:"fortune gratuit jour"},
+  {id:"cadeaux",label:"🎁 Cadeaux",keys:"avent calendrier noel decembre codes secrets cadeaux recompenses"},
   {id:"succes",label:"🏆 Succès",keys:"badges trophees"},
    {id:"talents",label:"🌿 Talents",keys:"arbre prestige branches points"},
   {id:"prestige",label:"🌟 Prestige",keys:"recommencer bonus permanent"},
@@ -1750,7 +1838,7 @@ function render(){
   const gainP=prestigeGain();
   panel.innerHTML=`<div class="panel"><h3 style="margin-top:0">🌟 Prestige</h3>
    <p>Repars à zéro (éclats, héros et améliorations de cette partie) en échange de <b>points de prestige</b> permanents : ils donnent un bonus permanent de production et de clics qui grandit en douceur (logarithmique), sans exploser.<br>
-   Tes familiers, leurs évolutions, ton équipement et tes fusions dorées repartent avec l'équipe. Tu gardes tes succès, skins, thème, cartes et leurs niveaux, cartes spéciales, talents, boutique de prestige, héros secrets révélés, clan, saison, donjons, record de la Tour, missions de guilde terminées, pêche, niveau de boss et paramètres.</p>
+   Tes familiers, leurs évolutions, ton équipement et tes fusions dorées repartent avec l'équipe. Tu gardes tes succès, skins, thème, cartes et leurs niveaux, cartes spéciales, talents, boutique de prestige, héros secrets révélés, clan, saison, donjons, record de la Tour, missions de guilde terminées, pêche, niveau de boss, cases de l'avent ouvertes, codes secrets utilisés et paramètres.</p>
    <p>Points de prestige actuels : <b>${S.prestige}</b> (bonus permanent ${prestigeBonusTxt()}) · prestiges effectués : ${S.prestiges}<br>
    En prestigiant maintenant, tu gagnerais <b>${gainP} point(s)</b>${gainP?"":" — il faut au moins 500 M d'éclats récoltés dans cette partie pour gagner 1 point"}.</p>
    <p style="text-align:left"><b>Paliers de prestige</b> (bonus permanent cumulé : +${prestigeTierBonus()} %)<br>
@@ -1770,7 +1858,7 @@ function render(){
      statsHistory:S.statsHistory,playSeconds:S.playSeconds,settings:S.settings,specialCards:S.specialCards,lastWheel:S.lastWheel,
      towerBest:S.towerBest,towerClears:S.towerClears,guild:{active:[],completed:S.guild.completed},fishing:S.fishing,
      prestigeShop:S.prestigeShop,cardLevels:S.cardLevels,blackMarket:S.blackMarket,blackMarketBuys:S.blackMarketBuys,
-     clanEvent:S.clanEvent,clanEventClaims:S.clanEventClaims};
+     clanEvent:S.clanEvent,clanEventClaims:S.clanEventClaims,adventClaims:S.adventClaims,redeemedCodes:S.redeemedCodes};
    S=Object.assign(freshState(),keep);boss=null;dungeon=null;tower=null;goldenUntil=0;lastLvl=1;applyTheme();
    toast("🌟 Prestige effectué ! Bonus permanent : ×"+prestigeMult().toFixed(2).replace(".",","));
    checkAchievements();save();render();renderBoss();
@@ -1793,6 +1881,8 @@ function render(){
    renderPrestigeShop(panel);
  }else if(tab==="roue"){
   renderWheel(panel);
+ }else if(tab==="cadeaux"){
+  renderGifts(panel);
  }else if(tab==="cartes"){
   renderCards(panel);
  }else if(tab==="clans"){
@@ -1843,6 +1933,8 @@ function render(){
    [shopSpent()+" points","boutique de prestige"],
    [worldWeather().emoji+" "+worldWeather().name,"météo du monde du jour"],
    [currentSeasonHero().name,"héros de saison du mois"],
+   [Object.keys(S.adventClaims||{}).length+" case(s)","calendrier de l'avent"],
+   [Object.keys(S.redeemedCodes||{}).length+" / "+SECRET_CODES.length,"codes secrets utilisés"],
   [fmt(S.season?S.season.score:0),"éclats cette saison"],
   [fbUser?"Connecté":"Mode local","compte et synchro"],
  ].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");

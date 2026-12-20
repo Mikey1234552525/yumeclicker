@@ -35,7 +35,12 @@ qui cliquent tout seuls à côté de l'orbe (13 espèces dont licorne, slime,
 robot, corbeau et tortue géante à pouvoirs spéciaux, évolutions en
 3 stades), pluies d'éclats aléatoires à attraper, achats de héros et
 familiers en ×1, ×10 ou ×100, statistiques avancées avec historique graphique,
-production par héros et origine des éclats, thèmes Nuit étoilée, Pastel
+production par héros et origine des éclats, calendrier de l'avent de décembre
+(une case par jour jusqu'au 25, rattrapage des jours passés jusqu'au
+31 décembre, récompenses plafonnées à quelques minutes de production,
+cartes et bonus ×3 sur certaines cases), codes secrets à usage unique
+(onglet Cadeaux, bonus plafonnés), images des héros en plein cadre
+centrées sur le personnage, thèmes Nuit étoilée, Pastel
 kawaii, Bordeaux et LEGO, sauvegarde locale, gains hors ligne, PWA installable.
 
 Équilibrage longue durée : bonus et gain de prestige logarithmiques,
