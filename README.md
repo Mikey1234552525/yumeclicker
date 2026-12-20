@@ -1,10 +1,11 @@
 # ✨ YumeClicker
 
 Jeu cliqueur anime de la famille Yume : clique sur l'orbe, récolte des éclats,
-débloque 43 héros anime en photo (Gabimaru, Luffy, Zoro, Gojo, Kaoruko Ange,
+débloque 55 héros anime en photo (Gabimaru, Luffy, Zoro, Gojo, Kaoruko Ange,
 Asta, Deku, Rengoku, Eren, Saber, Shanks, Vegeta, Sung Jinwoo, 4 héros
 limités du week-end en rotation, 6 héros secrets à révéler par des
-conditions cachées et 5 héros transcendants de très haut niveau), améliore leur production automatique et
+conditions cachées, 5 héros transcendants de très haut niveau et
+12 héros de saison mensuels en rotation, un par mois), améliore leur production automatique et
 monte de niveau.
 
 Fonctionnalités : compte et synchro entre appareils (même compte que YumeCal
@@ -17,13 +18,22 @@ loot et temps de recharge, paliers de prestige, en-tête qui se replie au défil
 connectés, clans Firebase avec production commune et classement de clans,
 événements week-end ×1,5 avec héros limité, roue de la fortune quotidienne
 avec récompense affichée clairement, collection de cartes des héros et
-8 cartes spéciales à acheter avec bonus de collection, bouton Paramètres
-(notifications de niveau et de succès, animations du fond), nuit étoilée animée
+8 cartes spéciales à acheter avec bonus de collection, niveaux de carte
+en fusionnant 3 doublons, bouton Paramètres
+(notifications de niveau et de succès, animations du fond, sons et
+volume, vibrations, mode nuit automatique selon l'heure), nuit étoilée animée
 qui évolue avec le niveau, fusions dorées de 10 copies, saisons mensuelles
 avec score, classement de saison, récompenses selon le rang et badges,
-arbre de talents en 4 branches financé par les points de prestige, donjons de
-5 boss enchaînés avec coffre final, animaux familiers qui cliquent tout seuls
-à côté de l'orbe, pluies d'éclats aléatoires à attraper, achats de héros et
+arbre de talents en 4 branches financé par les points de prestige, boutique
+de prestige permanente, marché noir avec 3 offres limitées quotidiennes,
+donjons de 5 boss enchaînés avec coffre final, Tour de l'infini à étages
+de boss avec record personnel, équipement de l'orbe (arme, armure,
+amulette), guilde de héros avec missions et butin au retour, pêche aux
+éclats en mini-jeu de réflexe, événement de clan hebdomadaire avec
+objectif commun, météo du monde avec bonus du jour, animaux familiers
+qui cliquent tout seuls à côté de l'orbe (13 espèces dont licorne, slime,
+robot, corbeau et tortue géante à pouvoirs spéciaux, évolutions en
+3 stades), pluies d'éclats aléatoires à attraper, achats de héros et
 familiers en ×1, ×10 ou ×100, statistiques avancées avec historique graphique,
 production par héros et origine des éclats, thèmes Nuit étoilée, Pastel
 kawaii, Bordeaux et LEGO, sauvegarde locale, gains hors ligne, PWA installable.
